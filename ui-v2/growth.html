@@ -841,7 +841,32 @@ renderFunnel();
 renderLoss();
 renderTeam();
 syncExport();
-if (isReports) document.getElementById('tab-reports').click();
+function markNav(reports) {
+  const target = reports ? 'growth.html#reports' : 'growth.html';
+  document.querySelectorAll('.panel__link').forEach((link) => {
+    const on = link.getAttribute('href') === target;
+    link.classList.toggle('panel__link--active', on);
+    if (on) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.querySelector('.header__trail strong').textContent = reports ? 'تقارير CRM' : 'الحملات وما بعد البيع';
+}
+function showView() {
+  const reports = location.hash === '#reports';
+  const onReports = document.getElementById('tab-reports').getAttribute('aria-selected') === 'true';
+  if (reports && !onReports) document.getElementById('tab-reports').click();
+  if (!reports && onReports) document.querySelector('[data-tab="t-campaigns"]').click();
+  markNav(reports);
+}
+document.querySelector('.tabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('[data-tab]');
+  if (!tab) return;
+  const reports = tab.dataset.tab === 't-reports';
+  if (reports !== (location.hash === '#reports')) history.replaceState(null, '', reports ? '#reports' : location.pathname + location.search);
+  markNav(reports);
+});
+window.addEventListener('hashchange', showView);
+showView();
 </script>
 </body>
 </html>
