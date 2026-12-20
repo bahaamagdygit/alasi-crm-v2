@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحملات وما بعد البيع · إدارة علاقات العملاء · إسناد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block">
+<link rel="stylesheet" href="assets/crm.css">
+<style>
+.approve-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--primary-200); background: var(--primary-50); border-radius: var(--r-xl); }
+.approve-bar__list { display: flex; gap: 0.5rem; flex-wrap: wrap; flex: 1; }
+.approve-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.375rem 0.375rem 0.625rem; padding-inline-start: 0.75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 0.75rem; }
+.roas { font-weight: 800; font-variant-numeric: tabular-nums; }
+.roas--ok { color: var(--ok); }
+.roas--warn { color: var(--warn); }
+.roas--bad { color: var(--bad); }
+.spend { min-width: 150px; }
+.spend__nums { display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--muted); margin-bottom: 0.25rem; font-variant-numeric: tabular-nums; }
+.as-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1rem; align-items: start; }
+.day-chip { display: inline-grid; place-items: center; min-width: 3rem; height: 2.25rem; border-radius: var(--r-md); font-size: 0.6875rem; font-weight: 800; line-height: 1.1; background: #f1f5f9; color: var(--ink-2); text-align: center; flex-shrink: 0; }
+.day-chip small { display: block; font-size: 0.5625rem; font-weight: 700; color: var(--muted); }
+.renew-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+.renew { padding: 0.875rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; display: flex; flex-direction: column; gap: 0.5rem; }
+.renew--blocked { border-color: var(--bad-line); background: #fffafa; }
+.renew__days { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.phone { width: 300px; margin-inline: auto; padding: 0.625rem; background: #0f172a; border-radius: 2.25rem; box-shadow: var(--shadow-lg); }
+.phone__screen { position: relative; height: 560px; background: var(--bg-subtle); border-radius: 1.75rem; overflow: hidden; display: flex; flex-direction: column; }
+.phone__notch { position: absolute; top: 0.5rem; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; border-radius: 999px; background: #0f172a; z-index: 2; }
+.phone__bar { padding: 2.25rem 1rem 0.75rem; background: #fff; border-bottom: 1px solid var(--line-soft); display: flex; align-items: center; gap: 0.5rem; }
+.phone__bar img { width: 1.75rem; height: 1.75rem; }
+.phone__body { flex: 1; padding: 1.25rem 1rem; display: flex; flex-direction: column; gap: 0.875rem; overflow-y: auto; }
+.phone__url { margin: 0 1rem 0.75rem; padding: 0.25rem 0.5rem; border-radius: 999px; background: #e2e8f0; font-size: 0.625rem; color: var(--muted); text-align: center; direction: ltr; }
+.stars { display: flex; justify-content: center; gap: 0.25rem; direction: ltr; }
+.stars button { border: 0; background: none; padding: 0.125rem; cursor: pointer; color: #cbd5e1; }
+.stars button .ic { font-size: 2.125rem; }
+.stars button.is-on { color: var(--primary-600); }
+.stars button.is-on .ic { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.state-msg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; padding: 1rem; }
+.state-msg .icon-box { width: 3.5rem; height: 3.5rem; border-radius: 50%; }
+.state-msg .icon-box .ic { font-size: 1.75rem; }
+.state-msg b { font-size: 0.9375rem; }
+.state-msg p { margin: 0; font-size: 0.75rem; color: var(--muted); line-height: 1.7; }
+.state-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+.state-switch button { height: 2rem; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; font-size: 0.6875rem; font-weight: 700; color: var(--ink-2); cursor: pointer; text-align: start; padding-inline: 0.5rem; display: flex; align-items: center; gap: 0.375rem; }
+.state-switch button:hover { border-color: var(--line-strong); }
+.state-switch button.is-on { border-color: var(--primary-700); background: var(--primary-50); color: var(--primary-900); }
+.state-switch .mono { margin-inline-start: auto; color: var(--faint); font-size: 0.625rem; }
+.rfunnel { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; }
+.rstep { position: relative; padding: 0.75rem 0.625rem 0.875rem; border-inline-end: 1px solid var(--line-soft); }
+.rstep:last-child { border-inline-end: 0; }
+.rstep__name { font-size: 0.6875rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rstep__en { font-size: 0.625rem; color: var(--faint); direction: ltr; text-align: start; }
+.rstep__val { font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 0.25rem; }
+.rstep__bar { height: 88px; display: flex; align-items: flex-end; margin-top: 0.5rem; }
+.rstep__bar i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: var(--primary-700); transition: height 400ms var(--ease); }
+.rstep__conv { margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+.rstep__time { margin-top: 0.25rem; font-size: 0.625rem; color: var(--muted); display: flex; align-items: center; gap: 0.2rem; }
+.hbar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 70px; align-items: center; gap: 0.75rem; padding: 0.375rem 0; font-size: 0.75rem; }
+.hbar__track { height: 10px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+.hbar__track i { display: block; height: 100%; border-radius: inherit; }
+.hbar__val { text-align: end; font-variant-numeric: tabular-nums; font-weight: 700; }
+.hbar__val small { color: var(--muted); font-weight: 600; margin-inline-start: 0.25rem; }
+.tip { position: relative; display: inline-flex; }
+.tip[data-tip]:hover::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 10; width: max-content; max-width: 240px; padding: 0.375rem 0.5rem; border-radius: 6px; background: rgb(15 23 42 / 0.94); color: #fff; font-size: 0.6875rem; font-weight: 600; line-height: 1.5; white-space: normal; }
+@media (max-width: 1200px) { .as-grid { grid-template-columns: 1fr; } .rfunnel { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rstep:nth-child(4) { border-inline-end: 0; } }
+.page { gap: 0.875rem; padding-top: 1.125rem; }
+.stack { gap: 0.875rem; }
+.seg { background: #fff; border: 1px solid #e3e9f1; border-radius: 12px; padding: 3px; height: 2.5rem; align-items: center; }
+.seg button { height: 2rem; border-radius: 9px; font-size: 0.8rem; font-weight: 600; color: var(--ink-2); padding-inline: 0.75rem; white-space: nowrap; }
+.seg button:hover { background: var(--primary-50); color: var(--primary-900); }
+.seg button[aria-pressed='true'], .seg button[aria-pressed='true']:hover { background: var(--primary); color: #fff; box-shadow: none; }
+.btn { border-color: #e3e9f1; }
+
+.ph { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ph__title { display: flex; align-items: center; gap: 0.75rem; }
+.ph__mark { width: 2.5rem; height: 2.5rem; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(160deg, var(--primary-900), var(--primary-700)); color: #fff; box-shadow: 0 6px 14px rgb(var(--primary-rgb) / 0.22); }
+.ph__mark .ic { font-size: 1.375rem; }
+.ph h1 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.ph p { margin: 0; font-size: 0.8125rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+.live { display: inline-flex; align-items: center; gap: 0.375rem; }
+.live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgb(21 128 61 / 0.14); animation: live 2.4s ease-in-out infinite; }
+@keyframes live { 50% { box-shadow: 0 0 0 5px rgb(21 128 61 / 0); } }
+.ph .seg button { padding-inline: 0.875rem; }
+
+.tabs { align-self: flex-start; gap: 2px; padding: 3px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04); }
+.tabs button { height: 2.25rem; padding: 0 1rem; border-radius: 9px; color: var(--muted); font-size: 0.8125rem; font-weight: 600; gap: 0.5rem; transition: background-color 0.15s, color 0.15s; }
+.tabs button::after { display: none; }
+.tabs button:hover:not([aria-selected='true']) { background: var(--primary-50); color: var(--primary-900); }
+.tabs button[aria-selected='true'] { background: var(--primary); color: #fff; }
+.tabs .count { background: #f1f4f8; color: var(--muted); font-weight: 700; line-height: 1.25rem; }
+.tabs button[aria-selected='true'] .count { background: rgb(255 255 255 / 0.2); color: #fff; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04); overflow: hidden; }
+.kpi { position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem; border-inline-start: 1px solid #f0f3f7; }
+.kpi:first-child { border-inline-start: 0; background: linear-gradient(180deg, var(--primary-50), #fff); }
+.kpi__label { display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.kpi__label .ic { font-size: 1rem; color: var(--faint); }
+.kpi__value { font-size: 1.625rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi__value small { margin-inline-start: 0.25rem; font-size: 0.75rem; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.kpi__meta { font-size: 0.6875rem; color: var(--muted); }
+.kpi .spark { top: 1rem; inset-inline-end: 1.25rem; width: 64px; height: 24px; opacity: 0.85; }
+
+.card { border: 0; border-radius: 16px; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04); }
+.card__head { padding: 0.875rem 1.25rem; border-bottom-color: #f1f4f8; }
+.card__head h2, .card__head h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 700; }
+.card__body { padding: 1rem 1.25rem; }
+.n-pill { padding: 0 7px; border-radius: 999px; background: #fff7ed; color: #b45309; font-size: 0.6875rem; font-weight: 700; line-height: 1.25rem; }
+.list__item { padding: 0.75rem 1.25rem; border-bottom-color: #f1f4f8; }
+.list__item:hover { background: #fafbfd; }
+
+.camp-top { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0.875rem; align-items: stretch; }
+.apv b { font-size: 0.8125rem; }
+.apv__sub { font-size: 0.6875rem; color: var(--muted); }
+.apv__budget { font-size: 0.8125rem; font-variant-numeric: tabular-nums; margin-inline-end: 0.5rem; }
+.apv__reject { color: var(--bad); }
+.apv__reject:hover { background: #fdeaea; color: var(--bad); }
+.c-icon { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--primary-50); color: var(--primary-800); }
+.c-icon .ic { font-size: 1.125rem; }
+.c-icon--teal { background: #e8f4f4; color: #1c585c; }
+.wb { display: flex; gap: 0.875rem; padding: 1rem 1.25rem; background: linear-gradient(160deg, #eef7f6, #fff 70%); color: #1c585c; }
+.wb__icon { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: #dcefed; color: #1c585c; }
+.wb__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.wb__k { font-size: 0.75rem; font-weight: 600; opacity: 0.8; }
+.wb__n { font-size: 1.625rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.wb__n small { font-size: 0.8125rem; font-weight: 600; opacity: 0.85; }
+.wb p { margin: 0 0 0.5rem; font-size: 0.75rem; line-height: 1.7; color: var(--ink-2); }
+.wb .btn { border: 0; background: #dcefed; color: #1c585c; }
+.wb .btn:hover { background: #c9e6e3; }
+
+.bar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.bar__search { flex: 1; min-width: 180px; max-width: 320px; }
+.bar .input { height: 2.5rem; border-color: #e3e9f1; border-radius: 12px; background: #fff; }
+.bar > .btn, .bar .tip > .btn { height: 2.5rem; border-radius: 12px; }
+.fresh { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--muted); }
+.fresh::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+
+.table-wrap { border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04); }
+.table { font-size: 0.8125rem; }
+.table thead th { position: sticky; top: 0; z-index: 2; padding: 0.75rem 1rem; background: #fbfaf3; color: var(--primary-900); font-size: 0.75rem; font-weight: 700; text-align: start; border-bottom: 1px solid #efe9cf; }
+.table thead th.num { text-align: end; }
+.table td { padding: 0.75rem 1rem; border-bottom: 1px solid #f1f4f8; }
+.table tbody tr { transition: background-color 0.15s; }
+.table tbody tr:hover { background: #fafbfd; }
+.card .table td, .card .table thead th { padding-inline: 0.625rem; }
+.card .table td:first-child, .card .table thead th:first-child { padding-inline-start: 1.25rem; }
+.card .table thead th { background: #fff; color: var(--muted); border-bottom-color: #f1f4f8; }
+.t-person { display: flex; align-items: center; gap: 0.75rem; }
+.t-av { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--primary-50); color: var(--primary-900); font-size: 0.6875rem; font-weight: 700; }
+.t-name { font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.t-sub { margin-top: 0.125rem; font-size: 0.6875rem; color: var(--faint); }
+.t-sub .ltr { unicode-bidi: isolate; }
+.t-money b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.t-money small { margin-inline-start: 0.25rem; font-size: 0.6875rem; font-weight: 600; color: var(--muted); }
+.t-acts { display: flex; justify-content: flex-end; gap: 0.25rem; opacity: 0; transition: opacity 0.15s; }
+tr:hover .t-acts, tr:focus-within .t-acts, .row-h:hover .t-acts, .row-h:focus-within .t-acts { opacity: 1; }
+.row-h .t-acts { min-width: 4.25rem; }
+.t-act { width: 2rem; height: 2rem; display: grid; place-items: center; border: 0; border-radius: 8px; background: #f4f6f9; color: var(--ink-2); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.t-act .ic { font-size: 1.0625rem; }
+.t-act:hover { background: var(--primary-50); color: var(--primary-900); }
+.t-act--wa:hover { background: #ecfdf3; color: #15803d; }
+.t-act:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 1px; }
+
+.st-pill { display: inline-flex; align-items: center; gap: 0.375rem; height: 1.5rem; padding: 0 0.625rem; border-radius: 999px; background: #f4f6f9; color: var(--ink-2); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.st-pill:not(:has(.ic))::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.st-pill .ic { font-size: 0.875rem; }
+.st-pill--active { background: var(--ok-bg); color: var(--ok-ink); }
+.st-pill--pending, .st-pill--due { background: #fff7ed; color: #b45309; }
+.st-pill--late, .st-pill--rejected { background: #fdeaea; color: var(--bad); }
+.st-pill--paused { background: #eff6ff; color: #1d4ed8; }
+.roas { display: inline-block; min-width: 3rem; padding: 0.125rem 0.5rem; border-radius: 8px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.roas--ok { background: var(--ok-bg); color: var(--ok-ink); }
+.roas--warn { background: #fff7ed; color: #b45309; }
+.roas--bad { background: #fdeaea; color: var(--bad); }
+.spend { min-width: 170px; }
+.spend__nums { align-items: baseline; font-size: 0.75rem; color: var(--ink-2); margin-bottom: 0.375rem; }
+.spend__nums em { font-style: normal; color: var(--faint); }
+.spend__nums b { font-size: 0.6875rem; color: var(--muted); }
+.spend__nums b.is-high { color: #b45309; }
+.spend .meter { height: 4px; }
+
+.li-name { font-size: 0.8125rem; font-weight: 700; }
+.li-sub { margin-top: 0.125rem; font-size: 0.75rem; color: var(--muted); }
+.li-sub .ltr { unicode-bidi: isolate; color: var(--faint); }
+.li-last { color: var(--primary-800); font-weight: 700; }
+.day-chip { min-width: 2.75rem; height: 2.75rem; border-radius: 12px; background: #f4f6f9; font-size: 0.875rem; }
+.day-chip--last { background: var(--primary-50); color: var(--primary-900); box-shadow: inset 0 0 0 1px var(--primary-200); }
+.risk-ic { width: 2.75rem; height: 2.75rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; }
+.risk-ic--warn { background: #fff7ed; color: #d97706; }
+.risk-ic--bad { background: #fdeaea; color: var(--bad); }
+.owner__av { width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--primary-100); color: var(--primary-900); font-size: 0.625rem; font-weight: 700; }
+.renew { border: 0; border-radius: 14px; background: #f8fafc; }
+.renew--blocked { background: #fff8f8; box-shadow: inset 0 0 0 1px #fde2e2; }
+.phone { width: 280px; }
+.phone__screen { height: 520px; }
+.rstep { border-inline-end-color: #f1f4f8; }
+.rstep__bar i { border-radius: 8px 8px 3px 3px; }
+.hbar { grid-template-columns: 160px minmax(0, 1fr) 72px; padding: 0.5rem 0; }
+.hbar__track { height: 8px; background: #f1f4f8; }
+.hbar__track i { background: var(--primary-700); }
+.hbars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+@media (max-width: 1280px) { .hbars { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .camp-top { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="page" data-page>
+  <header class="ph">
+    <div class="ph__title">
+      <span class="ph__mark"><span class="ic">campaign</span></span>
+      <div>
+        <h1>الحملات وما بعد البيع</h1>
+        <p>من 1 لـ 20 ديسمبر 2026 <span class="live">اتحدّث 9:42 ص</span></p>
+      </div>
+    </div>
+    <div class="page-head__actions">
+      <div class="seg" id="period" role="group" aria-label="الفترة">
+        <button aria-pressed="false">7 أيام</button>
+        <button aria-pressed="true">الشهر الحالي</button>
+        <button aria-pressed="false">الربع</button>
+      </div>
+      <button class="btn btn--primary" id="btn-new-campaign"><span class="ic">add</span>حملة جديدة</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button data-tab="t-campaigns" aria-selected="true">الحملات والعائد<span class="count">9</span></button>
+    <button data-tab="t-aftersale" aria-selected="false">ما بعد البيع<span class="count">14</span></button>
+    <button data-tab="t-reports" aria-selected="false" id="tab-reports">تقارير CRM</button>
+  </div>
+
+  <section id="t-campaigns" class="stack fade-in">
+    <div class="kpis" id="camp-stats"></div>
+
+    <div class="camp-top">
+      <div class="card" id="approve-bar">
+        <div class="card__head">
+          <div><h2>مستنية موافقتك <span class="n-pill" id="approve-n"></span></h2><p>الحملة مش بتتفعل ولا بتستقبل عملاء قبل الموافقة</p></div>
+        </div>
+        <div class="list" id="approve-list"></div>
+      </div>
+      <div class="card wb">
+        <span class="wb__icon"><span class="ic">nights_stay</span></span>
+        <div class="wb__body">
+          <span class="wb__k">الاسترجاع الليلي · 02:00 ص</span>
+          <b class="wb__n">37 <small>عميل رجعوا للقائمة</small></b>
+          <p>قفلوا من 90 يوم أو أكتر بسبب الميزانية أو التوقيت، واتضافوا لحملة «رجعتك تفرق» باسم آخر موظف.</p>
+          <button class="btn btn--sm" id="winback-view">عرض القائمة<span class="ic ic--sm">arrow_back</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="input-icon bar__search">
+        <span class="ic">search</span>
+        <input class="input" id="camp-q" placeholder="اسم الحملة أو كود UTM" aria-label="بحث في الحملات">
+      </div>
+      <div class="seg" id="camp-status" role="group" aria-label="الحالة">
+        <button aria-pressed="true" data-cs="">الكل</button>
+        <button aria-pressed="false" data-cs="active">شغالة</button>
+        <button aria-pressed="false" data-cs="pending">مستنية موافقة</button>
+        <button aria-pressed="false" data-cs="ended">منتهية</button>
+      </div>
+      <span class="grow"></span>
+      <button class="btn" data-open-spend=""><span class="ic">receipt_long</span>تسجيل صرف يدوي</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="camp-table"></table>
+    </div>
+  </section>
+
+  <section id="t-aftersale" class="hidden stack fade-in">
+    <div class="kpis" id="as-stats"></div>
+    <div class="as-grid">
+      <div class="stack">
+
+        <div class="card">
+          <div class="card__head">
+            <div><h2>متابعات الضمان</h2><p>مكالمات اليوم 7 و 30 و 60 و 85 من استلام العامل</p></div>
+            <div class="seg" id="day-filter" role="group" aria-label="يوم المتابعة">
+              <button aria-pressed="true" data-day="">الكل</button>
+              <button aria-pressed="false" data-day="7">يوم 7</button>
+              <button aria-pressed="false" data-day="30">يوم 30</button>
+              <button aria-pressed="false" data-day="60">يوم 60</button>
+              <button aria-pressed="false" data-day="85">يوم 85</button>
+            </div>
+          </div>
+          <div class="list" id="checkins"></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div><h2>عملاء في خطر</h2><p>تقييم 2 أو أقل، شكوى مفتوحة، أو متابعتين بدون رد</p></div>
+            <span class="badge badge--bad badge--dot" id="risk-count">5 عملاء</span>
+          </div>
+          <div class="list" id="atrisk"></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div><h2>تجديد عقود التأجير</h2><p>بتظهر قبل نهاية العقد بـ 14 يوم وبتتحول لفرصة تجديد</p></div>
+            <span class="badge badge--line">6 عقود</span>
+          </div>
+          <div class="card__body"><div class="renew-grid" id="renewals"></div></div>
+        </div>
+      </div>
+
+      <div class="stack" style="position:sticky;top:1rem">
+        <div class="card">
+          <div class="card__head">
+            <div><h3>معاينة صفحة الاستبيان</h3><p>الصفحة العامة اللي بتوصل للعميل على واتساب</p></div>
+          </div>
+          <div class="card__body stack">
+            <div class="phone">
+              <div class="phone__screen">
+                <span class="phone__notch"></span>
+                <div class="phone__bar"><img src="assets/mark.png" alt=""><div><b style="font-size:.8125rem">مكتب روافد نجد للاستقدام</b><div class="muted" style="font-size:.625rem">استبيان رضا العملاء</div></div></div>
+                <div class="phone__body" id="survey"></div>
+                <div class="phone__url">rawafdnajd.isnad.sa/s/8fK2qX</div>
+              </div>
+            </div>
+            <div>
+              <div class="label" style="margin-bottom:.375rem">حالة الصفحة</div>
+              <div class="state-switch" id="survey-states"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-reports" class="hidden stack fade-in">
+    <div class="bar">
+      <div class="seg" id="rpt-svc" role="group" aria-label="الخدمة">
+        <button aria-pressed="true" data-rsvc="all">كل الخدمات</button>
+        <button aria-pressed="false" data-rsvc="rec">استقدام</button>
+        <button aria-pressed="false" data-rsvc="lease">تأجير</button>
+        <button aria-pressed="false" data-rsvc="transfer">نقل كفالة</button>
+      </div>
+      <span class="fresh">آخر تحديث من دقيقتين</span>
+      <span class="grow"></span>
+      <label class="check" style="font-size:.75rem"><span class="switch"><input type="checkbox" id="perm-export" checked><span></span></span>صلاحية التصدير</label>
+      <span class="tip" id="export-tip">
+        <button class="btn" id="btn-export"><span class="ic">download</span>تصدير Excel</button>
+      </span>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <div><h2>قمع التحويل الكامل</h2><p>من أول تواصل لحد ما العامل يعدي فترة الضمان · الوقت بأيام العمل (الوسيط)</p></div>
+        <span class="muted" style="font-size:.75rem">التحويل الكلي <b class="num" style="color:var(--ink)" id="overall-conv"></b></span>
+      </div>
+      <div class="rfunnel" id="rfunnel"></div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card__head">
+          <div><h2>أداء الفريق</h2><p>الموظفين اللي عليهم عملاء أو فرص في الفترة</p></div>
+          <a class="btn btn--sm btn--ghost" href="control-tower.html#log"><span class="ic">history</span>سجل النشاط</a>
+        </div>
+        <div style="overflow:auto"><table class="table" id="team-table"></table></div>
+      </div>
+      <div class="card">
+        <div class="card__head">
+          <div><h2>أسباب الخسارة</h2><p>عملاء اتقفلوا وفرص اتخسرت</p></div>
+          <div class="seg" id="loss-kind" role="group" aria-label="النوع">
+            <button aria-pressed="true" data-lk="opp">الفرص</button>
+            <button aria-pressed="false" data-lk="lead">العملاء</button>
+          </div>
+        </div>
+        <div class="card__body" id="loss"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-host" id="m-reject" role="dialog" aria-modal="true" aria-labelledby="mr-t">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__icon modal__icon--bad"><span class="ic">do_not_disturb_on</span></div>
+      <div class="grow"><h2 class="modal__title" id="mr-t">رفض الحملة</h2><p class="modal__sub" id="mr-sub"></p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="field"><span class="label req">السبب</span>
+        <div class="choice-grid" style="grid-template-columns:1fr 1fr">
+          <label class="choice"><input type="radio" name="rj" value="budget"><span>الميزانية أعلى من المعتمد</span></label>
+          <label class="choice"><input type="radio" name="rj" value="utm"><span>كود UTM مستخدم قبل كده</span></label>
+          <label class="choice"><input type="radio" name="rj" value="content"><span>المحتوى محتاج تعديل</span></label>
+          <label class="choice"><input type="radio" name="rj" value="other"><span>سبب آخر</span></label>
+        </div>
+      </div>
+      <div class="field"><label class="req">ملاحظة لصاحب الحملة</label><textarea class="textarea" id="rj-note" placeholder="هتوصله كإشعار ويقدر يعدل ويبعت تاني"></textarea></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--danger" id="rj-ok">رفض وإرجاع</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-host" id="m-spend" role="dialog" aria-modal="true" aria-labelledby="ms-t">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__icon"><span class="ic">receipt_long</span></div>
+      <div class="grow"><h2 class="modal__title" id="ms-t">تسجيل صرف يدوي</h2><p class="modal__sub">للمنصات اللي مش مربوطة تلقائياً — بيتحسب في الـ ROAS فوراً</p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="field"><label class="req">الحملة</label><select class="select" id="sp-camp"></select></div>
+      <div class="grid-2">
+        <div class="field"><label class="req">المبلغ (ر.س)</label><input class="input" id="sp-amount" inputmode="decimal" dir="ltr" placeholder="0.00"></div>
+        <div class="field"><label class="req">تاريخ الصرف</label><input class="input" type="date" value="2026-12-20"></div>
+      </div>
+      <div class="field"><label>رقم الفاتورة / المرجع</label><input class="input" dir="ltr" placeholder="INV-..."></div>
+      <div class="notice notice--warn hidden" id="sp-warn"><span class="ic">warning</span><div><b>الصرف هيعدّي 80% من الميزانية</b>هيوصل إشعار لمدير التسويق تلقائياً.</div></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="sp-ok">تسجيل</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/crm.js"></script>
+<script>
+const isReports = location.hash === '#reports';
+CRM.mount({ active: isReports ? 'reports' : 'growth', title: isReports ? 'تقارير CRM' : 'الحملات وما بعد البيع' });
+const { icon, avatar, esc, fmt, sar, REPS } = CRM;
+
+const campaigns = [
+  { id: 'c1', name: 'تأشيرتك أسرع', channel: 'سناب شات', svc: 'rec', status: 'active', utm: 'snap_visa_fast', promo: 'FAST26', budget: 45000, spend: 38900, leads: 612, paid: 41, revenue: 312400 },
+  { id: 'c2', name: 'عاملتك خلال 30 يوم', channel: 'جوجل', svc: 'rec', status: 'active', utm: 'g_30days_dec', promo: '', budget: 30000, spend: 17250, leads: 288, paid: 22, revenue: 168700 },
+  { id: 'c3', name: 'تأجير شهري مرن', channel: 'انستجرام', svc: 'lease', status: 'active', utm: 'ig_lease_flex', promo: 'FLEX10', budget: 20000, spend: 19400, leads: 341, paid: 18, revenue: 54600 },
+  { id: 'c4', name: 'رجعتك تفرق', channel: 'واتساب', svc: 'rec', status: 'active', utm: 'wa_winback_q4', promo: 'BACK500', budget: 6000, spend: 2150, leads: 37, paid: 6, revenue: 46800, winback: true },
+  { id: 'c5', name: 'نقل كفالة بدون تعقيد', channel: 'تيك توك', svc: 'transfer', status: 'pending', utm: 'tt_transfer_easy', promo: '', budget: 15000, spend: 0, leads: 0, paid: 0, revenue: 0, by: 'ريم الزهراني' },
+  { id: 'c6', name: 'رمضان 2027 — حجز مبكر', channel: 'سناب شات', svc: 'rec', status: 'pending', utm: 'snap_ramadan27', promo: 'RMD27', budget: 60000, spend: 0, leads: 0, paid: 0, revenue: 0, by: 'خالد المطيري' },
+  { id: 'c7', name: 'سائق خاص للعائلة', channel: 'جوجل', svc: 'rec', status: 'paused', utm: 'g_driver_family', promo: '', budget: 12000, spend: 9100, leads: 96, paid: 3, revenue: 23100 },
+  { id: 'c8', name: 'اليوم الوطني', channel: 'إكس', svc: 'lease', status: 'ended', utm: 'x_national_day', promo: 'SA96', budget: 25000, spend: 24800, leads: 410, paid: 29, revenue: 121900 },
+  { id: 'c9', name: 'مربية بخبرة', channel: 'انستجرام', svc: 'rec', status: 'ended', utm: 'ig_nanny_exp', promo: '', budget: 10000, spend: 10000, leads: 74, paid: 2, revenue: 15600 },
+];
+const STATUS = {
+  active: ['شغالة', 'badge--ok'],
+  pending: ['مستنية موافقة', 'badge--warn'],
+  paused: ['موقوفة', 'badge--line'],
+  ended: ['منتهية', ''],
+  rejected: ['مرفوضة', 'badge--bad'],
+};
+const cs = { q: '', status: '' };
+let rejectId = null;
+
+function roasOf(c) { return c.spend ? c.revenue / c.spend : null; }
+function roasHtml(c) {
+  const r = roasOf(c);
+  if (r == null) return '<span class="faint">—</span>';
+  let cls = 'roas--bad';
+  if (r >= 4) cls = 'roas--ok';
+  else if (r >= 2) cls = 'roas--warn';
+  return '<span class="roas ' + cls + '">' + r.toFixed(1) + 'x</span>';
+}
+function kpiHtml(k) {
+  return '<div class="kpi">' + (k.spark ? CRM.sparkline(k.spark) : '') + '<span class="kpi__label">' + icon(k.icon) + k.label + '</span><span class="kpi__value">' + k.value + (k.unit ? '<small>' + k.unit + '</small>' : '') + '</span><span class="kpi__meta">' + k.meta + '</span></div>';
+}
+
+function renderCampStats() {
+  const live = campaigns.filter((c) => c.status !== 'pending' && c.status !== 'rejected');
+  const spend = live.reduce((a, c) => a + c.spend, 0);
+  const rev = live.reduce((a, c) => a + c.revenue, 0);
+  const leads = live.reduce((a, c) => a + c.leads, 0);
+  const paid = live.reduce((a, c) => a + c.paid, 0);
+  document.getElementById('camp-stats').innerHTML = [
+    { icon: 'savings', label: 'العائد على الصرف', value: (rev / spend).toFixed(1) + 'x', meta: 'الهدف <b>4.0x</b>', spark: [3.2, 3.5, 3.4, 3.9, 4.1, 4.3, 4.6] },
+    { icon: 'trending_up', label: 'العائد الصافي', value: fmt(rev), unit: 'ر.س', meta: '<span class="delta delta--up">+18%</span> عن الشهر اللي فات', spark: [30, 34, 31, 40, 44, 49, 52] },
+    { icon: 'payments', label: 'إجمالي الصرف', value: fmt(spend), unit: 'ر.س', meta: '<span class="delta delta--up">+12%</span> عن الشهر اللي فات', spark: [12, 14, 13, 17, 19, 18, 22] },
+    { icon: 'person_search', label: 'تكلفة العميل المحتمل', value: fmt(spend / leads), unit: 'ر.س', meta: fmt(leads) + ' عميل · ' + paid + ' دفعوا', spark: [70, 66, 64, 60, 61, 58, 55] },
+  ].map(kpiHtml).join('');
+}
+
+function renderApprovals() {
+  const pending = campaigns.filter((c) => c.status === 'pending');
+  document.getElementById('approve-bar').classList.toggle('hidden', !pending.length);
+  document.getElementById('approve-n').textContent = pending.length;
+  document.getElementById('approve-list').innerHTML = pending.map((c) =>
+    '<div class="list__item apv"><span class="c-icon">' + icon(CRM.service(c.svc).icon) + '</span>' +
+      '<div class="grow"><b>' + esc(c.name) + '</b><div class="apv__sub">' + esc(c.by) + ' · ' + c.channel + '</div></div>' +
+      '<b class="apv__budget">' + sar(c.budget) + '</b>' +
+      '<button class="btn btn--sm btn--ghost apv__reject" data-reject="' + c.id + '">رفض</button>' +
+      '<button class="btn btn--sm btn--primary" data-approve="' + c.id + '">' + icon('check') + 'موافقة</button>' +
+    '</div>'
+  ).join('');
+}
+
+function renderCampaigns() {
+  const rows = campaigns.filter((c) => {
+    if (cs.status === 'active' && c.status !== 'active') return false;
+    if (cs.status === 'pending' && c.status !== 'pending') return false;
+    if (cs.status === 'ended' && !['ended', 'paused', 'rejected'].includes(c.status)) return false;
+    if (cs.q) {
+      const q = cs.q.toLowerCase();
+      if (!(c.name.includes(cs.q) || c.utm.includes(q) || c.promo.toLowerCase().includes(q))) return false;
+    }
+    return true;
+  });
+  let html = '<thead><tr><th>الحملة</th><th>الحالة</th><th>الميزانية والصرف</th><th class="num">عملاء</th><th class="num">دفعوا</th><th class="num">العائد الصافي</th><th class="num">العائد على الصرف</th><th><span class="sr-only">إجراءات</span></th></tr></thead><tbody>';
+  rows.forEach((c) => {
+    const pct = c.budget ? Math.min(100, Math.round((c.spend / c.budget) * 100)) : 0;
+    let meter = 'meter--ok';
+    if (pct >= 95) meter = 'meter--bad';
+    else if (pct >= 80) meter = 'meter--warn';
+    const st = STATUS[c.status];
+    const svc = CRM.service(c.svc);
+    const canSpend = c.status !== 'pending' && c.status !== 'rejected';
+    html += '<tr>' +
+      '<td><div class="t-person"><span class="c-icon' + (c.winback ? ' c-icon--teal' : '') + '">' + icon(c.winback ? 'replay' : svc.icon) + '</span><div><div class="t-name">' + esc(c.name) + '</div><div class="t-sub">' + c.channel + ' · ' + svc.label + ' · <span class="ltr">utm=' + esc(c.utm) + '</span></div></div></div></td>' +
+      '<td><span class="st-pill st-pill--' + c.status + '">' + st[0] + '</span></td>' +
+      '<td><div class="spend"><div class="spend__nums"><span>' + fmt(c.spend) + ' <em>من ' + fmt(c.budget) + '</em></span><b class="' + (pct >= 80 ? 'is-high' : '') + '">' + pct + '%</b></div><div class="meter ' + meter + '"><i style="width:' + pct + '%"></i></div></div></td>' +
+      '<td class="num">' + (c.leads ? fmt(c.leads) : '<span class="faint">—</span>') + '</td>' +
+      '<td class="num">' + (c.paid ? fmt(c.paid) : '<span class="faint">—</span>') + '</td>' +
+      '<td class="num t-money">' + (c.revenue ? '<b>' + fmt(c.revenue) + '</b><small>ر.س</small>' : '<span class="faint">—</span>') + '</td>' +
+      '<td class="num">' + roasHtml(c) + '</td>' +
+      '<td><div class="t-acts">' + (canSpend ? '<button class="t-act" data-open-spend="' + c.id + '" aria-label="تسجيل صرف على ' + esc(c.name) + '" title="تسجيل صرف يدوي">' + icon('add_card') + '</button>' : '') + '</div></td>' +
+    '</tr>';
+  });
+  if (!rows.length) html += '<tr><td colspan="8"><div class="empty">' + icon('search_off') + '<b>مفيش حملات بالشكل ده</b><span>غيّر الحالة أو كلمة البحث</span></div></td></tr>';
+  document.getElementById('camp-table').innerHTML = html + '</tbody>';
+}
+
+function renderCampaignTab() { renderCampStats(); renderApprovals(); renderCampaigns(); }
+
+document.getElementById('camp-q').addEventListener('input', (e) => { cs.q = e.target.value.trim(); renderCampaigns(); });
+document.getElementById('camp-status').addEventListener('click', (e) => { const b = e.target.closest('[data-cs]'); if (!b) return; cs.status = b.dataset.cs; renderCampaigns(); });
+document.getElementById('winback-view').onclick = () => { cs.q = 'winback'; document.getElementById('camp-q').value = 'winback'; renderCampaigns(); };
+document.getElementById('btn-new-campaign').onclick = () => CRM.toast('الحملة الجديدة بتتعمل كمسودة وبتروح لمدير التسويق للموافقة', 'info');
+
+const spSel = document.getElementById('sp-camp');
+let spCamp = null;
+function openSpend(id) {
+  spSel.innerHTML = campaigns.filter((c) => c.status !== 'pending' && c.status !== 'rejected').map((c) => '<option value="' + c.id + '"' + (c.id === id ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('');
+  document.getElementById('sp-amount').value = '';
+  document.getElementById('sp-warn').classList.add('hidden');
+  CRM.openModal('m-spend');
+}
+function checkSpend() {
+  const c = campaigns.find((x) => x.id === spSel.value);
+  const amt = parseFloat(document.getElementById('sp-amount').value) || 0;
+  spCamp = c;
+  document.getElementById('sp-warn').classList.toggle('hidden', !(c && (c.spend + amt) / c.budget >= 0.8 && amt > 0));
+}
+spSel.onchange = checkSpend;
+document.getElementById('sp-amount').addEventListener('input', checkSpend);
+document.getElementById('sp-ok').onclick = () => {
+  checkSpend();
+  const amt = parseFloat(document.getElementById('sp-amount').value);
+  if (!amt || amt <= 0) return CRM.toast('اكتب مبلغ أكبر من صفر', 'warn');
+  const before = spCamp.spend;
+  const target = spCamp;
+  target.spend += amt;
+  CRM.closeModal('m-spend');
+  renderCampaignTab();
+  CRM.toast('اتسجل ' + sar(amt) + ' على «' + esc(target.name) + '»', 'ok', { label: 'تراجع', run: () => { target.spend = before; renderCampaignTab(); } });
+};
+
+document.getElementById('rj-ok').onclick = () => {
+  if (!document.querySelector('input[name=rj]:checked')) return CRM.toast('اختار سبب الرفض', 'warn');
+  if (!document.getElementById('rj-note').value.trim()) return CRM.toast('اكتب ملاحظة لصاحب الحملة', 'warn');
+  const c = campaigns.find((x) => x.id === rejectId);
+  c.status = 'rejected';
+  CRM.closeModal('m-reject');
+  renderCampaignTab();
+  CRM.toast('اترفضت «' + esc(c.name) + '» ووصل إشعار لـ ' + esc(c.by), 'info');
+};
+
+const checkins = [
+  { day: 7, name: 'سلطان الحربي', worker: 'ماريا سانتوس', nat: 'الفلبين', req: 'REQ-30418', rep: 'r1', due: 'اليوم', state: 'due' },
+  { day: 7, name: 'أمل السبيعي', worker: 'جوي أكينيي', nat: 'كينيا', req: 'REQ-30402', rep: 'r2', due: 'اليوم', state: 'due' },
+  { day: 30, name: 'ناصر الشمري', worker: 'نانسي أتيم', nat: 'أوغندا', req: 'REQ-30177', rep: 'r3', due: 'متأخر يوم', state: 'late' },
+  { day: 30, name: 'مها العنزي', worker: 'ريتشل دلا كروز', nat: 'الفلبين', req: 'REQ-30160', rep: 'r1', due: 'اليوم', state: 'done', rating: 5 },
+  { day: 60, name: 'بندر القرني', worker: 'سيتي نورهاليزا', nat: 'إندونيسيا', req: 'REQ-29944', rep: 'r4', due: 'بكرة', state: 'upcoming' },
+  { day: 60, name: 'لطيفة الرشيدي', worker: 'تيجست ألمو', nat: 'إثيوبيا', req: 'REQ-29921', rep: 'r5', due: 'اليوم', state: 'done', rating: 2 },
+  { day: 85, name: 'فيصل العمري', worker: 'كومالي بيريرا', nat: 'سريلانكا', req: 'REQ-29760', rep: 'r2', due: 'اليوم', state: 'due', last: true },
+];
+const atRisk = [
+  { name: 'لطيفة الرشيدي', why: 'تقييم 2 من 5 في متابعة يوم 60', icon: 'star_half', tone: 'warn', rep: 'r5', req: 'REQ-29921' },
+  { name: 'ياسر المالكي', why: 'شكوى مفتوحة: العاملة رافضة الشغل', icon: 'report', tone: 'bad', rep: 'r6', req: 'REQ-29877' },
+  { name: 'منى الجهني', why: 'متابعتين بدون رد (يوم 30 ويوم 60)', icon: 'phone_missed', tone: 'warn', rep: 'r3', req: 'REQ-29702' },
+  { name: 'حمد الثبيتي', why: 'طلب استبدال خلال فترة الضمان', icon: 'sync_problem', tone: 'bad', rep: 'r4', req: 'REQ-29655' },
+  { name: 'عبير الخالدي', why: 'تقييم 1 من 5 على استبيان التأجير', icon: 'sentiment_dissatisfied', tone: 'bad', rep: 'r1', req: 'LSE-11820' },
+];
+const renewals = [
+  { name: 'محمد الفيفي', contract: 'LSE-11702', worker: 'عاملة منزلية · الفلبين', days: 3, amount: 3450, rep: 'r2' },
+  { name: 'دانة الأحمري', contract: 'LSE-11688', worker: 'مربية أطفال · كينيا', days: 6, amount: 3900, rep: 'r5', blocked: 'شكوى مفتوحة CMP-2291 لازم تتقفل الأول' },
+  { name: 'تركي اليامي', contract: 'LSE-11655', worker: 'سائق خاص · بنغلاديش', days: 9, amount: 2950, rep: 'r4' },
+  { name: 'مشاعل الشهراني', contract: 'LSE-11640', worker: 'طباخة · الهند', days: 11, amount: 3600, rep: 'r1', done: true },
+  { name: 'راكان السهلي', contract: 'LSE-11611', worker: 'عاملة منزلية · أوغندا', days: 13, amount: 3200, rep: 'r6' },
+  { name: 'وليد البقمي', contract: 'LSE-11598', worker: 'ممرضة منزلية · الفلبين', days: 14, amount: 5100, rep: 'r3' },
+];
+let dayFilter = '';
+
+function renderAsStats() {
+  const due = checkins.filter((c) => c.state === 'due' || c.state === 'late').length;
+  document.getElementById('as-stats').innerHTML = [
+    { icon: 'call', label: 'متابعات اليوم', value: due, meta: 'منهم <b class="timer--bad">1</b> متأخرة' },
+    { icon: 'star', label: 'متوسط التقييم', value: '4.3', unit: 'من 5', meta: '212 رد على الاستبيان', spark: [4, 4.1, 4.05, 4.2, 4.15, 4.3, 4.3] },
+    { icon: 'shield', label: 'عدّوا الضمان', value: '91%', meta: '<span class="delta delta--up">+3%</span> عن الربع اللي فات', spark: [86, 87, 88, 88, 90, 89, 91] },
+    { icon: 'autorenew', label: 'نسبة التجديد', value: '68%', meta: '6 عقود في آخر 14 يوم', spark: [61, 63, 62, 65, 64, 67, 68] },
+  ].map(kpiHtml).join('');
+}
+
+function renderCheckins() {
+  const rows = checkins.filter((c) => !dayFilter || String(c.day) === dayFilter);
+  document.getElementById('checkins').innerHTML = rows.length ? rows.map((c, i) => {
+    const rep = CRM.rep(c.rep);
+    let status = '<span class="st-pill st-pill--due">' + c.due + '</span>';
+    if (c.state === 'late') status = '<span class="st-pill st-pill--late">' + c.due + '</span>';
+    if (c.state === 'upcoming') status = '<span class="st-pill">' + c.due + '</span>';
+    if (c.state === 'done') status = '<span class="st-pill ' + (c.rating <= 2 ? 'st-pill--late' : 'st-pill--active') + '">' + icon('star', 'ic--fill') + c.rating + ' من 5</span>';
+    const acts = c.state === 'done' ? '' :
+      '<button class="t-act t-act--wa" data-survey="' + i + '" aria-label="إرسال الاستبيان لـ ' + esc(c.name) + '" title="إرسال الاستبيان على واتساب">' + icon('send') + '</button>' +
+      '<button class="t-act" data-checkin="' + i + '" aria-label="تسجيل متابعة مع ' + esc(c.name) + '" title="اتصال">' + icon('call') + '</button>';
+    return '<div class="list__item row-h"><span class="day-chip' + (c.last ? ' day-chip--last' : '') + '">' + c.day + '<small>يوم</small></span>' +
+      '<div class="grow"><b class="li-name">' + esc(c.name) + '</b><div class="li-sub">' + esc(c.worker) + ' · ' + c.nat + ' · <span class="ltr">' + c.req + '</span>' + (c.last ? ' · <b class="li-last">آخر متابعة قبل نهاية الضمان</b>' : '') + '</div></div>' +
+      status + '<span class="owner"><span class="owner__av">' + rep.short + '</span></span>' +
+      '<div class="t-acts">' + acts + '</div></div>';
+  }).join('') : '<div class="empty">' + icon('event_available') + '<b>مفيش متابعات في اليوم ده</b></div>';
+}
+
+function renderAtRisk() {
+  document.getElementById('atrisk').innerHTML = atRisk.map((a, i) =>
+    '<div class="list__item row-h"><span class="risk-ic risk-ic--' + a.tone + '">' + icon(a.icon) + '</span>' +
+    '<div class="grow"><b class="li-name">' + esc(a.name) + '</b><div class="li-sub">' + esc(a.why) + ' · <span class="ltr">' + a.req + '</span></div></div>' +
+    '<span class="owner"><span class="owner__av">' + CRM.rep(a.rep).short + '</span></span>' +
+    '<div class="t-acts"><button class="t-act" data-risk="' + i + '" aria-label="خطة استرجاع لـ ' + esc(a.name) + '" title="خطة استرجاع">' + icon('assignment_ind') + '</button></div></div>'
+  ).join('');
+  document.getElementById('risk-count').textContent = atRisk.length + ' عملاء';
+}
+
+function renderRenewals() {
+  document.getElementById('renewals').innerHTML = renewals.map((r, i) => {
+    const rep = CRM.rep(r.rep);
+    const tone = r.days <= 5 ? 'var(--bad)' : r.days <= 9 ? 'var(--warn)' : 'var(--ink)';
+    let action;
+    if (r.blocked) action = '<div class="notice notice--bad" style="padding:.4rem .5rem"><span class="ic ic--sm">lock</span><div>' + esc(r.blocked) + '</div></div><button class="btn btn--sm" disabled>' + icon('autorenew') + 'إنشاء فرصة تجديد</button>';
+    else if (r.done) action = '<span class="badge badge--ok">' + icon('check') + 'اتعملت فرصة OPP-20517</span>';
+    else action = '<button class="btn btn--sm btn--soft" data-renew="' + i + '">' + icon('autorenew') + 'إنشاء فرصة تجديد</button>';
+    return '<div class="renew' + (r.blocked ? ' renew--blocked' : '') + '">' +
+      '<div class="row row--between"><div><b style="font-size:.8125rem">' + esc(r.name) + '</b><div class="mono ltr faint">' + r.contract + '</div></div><div style="text-align:end"><div class="renew__days" style="color:' + tone + '">' + r.days + '</div><div class="muted" style="font-size:.625rem">يوم متبقي</div></div></div>' +
+      '<div class="muted" style="font-size:.75rem">' + esc(r.worker) + '</div>' +
+      '<div class="row row--between" style="font-size:.75rem"><span class="row" style="gap:.3rem">' + avatar(rep, 'xs') + rep.name + '</span><b class="num">' + sar(r.amount) + ' / شهر</b></div>' +
+      action + '</div>';
+  }).join('');
+}
+
+const SURVEY_STATES = [
+  { id: 'available', label: 'متاح', code: '200' },
+  { id: 'answered', label: 'تم الرد قبل كده', code: '409' },
+  { id: 'expired', label: 'انتهت المهلة', code: '410' },
+  { id: 'invalid', label: 'رابط غير صحيح', code: '404' },
+  { id: 'submitted', label: 'تم الإرسال', code: '201' },
+  { id: 'closed', label: 'المكتب قفله', code: '423' },
+  { id: 'rate', label: 'محاولات كتير', code: '429' },
+  { id: 'error', label: 'خطأ في الخادم', code: '500' },
+];
+let surveyState = 'available';
+let stars = 0;
+
+function stateMsg(tone, ic, title, text, extra) {
+  return '<div class="state-msg"><span class="icon-box icon-box--' + tone + '">' + icon(ic) + '</span><b>' + title + '</b><p>' + text + '</p>' + (extra || '') + '</div>';
+}
+function renderSurvey() {
+  const el = document.getElementById('survey');
+  const labels = ['', 'سيئة جداً', 'مش راضي', 'مقبولة', 'كويسة', 'ممتازة'];
+  switch (surveyState) {
+    case 'available':
+      el.innerHTML = '<div><b style="font-size:.9375rem">أهلاً أستاذ سلطان،</b><p class="muted" style="margin:.25rem 0 0;font-size:.75rem;line-height:1.7">مر أسبوع على استلامك العاملة ماريا سانتوس. إيه تقييمك لتجربتك معانا لحد دلوقتي؟</p></div>' +
+        '<div class="stars" role="radiogroup" aria-label="التقييم">' + [1, 2, 3, 4, 5].map((n) => '<button type="button" role="radio" aria-checked="' + (n === stars) + '" aria-label="' + n + ' من 5" data-star="' + n + '" class="' + (n <= stars ? 'is-on' : '') + '">' + icon('star') + '</button>').join('') + '</div>' +
+        '<div style="text-align:center;font-size:.75rem;font-weight:700;min-height:1.2em;color:var(--primary-800)">' + (labels[stars] || '') + '</div>' +
+        '<div class="field"><label>تحب تضيف تعليق؟ <span class="faint">(اختياري)</span></label><textarea class="textarea" maxlength="500" placeholder="رأيك بيفرق معانا"></textarea></div>' +
+        '<button class="btn btn--primary" style="width:100%;height:2.75rem" id="sv-send"' + (stars ? '' : ' disabled') + '>إرسال التقييم</button>' +
+        '<p class="faint" style="margin:0;text-align:center;font-size:.625rem">الرابط صالح لحد 27 ديسمبر 2026</p>';
+      break;
+    case 'answered': el.innerHTML = stateMsg('info', 'task_alt', 'وصلنا ردك قبل كده', 'سجلنا تقييمك يوم 14 ديسمبر. شكراً لوقتك، ولو عندك ملاحظة جديدة تقدر تكلم الفرع مباشرة.', '<a class="btn btn--sm" href="#">' + icon('call') + 'اتصل بالفرع</a>'); break;
+    case 'expired': el.innerHTML = stateMsg('warn', 'schedule', 'الرابط ده انتهت صلاحيته', 'روابط الاستبيان بتفضل شغالة 7 أيام بس. لو حابب تقيّم تجربتك، رد على رسالة الواتساب وهنبعتلك رابط جديد.'); break;
+    case 'invalid': el.innerHTML = stateMsg('bad', 'link_off', 'الرابط مش صحيح', 'اتأكد إنك فتحت الرابط كامل من رسالة الواتساب من غير ما يتقص منه حاجة.'); break;
+    case 'submitted': el.innerHTML = stateMsg('ok', 'favorite', 'شكراً على تقييمك', 'ردك وصل لفريق خدمة العملاء. لو التقييم أقل من 3، هيكلمك مسؤول خلال يوم عمل.', '<div class="stars" aria-hidden="true">' + [1, 2, 3, 4, 5].map((n) => '<button class="' + (n <= (stars || 5) ? 'is-on' : '') + '" tabindex="-1">' + icon('star') + '</button>').join('') + '</div>'); break;
+    case 'closed': el.innerHTML = stateMsg('teal', 'lock', 'الاستبيان مقفول حالياً', 'المكتب وقف استقبال التقييمات على الطلب ده. لو عندك ملاحظة، كلمنا على 920012345.'); break;
+    case 'rate': el.innerHTML = stateMsg('warn', 'hourglass_top', 'استنى شوية وحاول تاني', 'وصلنا محاولات كتير من نفس الجهاز في وقت قصير. حاول بعد 10 دقايق.'); break;
+    case 'error': el.innerHTML = stateMsg('bad', 'cloud_off', 'حصلت مشكلة عندنا', 'مقدرناش نحفظ ردك دلوقتي. تقييمك متسجل على الجهاز وتقدر تعيد المحاولة.', '<button class="btn btn--sm" id="sv-retry">' + icon('refresh') + 'إعادة المحاولة</button>'); break;
+  }
+  document.getElementById('survey-states').innerHTML = SURVEY_STATES.map((s) => '<button class="' + (s.id === surveyState ? 'is-on' : '') + '" data-sstate="' + s.id + '" aria-pressed="' + (s.id === surveyState) + '">' + s.label + '<span class="mono">' + s.code + '</span></button>').join('');
+}
+
+function renderAfterSale() { renderAsStats(); renderCheckins(); renderAtRisk(); renderRenewals(); renderSurvey(); }
+
+document.getElementById('day-filter').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (!b) return; dayFilter = b.dataset.day; renderCheckins(); });
+
+const FUNNEL = {
+  all: [3140, 2286, 864, 702, 418, 341, 318, 291],
+  rec: [1980, 1452, 571, 468, 289, 236, 219, 198],
+  lease: [820, 596, 214, 172, 96, 78, 74, 70],
+  transfer: [340, 238, 79, 62, 33, 27, 25, 23],
+};
+const FSTAGES = [
+  ['Lead', 'عميل محتمل', '—'],
+  ['Contacted', 'تم التواصل', '0.4'],
+  ['Qualified', 'مؤهل', '2.1'],
+  ['Opportunity', 'فرصة', '0.2'],
+  ['Request', 'طلب', '3.6'],
+  ['Paid', 'دفع', '1.8'],
+  ['Delivered', 'استلم العامل', '38'],
+  ['Passed Guarantee', 'عدّى الضمان', '90'],
+];
+const FCOLORS = ['#f3df84', '#edcf48', '#d8bc42', '#a89333', '#827228', '#64571e', '#247479', '#1c585c'];
+let rsvc = 'all';
+
+function renderFunnel() {
+  const v = FUNNEL[rsvc];
+  document.getElementById('overall-conv').textContent = ((v[7] / v[0]) * 100).toFixed(1) + '%';
+  document.getElementById('rfunnel').innerHTML = FSTAGES.map((s, i) => {
+    const conv = i ? Math.round((v[i] / v[i - 1]) * 100) : null;
+    const h = Math.max(6, Math.round((v[i] / v[0]) * 88));
+    let convHtml = '<span class="faint">البداية</span>';
+    if (conv != null) {
+      const cls = conv >= 70 ? 'timer--ok' : conv >= 40 ? 'timer--warn' : 'timer--bad';
+      convHtml = '<span class="row" style="gap:2px">' + icon('arrow_back', 'ic--xs faint') + '<b class="' + cls + '">' + conv + '%</b></span>';
+    }
+    return '<div class="rstep"><div class="rstep__name">' + s[1] + '</div>' +
+      '<div class="rstep__val">' + fmt(v[i]) + '</div>' +
+      '<div class="rstep__bar"><i style="height:' + h + 'px;background:' + FCOLORS[i] + '" title="' + s[1] + ': ' + fmt(v[i]) + '"></i></div>' +
+      '<div class="rstep__conv">' + convHtml + '</div>' +
+      '<div class="rstep__time">' + icon('schedule', 'ic--xs') + (s[2] === '—' ? '—' : s[2] + ' يوم عمل') + '</div></div>';
+  }).join('');
+}
+
+const LOSS = {
+  opp: [['السعر أعلى من المنافسين', 31, 'var(--bad)'], ['مدة الانتظار طويلة', 24, 'var(--warn)'], ['مالقاش السيرة المناسبة', 17, 'var(--primary-700)'], ['التأشيرة اتأخرت', 12, 'var(--secondary)'], ['اتراجع عن الفكرة', 9, '#94a3b8'], ['أخرى', 7, '#cbd5e1']],
+  lead: [['غير مهتم حالياً', 38, 'var(--primary-700)'], ['رقم خاطئ أو لا يخصه', 21, '#94a3b8'], ['تعامل مع مكتب آخر', 18, 'var(--bad)'], ['غير مؤهل نظاماً', 11, 'var(--warn)'], ['طلب مكرر', 8, 'var(--secondary)'], ['أخرى', 4, '#cbd5e1']],
+};
+let lossKind = 'opp';
+function renderLoss() {
+  const rows = LOSS[lossKind];
+  const total = lossKind === 'opp' ? 284 : 1197;
+  const max = Math.max(...rows.map((r) => r[1]));
+  document.getElementById('loss').innerHTML = '<div class="hbars">' + rows.map((r) =>
+    '<div class="hbar"><span>' + r[0] + '</span><span class="hbar__track"><i style="width:' + Math.round((r[1] / max) * 100) + '%;opacity:' + (0.35 + (r[1] / max) * 0.65).toFixed(2) + '"></i></span><span class="hbar__val">' + r[1] + '%<small>· ' + fmt(Math.round((r[1] / 100) * total)) + '</small></span></div>'
+  ).join('') + '</div><p class="muted" style="margin:.75rem 0 0;font-size:.6875rem">الإجمالي <b class="num" style="color:var(--ink)">' + fmt(total) + '</b> ' + (lossKind === 'opp' ? 'فرصة اتخسرت' : 'عميل اتقفل') + ' في الفترة</p>';
+}
+
+const TEAM = [
+  ['r1', 214, 92, 38, 18, 412800, '14د', 96],
+  ['r2', 198, 81, 31, 14, 338500, '21د', 91],
+  ['r3', 176, 70, 27, 12, 289700, '18د', 94],
+  ['r4', 205, 74, 24, 9, 211300, '42د', 78],
+  ['r5', 142, 58, 22, 10, 241900, '26د', 88],
+  ['r6', 188, 61, 18, 6, 148600, '1س 05د', 69],
+  ['r7', 46, 14, 5, 2, 37400, '33د', 82],
+];
+function renderTeam() {
+  let html = '<thead><tr><th>الموظف</th><th class="num">عملاء</th><th class="num">مؤهل</th><th class="num">فرص كسبها</th><th class="num">التحويل</th><th class="num">العائد</th><th class="num">أول رد</th><th>الالتزام بالمهلة</th><th><span class="sr-only">إجراءات</span></th></tr></thead><tbody>';
+  TEAM.forEach((t) => {
+    const rep = CRM.rep(t[0]);
+    const conv = ((t[3] / t[1]) * 100).toFixed(1);
+    const sla = t[7];
+    html += '<tr><td><div class="t-person"><span class="t-av">' + rep.short + '</span><div><div class="t-name">' + rep.name + '</div><div class="t-sub">' + (rep.active ? 'نشط' : '<span style="color:var(--bad)">غير نشط</span>') + '</div></div></div></td>' +
+      '<td class="num">' + fmt(t[1]) + '</td><td class="num">' + fmt(t[2]) + '</td><td class="num">' + fmt(t[3]) + '</td>' +
+      '<td class="num"><b>' + conv + '%</b></td><td class="num">' + fmt(t[5]) + '</td><td class="num">' + t[6] + '</td>' +
+      '<td><div class="row" style="gap:.5rem"><div class="meter ' + (sla >= 90 ? 'meter--ok' : sla >= 80 ? 'meter--warn' : 'meter--bad') + '" style="width:48px"><i style="width:' + sla + '%"></i></div><span class="num" style="font-size:.75rem">' + sla + '%</span></div></td>' +
+      '<td><div class="t-acts"><a class="t-act" href="control-tower.html?rep=' + rep.id + '#log" aria-label="نشاط ' + rep.name + '" title="سجل النشاط">' + icon('history') + '</a></div></td></tr>';
+  });
+  document.getElementById('team-table').innerHTML = html + '</tbody>';
+}
+
+function syncExport() {
+  const ok = document.getElementById('perm-export').checked;
+  const btn = document.getElementById('btn-export');
+  btn.disabled = !ok;
+  const tip = document.getElementById('export-tip');
+  if (ok) tip.removeAttribute('data-tip'); else tip.setAttribute('data-tip', 'محتاج صلاحية Permissions.Crm.Export — كلم مدير النظام');
+}
+document.getElementById('perm-export').addEventListener('change', syncExport);
+document.getElementById('btn-export').onclick = () => CRM.toast('جاري تجهيز ملف Excel للتقرير… هيوصلك إشعار لما يخلص', 'info');
+document.getElementById('rpt-svc').addEventListener('click', (e) => { const b = e.target.closest('[data-rsvc]'); if (!b) return; rsvc = b.dataset.rsvc; renderFunnel(); });
+document.getElementById('loss-kind').addEventListener('click', (e) => { const b = e.target.closest('[data-lk]'); if (!b) return; lossKind = b.dataset.lk; renderLoss(); });
+document.getElementById('period').addEventListener('click', (e) => { if (e.target.closest('button')) CRM.toast('اتحدثت الأرقام على الفترة الجديدة', 'info'); });
+
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const ap = t.closest('[data-approve]');
+  if (ap) {
+    const c = campaigns.find((x) => x.id === ap.dataset.approve);
+    c.status = 'active';
+    renderCampaignTab();
+    return CRM.toast('اتفعلت «' + esc(c.name) + '» وبدأت تستقبل Leads', 'ok', { label: 'تراجع', run: () => { c.status = 'pending'; renderCampaignTab(); } });
+  }
+  const rj = t.closest('[data-reject]');
+  if (rj) {
+    rejectId = rj.dataset.reject;
+    const c = campaigns.find((x) => x.id === rejectId);
+    document.getElementById('mr-sub').textContent = c.name + ' · ' + c.by;
+    document.querySelectorAll('input[name=rj]').forEach((i) => (i.checked = false));
+    document.getElementById('rj-note').value = '';
+    return CRM.openModal('m-reject');
+  }
+  const sp = t.closest('[data-open-spend]');
+  if (sp) return openSpend(sp.dataset.openSpend);
+  const ci = t.closest('[data-checkin]');
+  if (ci) {
+    const c = checkins.filter((x) => !dayFilter || String(x.day) === dayFilter)[+ci.dataset.checkin];
+    c.state = 'done'; c.rating = 4;
+    renderCheckins();
+    return CRM.toast('اتسجلت متابعة يوم ' + c.day + ' مع ' + esc(c.name));
+  }
+  const sv = t.closest('[data-survey]');
+  if (sv) {
+    const c = checkins.filter((x) => !dayFilter || String(x.day) === dayFilter)[+sv.dataset.survey];
+    return CRM.toast('اتبعت رابط الاستبيان لـ ' + esc(c.name) + ' على واتساب');
+  }
+  const rk = t.closest('[data-risk]');
+  if (rk) {
+    const a = atRisk[+rk.dataset.risk];
+    return CRM.toast('اتعملت مهمة استرجاع لـ ' + esc(a.name) + ' عند ' + CRM.rep(a.rep).name + ' خلال 24 ساعة');
+  }
+  const rn = t.closest('[data-renew]');
+  if (rn) {
+    const r = renewals[+rn.dataset.renew];
+    r.done = true;
+    renderRenewals();
+    return CRM.toast('اتعملت فرصة تجديد لعقد ' + r.contract + ' عند ' + CRM.rep(r.rep).name);
+  }
+  const ss = t.closest('[data-sstate]');
+  if (ss) { surveyState = ss.dataset.sstate; return renderSurvey(); }
+  const st = t.closest('[data-star]');
+  if (st) { stars = +st.dataset.star; return renderSurvey(); }
+  if (t.closest('#sv-send')) { surveyState = 'submitted'; return renderSurvey(); }
+  if (t.closest('#sv-retry')) { surveyState = 'submitted'; return renderSurvey(); }
+});
+
+renderCampaignTab();
+renderAfterSale();
+renderFunnel();
+renderLoss();
+renderTeam();
+syncExport();
+if (isReports) document.getElementById('tab-reports').click();
+</script>
+</body>
+</html>

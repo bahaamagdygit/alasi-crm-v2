@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أعمال اليوم · إدارة علاقات العملاء · إسناد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block">
+<link rel="stylesheet" href="assets/crm.css">
+<style>
+  .q-group { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--surface-muted); border-bottom: 1px solid var(--line-soft); font-size: 0.75rem; font-weight: 800; color: var(--ink-2); }
+  .q-group .num { color: var(--muted); font-weight: 700; }
+  .q-group--late { color: var(--bad-ink); background: #fef6f6; }
+  .q-row { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.75rem; padding: 0.625rem 1rem; border-bottom: 1px solid var(--line-soft); cursor: pointer; transition: background-color var(--fast), opacity 220ms var(--ease), transform 220ms var(--ease); }
+  .q-row:hover { background: var(--surface-muted); }
+  .q-row.is-leaving { opacity: 0; transform: translateX(-24px); }
+  .q-row__main { min-width: 0; }
+  .q-row__title { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 800; white-space: nowrap; overflow: hidden; }
+  .q-row__title span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .q-row__reason { margin-top: 0.125rem; font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .q-row__when { display: flex; flex-direction: column; align-items: flex-end; gap: 0.125rem; font-size: 0.6875rem; min-width: 5.5rem; }
+  .q-row__when b { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .q-row__acts { display: flex; gap: 0.25rem; }
+  .q-row__acts .btn--done:hover { color: var(--ok); border-color: var(--ok-line); background: #f0fdf4; }
+  .alert-row { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.625rem 1rem; border-bottom: 1px solid var(--line-soft); }
+  .sk-row { display: grid; grid-template-columns: 2.25rem 1fr 6rem; gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line-soft); }
+  .ring { position: relative; width: 4.5rem; height: 4.5rem; flex-shrink: 0; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.9375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .agenda { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0.75rem; padding: 0.625rem 1rem; border-bottom: 1px solid var(--line-soft); }
+  .agenda:last-child { border-bottom: 0; }
+  .agenda time { font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .agenda b { display: block; font-size: 0.8125rem; }
+  .agenda small { color: var(--muted); font-size: 0.6875rem; }
+  .week { display: flex; align-items: flex-end; gap: 0.375rem; height: 64px; }
+  .week div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; height: 100%; justify-content: flex-end; }
+  .week i { display: block; width: 100%; border-radius: 4px 4px 2px 2px; background: var(--primary-200); }
+  .week div.is-today i { background: var(--primary-700); }
+  .week span { font-size: 0.625rem; color: var(--muted); }
+  .refreshing .ic-spin { animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main class="page" data-page>
+  <div class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ic ic--sm">today</span>Actionable Today</div>
+      <h1>صباح الخير يا سارة</h1>
+      <p>الأحد 20 ديسمبر 2026 · توقيت الرياض · <span id="refreshed">آخر تحديث 09:42 ص</span></p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn" id="refresh"><span class="ic ic-spin">refresh</span>تحديث</button>
+      <a class="btn" href="leads.html"><span class="ic">person_search</span>العملاء المحتملين</a>
+      <button class="btn btn--primary" id="next"><span class="ic">bolt</span>ابدأ بالأهم</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="split">
+    <section class="card">
+      <div style="padding:0 1rem">
+        <div class="tabs" style="border-bottom:0">
+          <button data-tab="tab-queue" aria-selected="true">قائمة الشغل <span class="count" id="c-queue">0</span></button>
+          <button data-tab="tab-alerts" aria-selected="false" id="tab-alerts-btn">تنبيهات المهلة <span class="count" id="c-alerts">0</span></button>
+        </div>
+      </div>
+      <div id="tab-queue" style="border-top:1px solid var(--line)">
+        <div class="row" style="padding:.625rem 1rem;border-bottom:1px solid var(--line-soft)">
+          <span class="muted" style="font-size:.75rem" id="filter-label">كل الشغل المفتوح النهارده</span>
+          <button class="btn btn--ghost btn--sm hidden" id="clear-filter"><span class="ic">close</span>إلغاء الفلتر</button>
+          <span class="grow"></span>
+          <div class="seg" id="svc" aria-label="الخدمة">
+            <button aria-pressed="true" data-svc="all">الكل</button>
+            <button aria-pressed="false" data-svc="rec">استقدام</button>
+            <button aria-pressed="false" data-svc="lease">تأجير</button>
+            <button aria-pressed="false" data-svc="transfer">نقل كفالة</button>
+          </div>
+        </div>
+        <div id="queue"></div>
+      </div>
+      <div id="tab-alerts" class="hidden" style="border-top:1px solid var(--line)">
+        <div class="notice notice--info" style="margin:.75rem 1rem"><span class="ic">visibility</span><div>العرض هنا للقراءة بس. التصعيد بيتعمل تلقائياً من قواعد المهلة، والتصرف بيكون من ملف العميل.</div></div>
+        <div id="alerts"></div>
+      </div>
+    </section>
+
+    <aside class="stack">
+      <section class="card">
+        <div class="card__head"><h3>يومي</h3><span class="badge badge--line" id="day-left"></span></div>
+        <div class="card__body row" style="gap:1rem">
+          <div class="ring" id="ring"></div>
+          <div class="grow">
+            <div class="kv"><span>اتنفذ</span><b id="p-done">0</b></div>
+            <div class="kv"><span>فاضل</span><b id="p-left">0</b></div>
+            <div class="kv"><span>متأخر</span><b id="p-late" style="color:var(--bad)">0</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h3>الحمل الحالي</h3><a class="btn btn--ghost btn--sm" href="control-tower.html">برج المراقبة</a></div>
+        <div class="card__body">
+          <div class="row row--between"><span class="muted" style="font-size:.75rem">عملاء مفتوحين عليّ</span><b class="num" style="font-size:1.125rem">41 <span class="muted" style="font-size:.75rem">/ 60</span></b></div>
+          <div class="meter meter--ok" style="margin-top:.5rem"><i style="width:68%"></i></div>
+          <div class="grid-2" style="margin-top:.875rem;gap:.5rem">
+            <div><div class="muted" style="font-size:.6875rem">الالتزام بالمهلة</div><b class="num">92%</b></div>
+            <div><div class="muted" style="font-size:.6875rem">متوسط أول رد</div><b class="num">18 د</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h3>المواعيد الجاية</h3><span class="muted" style="font-size:.75rem">النهارده</span></div>
+        <div id="agenda"></div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h3>المهام المنجزة</h3><span class="muted" style="font-size:.75rem">آخر 7 أيام</span></div>
+        <div class="card__body">
+          <div class="row row--between" style="margin-bottom:.75rem"><b class="num" style="font-size:1.25rem">168</b><span class="delta delta--up" style="font-size:.75rem"><span class="ic ic--xs">trending_up</span>12% عن الأسبوع اللي فات</span></div>
+          <div class="week" id="week"></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="ملف العميل">
+  <div class="drawer__head" id="d-head"></div>
+  <div class="drawer__body" id="d-body"></div>
+  <div class="drawer__foot" id="d-foot"></div>
+</aside>
+
+<div class="modal-host" id="m-contact" role="dialog" aria-modal="true" aria-labelledby="mt-t">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__icon"><span class="ic">call</span></div>
+      <div class="grow"><h2 class="modal__title" id="mt-t">تسجيل محاولة تواصل</h2><p class="modal__sub" id="mt-sub"></p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="field"><span class="label req">النتيجة</span>
+        <div class="choice-grid" style="grid-template-columns:1fr 1fr">
+          <label class="choice"><input type="radio" name="ct" value="ok" checked><span>تم الرد<small>المهمة تتقفل وتتسجل</small></span></label>
+          <label class="choice"><input type="radio" name="ct" value="na"><span>لم يرد<small>تتأجل ساعتين تلقائياً</small></span></label>
+          <label class="choice"><input type="radio" name="ct" value="busy"><span>مشغول / اتصل لاحقاً</span></label>
+          <label class="choice"><input type="radio" name="ct" value="off"><span>الجوال مغلق</span></label>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>القناة</label><select class="select"><option>اتصال</option><option>واتساب</option><option>زيارة</option></select></div>
+        <div class="field"><label>المتابعة القادمة</label><input class="input" type="datetime-local" value="2026-12-21T10:00"></div>
+      </div>
+      <div class="field"><label>ملخص المكالمة</label><textarea class="textarea" placeholder="ماذا طلب العميل؟"></textarea></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="mt-ok">تسجيل</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/crm.js"></script>
+<script>
+CRM.mount({ active: 'today', title: 'أعمال اليوم' });
+const { icon, esc } = CRM;
+const r = CRM.seeded(2012);
+const ME = CRM.rep('r1');
+
+const KINDS = {
+  first: { label: 'أول اتصال', icon: 'phone_forwarded', box: 'icon-box--brand', kpi: 'new' },
+  cvs: { label: 'متابعة بعد إرسال السير الذاتية', icon: 'description', box: 'icon-box--teal', kpi: 'task' },
+  hold: { label: 'حجز 24 ساعة قرب ينتهي', icon: 'hourglass_bottom', box: 'icon-box--warn', kpi: 'task' },
+  noans: { label: 'إعادة اتصال · لم يرد', icon: 'phone_missed', box: 'icon-box--warn', kpi: 'task' },
+  nurture: { label: 'موعد متابعة من الرعاية', icon: 'hourglass_top', box: 'icon-box--info', kpi: 'task' },
+  pay: { label: 'تذكير بسداد العربون', icon: 'payments', box: 'icon-box--ok', kpi: 'task' },
+  visit: { label: 'زيارة الفرع لتوقيع العقد', icon: 'storefront', box: 'icon-box', kpi: 'task' },
+};
+
+const PLAN = [
+  ['first', -95], ['hold', -40], ['cvs', -180], ['noans', -22], ['first', -12], ['pay', -300],
+  ['first', 15], ['cvs', 35], ['first', 48], ['hold', 70], ['noans', 95], ['nurture', 120], ['cvs', 140], ['first', 160], ['visit', 175],
+  ['pay', 210], ['cvs', 240], ['first', 260], ['nurture', 300], ['noans', 330], ['hold', 360], ['cvs', 400], ['first', 430],
+];
+const NOW_MIN = 9 * 60 + 42;
+let seq = 20400;
+const items = PLAN.map(([kind, due], i) => ({
+  id: (kind === 'first' ? 'LD-' : 'OPP-') + (seq += CRM.between(5, 60, r)),
+  name: CRM.person(r),
+  phone: CRM.phone(r),
+  kind,
+  svc: CRM.pick(['rec', 'rec', 'lease', 'transfer'], r),
+  nat: CRM.pick(CRM.NATIONALITIES, r),
+  due,
+  done: false,
+  hot: r() < 0.2,
+}));
+items[0].name = 'هند الشمري';
+
+const ALERTS = [
+  { level: 'esc', name: 'ماجد الحربي', id: 'OPP-20188', what: 'مفيش رد على العميل بعد عرض السير الذاتية', over: 410, to: 'فهد العتيبي (المشرف)' },
+  { level: 'esc', name: 'لطيفة السبيعي', id: 'LD-88217', what: 'أول اتصال اتأخر عن المهلة', over: 185, to: 'فهد العتيبي (المشرف)' },
+  { level: 'esc', name: 'بندر القرني', id: 'OPP-20244', what: 'حجز 24 ساعة انتهى بدون قرار', over: 95, to: 'مدير الفرع' },
+  { level: 'warn', name: 'هند الشمري', id: 'LD-88123', what: 'أول اتصال · فاضل على المهلة', left: 18 },
+  { level: 'warn', name: 'سعود العمري', id: 'OPP-20302', what: 'اختيار العاملة · فاضل على المهلة', left: 42 },
+  { level: 'warn', name: 'مها الرشيدي', id: 'LD-88290', what: 'إعادة اتصال · فاضل على المهلة', left: 55 },
+  { level: 'warn', name: 'تركي البقمي', id: 'OPP-20331', what: 'تذكير العربون · فاضل على المهلة', left: 80 },
+];
+
+const state = { kpi: null, svc: 'all', doneToday: 14 };
+
+function clock(offset) {
+  const t = NOW_MIN + offset;
+  const h = Math.floor(t / 60), m = ((t % 60) + 60) % 60;
+  const h12 = ((h + 11) % 12) + 1;
+  return h12 + ':' + String(m).padStart(2, '0') + (h < 12 ? ' ص' : ' م');
+}
+function groupOf(it) {
+  if (it.due < 0) return 'late';
+  return NOW_MIN + it.due < 12 * 60 ? 'am' : 'pm';
+}
+function timerHtml(due) {
+  if (due < 0) return '<span class="timer timer--bad">' + icon('timer_off', 'ic--xs') + 'متأخر ' + CRM.dur(-due) + '</span>';
+  if (due <= 30) return '<span class="timer timer--warn">' + icon('timer', 'ic--xs') + 'بعد ' + CRM.dur(due) + '</span>';
+  return '<span class="timer muted">' + icon('schedule', 'ic--xs') + 'بعد ' + CRM.dur(due) + '</span>';
+}
+
+function open() { return items.filter((i) => !i.done); }
+function counts() {
+  const o = open();
+  return {
+    new: o.filter((i) => KINDS[i.kind].kpi === 'new').length,
+    today: o.filter((i) => KINDS[i.kind].kpi === 'task' && i.due >= 0).length,
+    late: o.filter((i) => i.due < 0).length,
+    sla: ALERTS.length,
+  };
+}
+
+function renderStats() {
+  const c = counts();
+  const cards = [
+    { id: 'new', label: 'عملاء جدد', icon: 'person_add', value: c.new, meta: 'محتاجين أول اتصال', color: 'var(--primary-800)' },
+    { id: 'today', label: 'مهام النهارده', icon: 'task_alt', value: c.today, meta: state.doneToday + ' اتنفذوا لحد دلوقتي', color: 'var(--secondary)' },
+    { id: 'late', label: 'مهام متأخرة', icon: 'schedule', value: c.late, meta: 'الأقدم من 5 ساعات', color: 'var(--bad)' },
+    { id: 'sla', label: 'تنبيهات المهلة', icon: 'notification_important', value: c.sla, meta: ALERTS.filter((a) => a.level === 'esc').length + ' متصعّدين للمشرف', color: 'var(--warn)' },
+  ];
+  document.getElementById('stats').innerHTML = cards.map((k) =>
+    '<button class="stat' + (state.kpi === k.id ? ' is-on' : '') + '" data-kpi="' + k.id + '" aria-pressed="' + (state.kpi === k.id) + '">' +
+      '<span class="stat__label"><span class="ic" style="color:' + k.color + '">' + k.icon + '</span>' + k.label + '</span>' +
+      '<span class="stat__value"' + (k.id === 'late' && k.value ? ' style="color:var(--bad)"' : '') + '>' + k.value + '</span>' +
+      '<span class="stat__meta">' + k.meta + '</span>' +
+    '</button>'
+  ).join('');
+}
+
+function filtered() {
+  return open().filter((i) => {
+    if (state.svc !== 'all' && i.svc !== state.svc) return false;
+    if (state.kpi === 'new') return KINDS[i.kind].kpi === 'new';
+    if (state.kpi === 'today') return KINDS[i.kind].kpi === 'task' && i.due >= 0;
+    if (state.kpi === 'late') return i.due < 0;
+    return true;
+  }).sort((a, b) => a.due - b.due);
+}
+
+function rowHtml(i) {
+  const k = KINDS[i.kind];
+  const svc = CRM.service(i.svc);
+  return '<div class="q-row" data-id="' + i.id + '" tabindex="0">' +
+    '<span class="icon-box ' + k.box + '">' + icon(k.icon) + '</span>' +
+    '<div class="q-row__main">' +
+      '<div class="q-row__title"><span>' + esc(i.name) + '</span>' + (i.hot ? '<span class="ic ic--xs ic--fill" style="color:#ea580c" title="اهتمام عالي">local_fire_department</span>' : '') + '<span class="tag">' + icon(svc.icon, 'ic--xs') + svc.label + '</span><span class="faint ltr" style="font-size:.6875rem;font-weight:600">' + i.id + '</span></div>' +
+      '<div class="q-row__reason">' + k.label + ' · ' + esc(i.nat) + '</div>' +
+    '</div>' +
+    '<div class="q-row__when"><b>' + clock(i.due) + '</b>' + timerHtml(i.due) + '</div>' +
+    '<div class="q-row__acts">' +
+      '<button class="btn btn--sm btn--icon" data-call="' + i.id + '" aria-label="اتصال" title="اتصال">' + icon('call') + '</button>' +
+      '<button class="btn btn--sm btn--icon btn--wa" data-wa="' + i.id + '" aria-label="واتساب" title="واتساب">' + icon('chat') + '</button>' +
+      '<button class="btn btn--sm btn--icon btn--done" data-done="' + i.id + '" aria-label="تم" title="تم">' + icon('check') + '</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderQueue() {
+  const rows = filtered();
+  const groups = [
+    { id: 'late', label: 'متأخر', icon: 'priority_high' },
+    { id: 'am', label: 'الصبح', icon: 'wb_sunny' },
+    { id: 'pm', label: 'بعد الضهر', icon: 'wb_twilight' },
+  ];
+  let html = '';
+  groups.forEach((g) => {
+    const list = rows.filter((i) => groupOf(i) === g.id);
+    if (!list.length) return;
+    html += '<div class="q-group' + (g.id === 'late' ? ' q-group--late' : '') + '">' + icon(g.icon, 'ic--sm') + g.label + ' <span class="num">' + list.length + '</span></div>' + list.map(rowHtml).join('');
+  });
+  if (!html) html = '<div class="empty">' + icon('task_alt') + '<b>مفيش حاجة هنا</b><span>خلصت كل الشغل في الفلتر ده</span></div>';
+  document.getElementById('queue').innerHTML = html;
+  document.getElementById('c-queue').textContent = open().length;
+  const labels = { new: 'العملاء الجدد بس', today: 'مهام النهارده بس', late: 'المتأخر بس' };
+  document.getElementById('filter-label').textContent = labels[state.kpi] || 'كل الشغل المفتوح النهارده';
+  document.getElementById('clear-filter').classList.toggle('hidden', !state.kpi || state.kpi === 'sla');
+}
+
+function renderAlerts() {
+  const sorted = [...ALERTS].sort((a, b) => (a.level === b.level ? 0 : a.level === 'esc' ? -1 : 1));
+  let html = '';
+  ['esc', 'warn'].forEach((lv) => {
+    const list = sorted.filter((a) => a.level === lv);
+    html += '<div class="q-group' + (lv === 'esc' ? ' q-group--late' : '') + '">' + icon(lv === 'esc' ? 'campaign' : 'warning', 'ic--sm') + (lv === 'esc' ? 'متصعّد' : 'تحذير') + ' <span class="num">' + list.length + '</span></div>';
+    html += list.map((a) =>
+      '<div class="alert-row"><span class="icon-box ' + (lv === 'esc' ? 'icon-box--bad' : 'icon-box--warn') + '">' + icon(lv === 'esc' ? 'notification_important' : 'timer') + '</span>' +
+      '<div style="min-width:0"><div class="q-row__title"><span>' + esc(a.name) + '</span><span class="faint ltr" style="font-size:.6875rem;font-weight:600">' + a.id + '</span></div><div class="q-row__reason">' + a.what + (a.to ? ' · اتبعت لـ ' + a.to : '') + '</div></div>' +
+      (lv === 'esc' ? '<span class="timer timer--bad">' + icon('timer_off', 'ic--xs') + 'متجاوز ' + CRM.dur(a.over) + '</span>' : '<span class="timer timer--warn">' + icon('timer', 'ic--xs') + 'فاضل ' + CRM.dur(a.left) + '</span>') +
+      '</div>'
+    ).join('');
+  });
+  document.getElementById('alerts').innerHTML = html;
+  document.getElementById('c-alerts').textContent = ALERTS.length;
+}
+
+function renderSide() {
+  const o = open();
+  const total = items.length + 14;
+  const done = state.doneToday;
+  const pct = Math.round((done / total) * 100);
+  const C = 2 * Math.PI * 30;
+  document.getElementById('ring').innerHTML = '<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#eef2f7" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--primary-700)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pct / 100)) + '" style="transition:stroke-dashoffset .4s"/></svg><b>' + pct + '%</b>';
+  document.getElementById('p-done').textContent = done;
+  document.getElementById('p-left').textContent = o.length;
+  document.getElementById('p-late').textContent = o.filter((i) => i.due < 0).length;
+  document.getElementById('day-left').textContent = done + ' من ' + total;
+  const days = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'النهارده'];
+  const vals = [22, 26, 19, 28, 24, 35, done];
+  const max = Math.max(...vals);
+  document.getElementById('week').innerHTML = vals.map((v, i) => '<div class="' + (i === 6 ? 'is-today' : '') + '" title="' + days[i] + ': ' + v + '"><i style="height:' + Math.max(6, Math.round((v / max) * 48)) + 'px"></i><span>' + days[i].slice(0, 3) + '</span></div>').join('');
+}
+
+function renderAgenda() {
+  const ag = [
+    ['10:30', 'زيارة الفرع · توقيع عقد استقدام', 'عبدالرحمن المالكي · فرع العليا', 'storefront'],
+    ['12:00', 'مكالمة فيديو لاختيار العاملة', 'أمل الجهني · 3 سير ذاتية', 'videocam'],
+    ['01:30', 'اجتماع الفريق الأسبوعي', 'فهد العتيبي · قاعة 2', 'groups'],
+    ['04:00', 'تسليم عاملة · نقل كفالة', 'وليد الثبيتي · السكن', 'how_to_reg'],
+  ];
+  document.getElementById('agenda').innerHTML = ag.map((a) => '<div class="agenda"><time class="ltr">' + a[0] + '</time><div><b>' + a[1] + '</b><small>' + a[2] + '</small></div></div>').join('');
+}
+
+function render() { renderStats(); renderQueue(); renderAlerts(); renderSide(); }
+
+function openItem(id) {
+  const i = items.find((x) => x.id === id);
+  if (!i) return;
+  const k = KINDS[i.kind];
+  const svc = CRM.service(i.svc);
+  document.getElementById('d-head').innerHTML =
+    '<div class="drawer__top">' +
+      '<span class="avatar avatar--lg" style="background:var(--primary-100);color:var(--primary-900)">' + CRM.initials(i.name) + '</span>' +
+      '<div class="grow"><h2 class="drawer__title">' + esc(i.name) + '</h2><p class="drawer__sub"><span class="ltr num">' + i.phone + '</span><span>·</span><span class="ltr">' + i.id + '</span><span class="tag">' + svc.label + '</span>' + timerHtml(i.due) + '</p></div>' +
+      '<div class="drawer__tools"><button class="tool" aria-label="فتح كصفحة كاملة" title="فتح كصفحة كاملة">' + icon('open_in_full') + '</button><button class="tool" data-close-drawer aria-label="إغلاق">' + icon('close') + '</button></div>' +
+    '</div>' +
+    '<div class="drawer__quick"><button class="btn btn--sm" data-call="' + i.id + '">' + icon('call') + 'اتصال</button><button class="btn btn--sm btn--wa" data-wa="' + i.id + '">' + icon('chat') + 'واتساب</button></div>' +
+    '<div class="tabs" style="margin-top:.5rem"><button data-tab="dt-history" aria-selected="true">السجل</button><button data-tab="dt-info" aria-selected="false">البيانات</button></div>';
+  const steps = [
+    { title: 'دخل من واتساب', icon: 'chat', when: '15 ديسمبر · 08:50', desc: 'رسالة على رقم الفرع الرئيسي', dwell: '6د', action: 'ENG-01' },
+    { title: 'إسناد تلقائي', icon: 'alt_route', when: '15 ديسمبر · 08:56', desc: 'Round-Robin · فرع الرياض', action: 'WF-03' },
+    { title: 'قيد التواصل', icon: 'call', when: '15 ديسمبر · 09:30', by: ME, dwell: '1ي 4س' },
+  ];
+  if (i.kind !== 'first') steps.push({ title: 'اتحول لفرصة', icon: 'verified', when: '16 ديسمبر · 13:10', by: ME, dwell: '2ي', long: true });
+  steps.push({ title: 'الآن: ' + k.label, icon: k.icon, state: 'now', when: 'مستحقة ' + clock(i.due), desc: 'المهلة: ' + timerHtml(i.due), by: ME });
+  document.getElementById('d-body').innerHTML =
+    '<section id="dt-history"><div class="row row--between" style="margin-bottom:.75rem"><b style="font-size:.8125rem">رحلة العميل</b><span class="muted" style="font-size:.6875rem">إجمالي المدة <b class="num" style="color:var(--ink)">5 أيام</b></span></div>' + CRM.journey(steps) + '</section>' +
+    '<section id="dt-info" class="hidden"><dl class="facts"><div><dt>الخدمة</dt><dd>' + svc.label + '</dd></div><div><dt>الجنسية المطلوبة</dt><dd>' + esc(i.nat) + '</dd></div><div><dt>الموظف</dt><dd>' + ME.name + '</dd></div><div><dt>المهمة</dt><dd>' + k.label + '</dd></div></dl></section>';
+  document.getElementById('d-foot').innerHTML = '<span style="margin-inline-end:auto"></span><button class="btn" data-close-drawer>إغلاق</button><button class="btn btn--primary" data-done="' + i.id + '">' + icon('check') + 'تم</button>';
+  CRM.openDrawer('drawer');
+}
+
+function complete(id) {
+  const i = items.find((x) => x.id === id);
+  if (!i || i.done) return;
+  CRM.closeDrawer();
+  const row = document.querySelector('.q-row[data-id="' + id + '"]');
+  const finish = () => {
+    i.done = true; state.doneToday++; render();
+    CRM.toast('اتقفلت مهمة ' + esc(i.name), 'ok', { label: 'تراجع', run: () => { i.done = false; state.doneToday--; render(); } });
+  };
+  if (row) { row.classList.add('is-leaving'); setTimeout(finish, 220); } else finish();
+}
+
+let callItem = null;
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const kpi = t.closest('[data-kpi]');
+  if (kpi) {
+    if (kpi.dataset.kpi === 'sla') { document.getElementById('tab-alerts-btn').click(); state.kpi = 'sla'; return renderStats(); }
+    state.kpi = state.kpi === kpi.dataset.kpi ? null : kpi.dataset.kpi;
+    document.querySelector('[data-tab="tab-queue"]').click();
+    return render();
+  }
+  if (t.closest('[data-tab="tab-queue"]') && state.kpi === 'sla') { state.kpi = null; renderStats(); }
+  const sv = t.closest('[data-svc]');
+  if (sv) { state.svc = sv.dataset.svc; return renderQueue(); }
+  const call = t.closest('[data-call]');
+  if (call) { callItem = items.find((x) => x.id === call.dataset.call); document.getElementById('mt-sub').innerHTML = esc(callItem.name) + ' · <span class="ltr num">' + callItem.phone + '</span>'; return CRM.openModal('m-contact'); }
+  const wa = t.closest('[data-wa]');
+  if (wa) { const i = items.find((x) => x.id === wa.dataset.wa); return CRM.toast('اتفتحت محادثة واتساب مع ' + esc(i.name), 'info'); }
+  const dn = t.closest('[data-done]');
+  if (dn) return complete(dn.dataset.done);
+  const row = t.closest('.q-row');
+  if (row && !t.closest('button')) return openItem(row.dataset.id);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.classList?.contains('q-row')) openItem(e.target.dataset.id);
+});
+document.getElementById('clear-filter').onclick = () => { state.kpi = null; render(); };
+document.getElementById('next').onclick = () => { const first = filtered()[0] || open()[0]; if (first) openItem(first.id); else CRM.toast('مفيش شغل مفتوح دلوقتي', 'info'); };
+
+document.getElementById('mt-ok').onclick = () => {
+  const res = document.querySelector('input[name=ct]:checked').value;
+  CRM.closeModal('m-contact');
+  if (res === 'ok') return complete(callItem.id);
+  callItem.due = Math.max(callItem.due, 0) + 120;
+  CRM.closeDrawer();
+  render();
+  CRM.toast('اتسجلت المحاولة واتأجلت المهمة لـ ' + clock(callItem.due), 'info');
+};
+
+document.getElementById('refresh').onclick = () => {
+  const btn = document.getElementById('refresh');
+  btn.classList.add('refreshing'); btn.disabled = true;
+  document.getElementById('queue').innerHTML = Array.from({ length: 6 }, () => '<div class="sk-row"><span class="skeleton" style="height:2.25rem"></span><div><div class="skeleton" style="height:.75rem;width:45%"></div><div class="skeleton" style="height:.625rem;width:70%;margin-top:.4rem"></div></div><span class="skeleton" style="height:.75rem"></span></div>').join('');
+  setTimeout(() => {
+    btn.classList.remove('refreshing'); btn.disabled = false;
+    document.getElementById('refreshed').textContent = 'آخر تحديث دلوقتي';
+    render();
+    CRM.toast('القائمة محدثة', 'ok');
+  }, 750);
+};
+
+renderAgenda();
+render();
+</script>
+</body>
+</html>

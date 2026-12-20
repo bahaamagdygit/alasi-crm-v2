@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العملاء المحتملين · إدارة علاقات العملاء · إسناد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block">
+<link rel="stylesheet" href="assets/crm.css">
+<style>
+  .page { gap: 0.875rem; padding-top: 1.125rem; }
+  .seg { background: #fff; border: 1px solid #e3e9f1; border-radius: 10px; padding: 3px; }
+  .seg button { border-radius: 7px; font-size: 0.8rem; font-weight: 600; color: var(--ink-2); padding-inline: 0.75rem; }
+  .seg button:hover { background: var(--primary-50); color: var(--primary-900); }
+  .seg button[aria-pressed='true'], .seg button[aria-pressed='true']:hover { background: var(--primary); color: #fff; box-shadow: none; }
+
+  .ph { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .ph__title { display: flex; align-items: center; gap: 0.75rem; }
+  .ph__mark { width: 2.5rem; height: 2.5rem; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(160deg, var(--primary-900), var(--primary-700)); color: #fff; box-shadow: 0 6px 14px rgb(var(--primary-rgb) / 0.22); }
+  .ph__mark .ic { font-size: 1.375rem; }
+  .ph h1 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .ph p { margin: 0; font-size: 0.8125rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+  .live { display: inline-flex; align-items: center; gap: 0.375rem; }
+  .live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgb(21 128 61 / 0.14); animation: live 2.4s ease-in-out infinite; }
+  @keyframes live { 50% { box-shadow: 0 0 0 5px rgb(21 128 61 / 0); } }
+  .ph .btn { border-color: #e3e9f1; }
+
+  .ov { display: grid; grid-template-columns: 230px minmax(0, 1fr); background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04); overflow: hidden; }
+  .ov__kpi { padding: 0.875rem 1.25rem; border-inline-end: 1px solid #edf1f6; display: flex; flex-direction: column; justify-content: center; gap: 0.625rem; background: linear-gradient(180deg, var(--primary-50), #fff); }
+  .ov__total b { display: block; font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .ov__total span { font-size: 0.8125rem; color: var(--muted); font-weight: 600; }
+  .ov__total em { font-style: normal; margin-inline-start: 0.375rem; font-size: 0.75rem; font-weight: 700; color: var(--ok); }
+  .ov__subs { display: flex; flex-direction: column; gap: 0.25rem; }
+  .ov__sub { display: flex; align-items: baseline; gap: 0.375rem; }
+  .ov__sub b { font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ov__sub span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+  .ov__sub--bad b { color: var(--bad); }
+  .ov__pipe { padding: 0.875rem 1rem 0.625rem; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .ov__pipe-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.625rem; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+  .ov__pipe-head b { color: var(--ink-2); }
+  .pipe { display: flex; gap: 3px; height: 8px; margin-inline: 0.625rem; }
+  .pipe i { display: block; height: 100%; border-radius: 999px; background: var(--c); opacity: 0.8; transition: opacity 0.15s, transform 0.15s; }
+  .pipe i.is-dim { opacity: 0.18; }
+  .stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 0.5rem; }
+  .st { --c: #64748b; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 0.375rem 0.625rem; border: 0; border-radius: 10px; background: transparent; text-align: start; cursor: pointer; transition: background-color 0.15s; }
+  .st:hover { background: #f6f8fb; }
+  .st[aria-pressed='true'] { background: color-mix(in srgb, var(--c) 9%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+  .st__name { display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+  .st__name::before { content: ''; width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+  .st__name .ic { font-size: 0.8125rem; color: var(--faint); }
+  .st__n { font-size: 1.125rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .st__late { font-size: 0.6875rem; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .st__late--bad { color: var(--bad); }
+
+  .bar { display: flex; align-items: center; gap: 0.5rem; }
+  .tabbar { display: flex; align-items: center; gap: 2px; padding: 3px; background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04); overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .tabbar button { display: flex; align-items: center; gap: 0.375rem; height: 2.125rem; padding: 0 0.875rem; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+  .tabbar button:hover:not([aria-selected='true']) { background: var(--primary-50); color: var(--primary-900); }
+  .tabbar button[aria-selected='true'] { background: var(--primary); color: #fff; }
+  .tabbar .chip { padding: 0 6px; border-radius: 999px; background: #f1f4f8; color: var(--muted); font-size: 0.6875rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25rem; }
+  .tabbar button[aria-selected='true'] .chip { background: rgb(255 255 255 / 0.2); color: #fff; }
+  .tabbar .chip--late { background: #fdeaea; color: var(--bad); }
+  .bar__search { flex: 1; min-width: 160px; max-width: 280px; margin-inline-start: auto; }
+  .bar .input { height: 2.5rem; border-color: #e3e9f1; border-radius: 12px; background: #fff; }
+  .bar > .btn, .bar .rel > .btn { height: 2.5rem; border-color: #e3e9f1; border-radius: 12px; }
+  .bar .seg { height: 2.5rem; align-items: center; border-radius: 12px; }
+  .bar .seg button { height: 2rem; border-radius: 9px; }
+  .filter-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+  .pop .seg { width: 100%; }
+  .pop .seg button { flex: 1; justify-content: center; }
+
+  .board { grid-auto-columns: minmax(272px, 1fr); gap: 0.75rem; align-items: stretch; height: calc(100vh - 21.5rem); min-height: 420px; padding-bottom: 0.25rem; }
+  .col { --c: #64748b; position: relative; background: rgb(255 255 255 / 0.5); border: 0; border-radius: 16px; max-height: none; min-height: 0; }
+  .col__head { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.875rem 0.5rem; }
+  .col__dot { width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+  .col__title { font-size: 0.8125rem; font-weight: 700; color: var(--ink); }
+  .col__count { padding: 0 6px; border-radius: 999px; background: #fff; color: var(--muted); font-size: 0.6875rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25rem; box-shadow: 0 0 0 1px #e8edf3; }
+  .col__late { font-size: 0.6875rem; font-weight: 700; color: var(--bad); }
+  .col__tools { margin-inline-start: auto; }
+  .col__list { gap: 0.5rem; padding: 0.375rem 0.5rem 0.5rem; }
+  .col__more { border: 0; background: transparent; color: var(--muted); font-weight: 600; }
+  .col__more:hover { background: #fff; color: var(--primary-900); }
+  .col__drop { position: absolute; inset: 2.75rem 0.5rem 0.5rem; z-index: 3; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem; padding: 1rem; border: 1.5px dashed color-mix(in srgb, var(--c) 60%, #fff); border-radius: 14px; background: color-mix(in srgb, var(--c) 6%, rgb(255 255 255 / 0.94)); color: var(--c); text-align: center; font-size: 0.8125rem; font-weight: 700; pointer-events: none; }
+  .col__drop .ic { font-size: 1.75rem; }
+  .col__drop small { font-weight: 500; color: var(--ink-2); font-size: 0.75rem; max-width: 22ch; }
+  .col.is-over { background: rgb(255 255 255 / 0.5); border: 0; }
+  .col.is-over .col__drop { display: flex; }
+  .col.is-locked .col__drop { --c: var(--bad); }
+
+  .lc { position: relative; padding: 0.75rem 0.875rem; background: #fff; border: 0; border-radius: 12px; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 0 0 1px rgb(15 23 42 / 0.04); cursor: grab; transition: box-shadow 0.2s ease, transform 0.2s ease; }
+  .lc:hover { box-shadow: 0 8px 24px rgb(15 23 42 / 0.08), 0 0 0 1px rgb(var(--primary-rgb) / 0.25); transform: translateY(-1px); }
+  .lc.is-selected { box-shadow: 0 0 0 2px var(--primary-600), 0 6px 18px rgb(var(--primary-rgb) / 0.12); }
+  .lc.is-dragging { opacity: 0.35; transform: rotate(-1.5deg); }
+  .lc.is-new { animation: lc-in 0.6s var(--ease) both; }
+  @keyframes lc-in { from { opacity: 0; transform: translateY(-6px); box-shadow: 0 0 0 2px var(--primary-300); } }
+  .lc__check { position: absolute; top: -6px; inset-inline-start: -6px; z-index: 2; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--primary); opacity: 0; transition: opacity 0.15s; }
+  .lc:hover .lc__check, .lc.is-selected .lc__check, .lc__check:focus-visible { opacity: 1; }
+  .lc__head { display: flex; align-items: flex-start; gap: 0.625rem; }
+  .lc__who { flex: 1; min-width: 0; }
+  .lc__name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .lc__meta { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.125rem; font-size: 0.6875rem; color: var(--faint); white-space: nowrap; }
+  .lc__meta .ic { font-size: 0.8125rem; }
+  .lc__meta .wa { color: #16a34a; }
+  .lc__meta .id { direction: ltr; unicode-bidi: isolate; }
+  .ring { --p: 60; --rc: #a89333; position: relative; flex-shrink: 0; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: conic-gradient(var(--rc) calc(var(--p) * 1%), #eef1f5 0); }
+  .ring::before { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; background: #fff; }
+  .ring b { position: relative; font-size: 0.625rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .ring--warn { --rc: #f59e0b; }
+  .ring--warn b { color: #b45309; }
+  .ring--bad { --rc: #ef4444; --p: 100; }
+  .ring--bad b { color: var(--bad); }
+  .ring--bad::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #ef4444; opacity: 0; animation: ring-pulse 2.2s ease-out infinite; }
+  @keyframes ring-pulse { 0% { opacity: 0.45; transform: scale(0.92); } 100% { opacity: 0; transform: scale(1.18); } }
+  .lc__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin-top: 0.625rem; font-size: 0.75rem; color: var(--ink-2); }
+  .chip { display: inline-flex; align-items: center; gap: 0.25rem; height: 1.375rem; padding: 0 0.5rem; border-radius: 6px; background: #f4f6f9; color: var(--ink-2); font-size: 0.6875rem; font-weight: 600; }
+  .chip .ic { font-size: 0.8125rem; }
+  .chip--svc { background: var(--primary-50); color: var(--primary-900); }
+  .chip--hot { background: #fff4ec; color: #c2410c; }
+  .lc__foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.625rem; font-size: 0.6875rem; color: var(--muted); }
+  .tries { display: inline-flex; align-items: center; gap: 3px; }
+  .tries i { width: 6px; height: 6px; border-radius: 50%; background: #e2e8f0; }
+  .tries i.on { background: #f59e0b; }
+  .tries em { font-style: normal; margin-inline-start: 4px; }
+  .owner { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--ink-2); }
+  .owner__av { width: 1.375rem; height: 1.375rem; border-radius: 50%; display: grid; place-items: center; background: var(--primary-100); color: var(--primary-900); font-size: 0.5625rem; font-weight: 700; }
+  .owner--none { color: #b45309; }
+  .owner--none .owner__av { background: #fff7ed; color: #d97706; box-shadow: inset 0 0 0 1px #fed7aa; }
+  .lc__actions { position: absolute; inset-inline: 0.625rem; bottom: 0.5rem; z-index: 2; display: flex; gap: 0.25rem; background: #fff; opacity: 0; transform: translateY(3px); pointer-events: none; transition: opacity 0.16s ease, transform 0.16s ease; }
+  .lc:hover .lc__actions, .lc:focus-within .lc__actions { opacity: 1; transform: none; pointer-events: auto; }
+  .lc__actions button { flex: 1; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; border: 0; border-radius: 7px; background: #f4f6f9; color: var(--ink-2); font-size: 0.6875rem; font-weight: 700; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+  .lc__actions button .ic { font-size: 0.9375rem; }
+  .lc__actions button:hover { background: var(--primary-50); color: var(--primary-900); }
+  .lc__actions .act-wa:hover { background: #ecfdf3; color: #15803d; }
+  .board--compact .lc { padding: 0.5rem 0.75rem; }
+  .board--compact .lc__chips, .board--compact .lc__foot, .board--compact .lc__actions { display: none; }
+  .board--compact .ring { width: 1.875rem; height: 1.875rem; }
+  .col-empty { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; margin: 0.25rem 0; padding: 1.5rem 0.75rem; border: 1.5px dashed #dfe6ef; border-radius: 12px; color: var(--faint); font-size: 0.75rem; text-align: center; }
+  .col-empty .ic { font-size: 1.5rem; color: #cbd5e1; }
+
+  .table-wrap { border: 0; border-radius: 16px; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04); }
+  .table { font-size: 0.8125rem; }
+  .table th { padding: 0.75rem 1rem; font-size: 0.75rem; font-weight: 700; color: var(--primary-900); background: var(--primary-50); border-bottom-color: #ece6c8; }
+  .table td { padding: 0.625rem 1rem; border-bottom-color: #f0f3f7; }
+  .table .group-row td { background: #fafbfd; padding-block: 0.5rem; }
+  .grp { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 700; }
+  .grp i { width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+  .grp em { font-style: normal; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--muted); font-size: 0.6875rem; box-shadow: 0 0 0 1px #e8edf3; }
+  .sla { font-size: 0.75rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sla--warn { color: #b45309; font-weight: 700; }
+  .sla--bad { color: var(--bad); font-weight: 700; }
+
+  .bulk { background: var(--primary-900); border-radius: 14px; }
+  .drawer__head { background: linear-gradient(to bottom, var(--primary-50), #fff 70%); }
+
+  @media (max-width: 1280px) { .ov { grid-template-columns: 1fr; } .ov__kpi { border-inline-end: 0; border-bottom: 1px solid #edf1f6; flex-direction: row; align-items: center; justify-content: space-between; } }
+  .board { transition: grid-template-columns 0.28s var(--ease); }
+  .col__fold { width: 1.75rem; height: 1.75rem; }
+  .col__fold .ic { transform: rotate(90deg); }
+  .col.is-folded { min-height: 0; background: rgb(255 255 255 / 0.55); }
+  .col__rail { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%; height: 100%; padding: 0.875rem 0 0.75rem; border: 0; border-radius: 16px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s; }
+  .col__rail:hover { background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
+  .col__rail:focus-visible { outline: 2px solid var(--primary-600); outline-offset: -2px; }
+  .col__rail .col__count { min-width: 1.75rem; text-align: center; }
+  .col__rail-late { padding: 0 5px; border-radius: 999px; background: #fdeaea; color: var(--bad); font-size: 0.6875rem; font-weight: 700; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
+  .col__vtitle { writing-mode: vertical-rl; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; letter-spacing: 0.01em; }
+  .col__rail > .ic { margin-top: auto; font-size: 1.125rem; color: var(--faint); transform: rotate(90deg); transition: color 0.15s; }
+  .col__rail:hover > .ic { color: var(--c); }
+  .col.is-folded .col__drop { inset: 0.375rem; padding: 0.25rem; font-size: 0; }
+  .col.is-folded .col__drop small { display: none; }
+  .col.is-folded .col__drop .ic { font-size: 1.5rem; }
+  .table-wrap { border: 0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04); }
+  .table { font-size: 0.8125rem; }
+  .table thead th { position: sticky; top: 0; z-index: 2; padding: 0.75rem 1rem; background: #fbfaf3; color: var(--primary-900); font-size: 0.75rem; font-weight: 700; text-align: start; border-bottom: 1px solid #efe9cf; }
+  .table thead th.num { text-align: end; }
+  .table td { padding: 0.625rem 1rem; border-bottom: 1px solid #f1f4f8; }
+  .table tbody tr.clickable { transition: background-color 0.15s; }
+  .table tbody tr.clickable:hover { background: #fafbfd; }
+  .table tbody tr.is-selected, .table tbody tr.is-selected:hover { background: color-mix(in srgb, var(--primary-50) 75%, #fff); }
+  .table tbody tr.is-selected td:first-child { box-shadow: inset -3px 0 0 var(--primary-600); }
+  .t-check { width: 2.75rem; }
+  .row-check { opacity: 0.35; transition: opacity 0.15s; }
+  tr:hover .row-check, tr.is-selected .row-check, .row-check:focus-visible { opacity: 1; }
+  .table .group-row td { padding: 0; background: #fff; border-bottom: 1px solid #eef1f5; }
+  .table .group-row + .group-row td { border-top: 0; }
+  .grp-btn { display: flex; align-items: center; gap: 0.625rem; width: 100%; padding: 0.75rem 1rem; border: 0; background: linear-gradient(to left, color-mix(in srgb, var(--c) 7%, #fff), #fff 45%); color: var(--ink); font: inherit; text-align: start; cursor: pointer; transition: background-color 0.15s; }
+  .grp-btn:hover { background: color-mix(in srgb, var(--c) 7%, #fff); }
+  .grp-btn:focus-visible { outline: 2px solid var(--primary-600); outline-offset: -2px; }
+  .grp-btn .chev { font-size: 1.25rem; color: var(--faint); transition: transform 0.2s var(--ease); }
+  .grp-btn[aria-expanded='false'] .chev { transform: rotate(90deg); }
+  .grp-btn .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+  .grp-btn b { font-size: 0.8125rem; font-weight: 700; }
+  .grp-btn .n { padding: 0 7px; border-radius: 999px; background: #fff; color: var(--muted); font-size: 0.6875rem; font-weight: 700; line-height: 1.25rem; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1px #e8edf3; }
+  .grp-btn .late { padding: 0 7px; border-radius: 999px; background: #fdeaea; color: var(--bad); font-size: 0.6875rem; font-weight: 700; line-height: 1.25rem; }
+  .grp-btn .sum { margin-inline-start: auto; font-size: 0.75rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .grp-btn .hint { font-size: 0.75rem; font-weight: 500; color: var(--faint); }
+  .t-person { display: flex; align-items: center; gap: 0.75rem; }
+  .t-av { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--c) 12%, #fff); color: color-mix(in srgb, var(--c) 75%, #111827); font-size: 0.6875rem; font-weight: 700; }
+  .t-name { display: flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+  .t-sub { margin-top: 0.125rem; font-size: 0.6875rem; color: var(--faint); }
+  .t-sub .ltr { unicode-bidi: isolate; }
+  .t-src { display: inline-flex; align-items: center; gap: 0.375rem; color: var(--ink-2); }
+  .t-src .ic { font-size: 1rem; color: var(--faint); }
+  .t-src--wa .ic { color: #16a34a; }
+  .t-money b { font-size: 0.875rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .t-money small { margin-inline-start: 0.25rem; font-size: 0.6875rem; font-weight: 600; color: var(--muted); }
+  .t-sla { display: inline-flex; align-items: center; gap: 0.375rem; height: 1.5rem; padding: 0 0.625rem; border-radius: 999px; background: #f4f6f9; color: var(--ink-2); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .t-sla:not(:has(.ic))::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.55; }
+  .t-sla .ic { font-size: 0.875rem; }
+  .t-sla--warn { background: #fff7ed; color: #b45309; }
+  .t-sla--bad { background: #fdeaea; color: var(--bad); }
+  .t-sla--bad::before { opacity: 1; animation: live 2.4s ease-in-out infinite; }
+  .t-sla--hold { background: #eff6ff; color: #1d4ed8; }
+  .t-sla--won { background: var(--ok-bg); color: var(--ok-ink); }
+  .t-acts { display: flex; justify-content: flex-end; gap: 0.25rem; opacity: 0; transition: opacity 0.15s; }
+  tr:hover .t-acts, tr:focus-within .t-acts { opacity: 1; }
+  .t-act { width: 2rem; height: 2rem; display: grid; place-items: center; border: 0; border-radius: 8px; background: #f4f6f9; color: var(--ink-2); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+  .t-act .ic { font-size: 1.0625rem; }
+  .t-act:hover { background: var(--primary-50); color: var(--primary-900); }
+  .t-act--wa:hover { background: #ecfdf3; color: #15803d; }
+  .t-act:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 1px; }
+</style>
+</head>
+<body>
+<main class="page page--flush" data-page>
+  <header class="ph">
+    <div class="ph__title">
+      <span class="ph__mark"><span class="ic">person_search</span></span>
+      <div>
+        <h1>العملاء المحتملين</h1>
+        <p>كل اللي سأل عن خدمة ولسه ما بقاش فرصة <span class="live">اتحدّث 9:42 ص</span></p>
+      </div>
+    </div>
+    <div class="page-head__actions">
+      <div class="rel">
+        <button class="btn btn--icon" data-pop="pop-more" aria-label="خيارات أخرى"><span class="ic">more_horiz</span></button>
+        <div class="pop" id="pop-more" style="top:2.6rem;inset-inline-end:0">
+          <button class="pop__item" data-open="m-dup"><span class="ic">call_merge</span>مراجعة التكرار<span class="badge badge--warn" style="margin-inline-start:auto">4</span></button>
+          <button class="pop__item" onclick="CRM.toast('بنجهز ملف Excel، هيوصلك إشعار لما يخلص','info')"><span class="ic">download</span>تصدير Excel</button>
+          <div class="pop__sep"></div>
+          <a class="pop__item" href="workflow.html#rules"><span class="ic">alt_route</span>قواعد التوزيع</a>
+        </div>
+      </div>
+      <button class="btn" onclick="CRM.toast('اتسحبت 3 محادثات جديدة من واتساب واتحولت لعملاء محتملين')"><span class="ic" style="color:#16a34a">chat</span>سحب من واتساب</button>
+      <button class="btn btn--primary" data-open="m-new"><span class="ic">add</span>إضافة عميل محتمل</button>
+    </div>
+  </header>
+
+  <section class="ov" aria-label="نظرة عامة">
+    <div class="ov__kpi" id="hstats"></div>
+    <div class="ov__pipe">
+      <div class="pipe" id="pipe" aria-hidden="true"></div>
+      <div class="stages" id="funnel" role="group" aria-label="المراحل"></div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="tabbar" id="views" role="tablist" aria-label="العروض المحفوظة"></div>
+    <div class="input-icon bar__search">
+      <span class="ic">search</span>
+      <input class="input" id="q" placeholder="ابحث بالاسم أو الجوال" aria-label="بحث">
+    </div>
+    <div class="rel">
+      <button class="btn" data-pop="pop-filter"><span class="ic">tune</span>فلاتر<span class="filter-dot hidden" id="filter-count"></span></button>
+      <div class="pop" id="pop-filter" style="top:2.9rem;inset-inline-end:0;width:320px;padding:.875rem">
+        <div class="stack">
+          <div class="field"><label>الخدمة</label>
+            <div class="seg" id="svc" role="group" aria-label="الخدمة">
+              <button aria-pressed="true" data-svc="all">الكل</button>
+              <button aria-pressed="false" data-svc="rec">استقدام</button>
+              <button aria-pressed="false" data-svc="lease">تأجير</button>
+              <button aria-pressed="false" data-svc="transfer">نقل كفالة</button>
+            </div>
+          </div>
+          <div class="field"><label for="f-owner">الموظف</label>
+            <select class="select" id="f-owner"><option value="">كل الموظفين</option></select>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="f-source">المصدر</label>
+              <select class="select" id="f-source"><option value="">الكل</option></select>
+            </div>
+            <div class="field"><label for="f-city">المدينة</label>
+              <select class="select" id="f-city"><option value="">الكل</option></select>
+            </div>
+          </div>
+          <div class="field"><label>المهلة</label>
+            <div class="seg" id="f-sla">
+              <button aria-pressed="true" data-sla="">الكل</button>
+              <button aria-pressed="false" data-sla="warn">قربت تخلص</button>
+              <button aria-pressed="false" data-sla="breach">خلصت</button>
+            </div>
+          </div>
+          <div class="field"><label>شكل الكروت</label>
+            <div class="seg" id="density" aria-label="كثافة العرض">
+              <button aria-pressed="false" data-density="compact">مضغوط</button>
+              <button aria-pressed="true" data-density="comfy">مريح</button>
+            </div>
+          </div>
+          <div class="row row--between">
+            <button class="btn btn--ghost btn--sm" id="f-reset">مسح الكل</button>
+            <button class="btn btn--primary btn--sm" id="f-apply">تطبيق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="seg" id="mode" aria-label="طريقة العرض">
+      <button aria-pressed="true" data-mode="board" aria-label="لوحة" title="لوحة"><span class="ic">view_kanban</span></button>
+      <button aria-pressed="false" data-mode="table" aria-label="جدول" title="جدول"><span class="ic">table_rows</span></button>
+    </div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <div class="table-wrap hidden" id="table-wrap" style="max-height:calc(100vh - 21.5rem)">
+    <table class="table" id="table"></table>
+  </div>
+</main>
+
+<div class="bulk" id="bulk" role="region" aria-label="إجراءات جماعية">
+  <span><b id="bulk-n">0</b> محدد</span>
+  <span class="divider-v" style="background:rgb(255 255 255 / .2)"></span>
+  <button class="btn btn--sm" data-open="m-assign"><span class="ic">person_add</span>إسناد</button>
+  <button class="btn btn--sm" id="bulk-wa"><span class="ic">chat</span>رسالة واتساب</button>
+  <button class="btn btn--sm" id="bulk-tag"><span class="ic">label</span>وسم</button>
+  <button class="btn btn--sm btn--icon" id="bulk-clear" aria-label="إلغاء التحديد"><span class="ic">close</span></button>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="ملف العميل المحتمل">
+  <div class="drawer__head" id="d-head"></div>
+  <div class="drawer__body" id="d-body"></div>
+  <div class="drawer__foot" id="d-foot"></div>
+</aside>
+
+<div class="modal-host" id="m-qualify" role="dialog" aria-modal="true" aria-labelledby="mq-t">
+  <div class="modal modal--lg">
+    <div class="modal__head">
+      <div class="modal__icon"><span class="ic">verified</span></div>
+      <div class="grow"><h2 class="modal__title" id="mq-t">تأهيل وتحويل لفرصة</h2><p class="modal__sub" id="mq-sub"></p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="notice notice--brand"><span class="ic">info</span><div><b>بنطلب الحقول الناقصة بس</b>الحقول اللي اتجمعت قبل كده في التواصل محفوظة ومش هتظهر هنا تاني.</div></div>
+      <div class="facts" style="grid-template-columns:repeat(3,1fr)">
+        <div><dt>الخدمة</dt><dd id="mq-svc">استقدام</dd></div>
+        <div><dt>الجنسية</dt><dd>الفلبين</dd></div>
+        <div style="border-inline-end:0"><dt>المهنة</dt><dd>عاملة منزلية</dd></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="req">رقم الهوية الوطنية</label><input class="input ltr" style="display:block;text-align:start" placeholder="1xxxxxxxxx" inputmode="numeric" maxlength="10"></div>
+        <div class="field"><label class="req">الميزانية المتوقعة</label><select class="select"><option>أقل من 15,000</option><option selected>15,000 – 20,000</option><option>أكثر من 20,000</option></select></div>
+      </div>
+      <div class="field">
+        <span class="label req">صاحب التأشيرة</span>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="visa" checked><span>العميل نفسه<small>التأشيرة باسمه في مساند</small></span></label>
+          <label class="choice"><input type="radio" name="visa"><span>فرد من العائلة<small>يلزم رقم هوية صاحبها</small></span></label>
+          <label class="choice"><input type="radio" name="visa" id="visa-pending"><span>التأشيرة قيد الإصدار<small>يتحول بحالة Visa Pending</small></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <span class="muted" style="font-size:.75rem">هيتم إنشاء فرصة في <b>عرض السير الذاتية</b> وتتنقل الملكية لنفس الموظف</span>
+      <span class="spacer"></span>
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="mq-ok"><span class="ic">arrow_back</span>تأهيل وإنشاء الفرصة</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-host" id="m-close" role="dialog" aria-modal="true" aria-labelledby="mc-t">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__icon modal__icon--bad"><span class="ic">block</span></div>
+      <div class="grow"><h2 class="modal__title" id="mc-t">إغلاق العميل المحتمل</h2><p class="modal__sub" id="mc-sub"></p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="notice notice--warn"><span class="ic">warning</span><div>الإغلاق يوقف كل التذكيرات والمهام المفتوحة. ممكن تعيد فتحه خلال 30 يوم من نفس الملف.</div></div>
+      <div class="field"><span class="label req">سبب الإغلاق</span>
+        <div class="choice-grid" style="grid-template-columns:1fr 1fr">
+          <label class="choice"><input type="radio" name="cr"><span>غير مهتم حالياً</span></label>
+          <label class="choice"><input type="radio" name="cr"><span>رقم خاطئ أو لا يخصه</span></label>
+          <label class="choice"><input type="radio" name="cr"><span>تعامل مع مكتب آخر</span></label>
+          <label class="choice"><input type="radio" name="cr"><span>غير مؤهل نظاماً</span></label>
+          <label class="choice"><input type="radio" name="cr"><span>طلب مكرر</span></label>
+          <label class="choice"><input type="radio" name="cr"><span>أخرى</span></label>
+        </div>
+      </div>
+      <div class="field"><label>ملاحظة</label><textarea class="textarea" placeholder="اختياري — تظهر في سجل العميل"></textarea></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--danger" id="mc-ok">إغلاق الـ Lead</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-host" id="m-nurture" role="dialog" aria-modal="true" aria-labelledby="mn-t">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__icon modal__icon--info"><span class="ic">hourglass_top</span></div>
+      <div class="grow"><h2 class="modal__title" id="mn-t">تحويل لقيد الرعاية</h2><p class="modal__sub" id="mn-sub"></p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="seg" style="width:100%" id="nurture-mode">
+        <button aria-pressed="true" data-n="postpone" style="flex:1">تأجيل المتابعة</button>
+        <button aria-pressed="false" data-n="correct" style="flex:1">تصحيح التاريخ</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="req">تاريخ المتابعة القادم</label><input class="input" type="date" value="2027-02-14"></div>
+        <div class="field"><label>سبب التأجيل</label><select class="select"><option>ينتظر صدور التأشيرة</option><option>ميزانية الشهر القادم</option><option>مسافر حالياً</option></select></div>
+      </div>
+      <div class="card" style="padding:.75rem 1rem">
+        <div class="row row--between" style="font-size:.75rem"><span class="muted">رصيد أيام الرعاية</span><b class="num"><span id="n-used">37</span> / 180 يوم عمل</b></div>
+        <div class="meter" style="margin-top:.5rem"><i style="width:21%"></i></div>
+        <p class="muted" id="n-hint" style="margin:.5rem 0 0;font-size:.6875rem">التأجيل بيحسب محاولة جديدة (+1) من أصل 3 محاولات مسموحة.</p>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="mn-ok">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-host" id="m-new" role="dialog" aria-modal="true" aria-labelledby="mw-t">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__icon"><span class="ic">person_add</span></div>
+      <div class="grow"><h2 class="modal__title" id="mw-t">إضافة عميل محتمل</h2><p class="modal__sub">بيتفحص التكرار تلقائياً بالجوال قبل الحفظ</p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="grid-2">
+        <div class="field"><label class="req">اسم العميل</label><input class="input" id="nw-name" placeholder="الاسم كما في الهوية"></div>
+        <div class="field"><label class="req">رقم الجوال</label><input class="input" id="nw-phone" dir="ltr" placeholder="05x xxx xxxx" inputmode="tel"></div>
+      </div>
+      <div class="field"><span class="label req">الخدمة</span>
+        <div class="seg" style="width:100%" id="nw-svc">
+          <button aria-pressed="true" style="flex:1">استقدام</button><button aria-pressed="false" style="flex:1">تأجير</button><button aria-pressed="false" style="flex:1">نقل كفالة</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="req">المصدر</label><select class="select" id="nw-src"><option value="call">اتصال وارد</option><option value="walk">زيارة الفرع (Walk-in)</option><option value="wa">واتساب</option><option value="web">الموقع</option></select></div>
+        <div class="field"><label>المدينة</label><select class="select"><option>الرياض</option><option>جدة</option><option>الدمام</option></select></div>
+      </div>
+      <label class="check hidden" id="nw-me"><input type="checkbox" checked>إسناده لي مباشرة (العميل موجود في الفرع الآن)</label>
+      <div class="notice notice--warn hidden" id="nw-dup"><span class="ic">content_copy</span><div><b>الرقم ده مسجل قبل كده</b>هند الشمري · LD-88123 · قيد التواصل مع فهد العتيبي. <a href="#" data-open="m-dup">راجع التكرار</a></div></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="nw-ok">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-host" id="m-contact" role="dialog" aria-modal="true" aria-labelledby="mt-t">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__icon"><span class="ic">call</span></div>
+      <div class="grow"><h2 class="modal__title" id="mt-t">تسجيل محاولة تواصل</h2><p class="modal__sub" id="mt-sub"></p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="field"><span class="label req">النتيجة</span>
+        <div class="choice-grid" style="grid-template-columns:1fr 1fr">
+          <label class="choice"><input type="radio" name="ct" value="ok" checked><span>تم الرد<small>ينتقل لقيد التواصل</small></span></label>
+          <label class="choice"><input type="radio" name="ct" value="na"><span>لم يرد<small>محاولة <b id="na-n">2</b> من 3</small></span></label>
+          <label class="choice"><input type="radio" name="ct" value="busy"><span>مشغول / اتصل لاحقاً</span></label>
+          <label class="choice"><input type="radio" name="ct" value="off"><span>الجوال مغلق</span></label>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>القناة</label><select class="select"><option>اتصال</option><option>واتساب</option><option>زيارة</option></select></div>
+        <div class="field"><label>المتابعة القادمة</label><input class="input" type="datetime-local" value="2026-12-21T10:00"></div>
+      </div>
+      <div class="field"><label>ملخص المكالمة</label><textarea class="textarea" placeholder="ماذا طلب العميل؟"></textarea></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="mt-ok">تسجيل</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-host" id="m-assign" role="dialog" aria-modal="true" aria-labelledby="ma-t">
+  <div class="modal modal--sm">
+    <div class="modal__head">
+      <div class="modal__icon"><span class="ic">person_add</span></div>
+      <div class="grow"><h2 class="modal__title" id="ma-t">إعادة إسناد</h2><p class="modal__sub" id="ma-sub">اختار الموظف — الحمل الحالي ظاهر جنب كل اسم</p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body" id="ma-list"></div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="ma-ok">إسناد</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-host" id="m-dup" role="dialog" aria-modal="true" aria-labelledby="md-t">
+  <div class="modal modal--lg">
+    <div class="modal__head">
+      <div class="modal__icon modal__icon--warn"><span class="ic">call_merge</span></div>
+      <div class="grow"><h2 class="modal__title" id="md-t">مراجعة التكرار</h2><p class="modal__sub">سجلين بنفس رقم الجوال · 1 من 4</p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div class="grid-2" id="dup-cmp"></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" data-close-modal>تخطي</button>
+      <span class="spacer"></span>
+      <button class="btn" id="dup-house"><span class="ic">family_restroom</span>ربط كأسرة واحدة</button>
+      <button class="btn btn--primary" id="dup-merge"><span class="ic">merge</span>دمج في السجل الأقدم</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/crm.js"></script>
+<script>
+CRM.mount({ active: 'leads', title: 'العملاء المحتملين' });
+const { icon, avatar, esc, fmt, REPS } = CRM;
+const r = CRM.seeded(77);
+
+const STAGES = [
+  { id: 'new', name: 'جديد', color: '#64748b', total: 214, sla: 9, win: 60, locked: true, hint: 'بيدخلها المحرك بس' },
+  { id: 'contact', name: 'قيد التواصل', color: '#2563eb', total: 388, sla: 22, win: 1440 },
+  { id: 'noans', name: 'لم يرد', color: '#d97706', total: 141, sla: 11, win: 720 },
+  { id: 'nurture', name: 'قيد الرعاية', color: '#7c3aed', total: 212, sla: 3, win: 4320 },
+  { id: 'qualified', name: 'مؤهل للتحويل', color: '#0d9488', total: 96, sla: 6, win: 1440 },
+  { id: 'closed', name: 'مغلق', color: '#94a3b8', total: 197, sla: 0, win: 0 },
+];
+
+const DROP_HINTS = {
+  new: ['lock', 'مرحلة «جديد» للمحرك بس', 'مينفعش ترجّع عميل لها يدوياً'],
+  contact: ['call', 'نقل لقيد التواصل', 'بتبدأ مهلة 24 ساعة للمتابعة'],
+  noans: ['phone_missed', 'تسجيل «لم يرد»', 'بتتحسب محاولة من 3'],
+  nurture: ['hourglass_top', 'تحويل لقيد الرعاية', 'هتختار ميعاد المتابعة الجاية'],
+  qualified: ['verified', 'تأهيل وتحويل لفرصة', 'هنطلب الحقول الناقصة بس'],
+  closed: ['block', 'إغلاق العميل', 'هتختار سبب الإغلاق'],
+};
+
+let leads = [];
+let seq = 88100;
+STAGES.forEach((s) => {
+  const n = Math.min(s.total, 14);
+  for (let i = 0; i < n; i++) {
+    const svc = CRM.pick(['rec', 'rec', 'rec', 'lease', 'lease', 'transfer'], r);
+    leads.push({
+      id: 'LD-' + (seq += CRM.between(3, 40, r)),
+      name: CRM.person(r),
+      phone: CRM.phone(r),
+      stage: s.id,
+      svc,
+      src: CRM.pick(CRM.SOURCES, r).id,
+      city: CRM.pick(CRM.CITIES, r),
+      nat: CRM.pick(CRM.NATIONALITIES, r),
+      job: CRM.pick(CRM.JOBS, r),
+      owner: s.id === 'new' && r() < 0.5 ? null : CRM.pick(REPS.slice(0, 6), r).id,
+      attempts: s.id === 'noans' ? CRM.between(1, 3, r) : 0,
+      sla: s.win ? CRM.between(Math.round(-s.win * 0.35), s.win, r) : null,
+      age: CRM.between(5, 9000, r),
+      budget: CRM.pick([14500, 16800, 18900, 21500], r),
+      hot: r() < 0.16,
+    });
+  }
+});
+leads[2].name = 'هند الشمري';
+
+const state = { view: 'open', stage: null, svc: 'all', q: '', owner: null, mode: 'board', density: 'comfy', source: '', city: '', slaF: '', selected: new Set(), shown: {} };
+
+const FOLD_KEY = 'crm.leads.folded';
+state.folded = new Set(readFolded('["closed"]'));
+function readFolded(fallback) {
+  try { return JSON.parse(localStorage.getItem(FOLD_KEY) || fallback); } catch { return JSON.parse(fallback); }
+}
+function toggleFold(id, byKeyboard) {
+  if (state.folded.has(id)) state.folded.delete(id); else state.folded.add(id);
+  try { localStorage.setItem(FOLD_KEY, JSON.stringify([...state.folded])); } catch { }
+  if (state.mode === 'table') renderTable(); else renderBoard();
+  let target = document.querySelector(state.folded.has(id) ? '[data-unfold="' + id + '"]' : '[data-fold="' + id + '"]');
+  if (state.mode === 'table') target = document.querySelector('[data-tfold="' + id + '"]');
+  if (target && byKeyboard) target.focus();
+}
+function foldBtn(s, name) {
+  return '<button class="tool col__fold" aria-expanded="true" aria-label="اقفل عمود ' + name + '" title="اقفل العمود" data-fold="' + s.id + '">' + icon('unfold_less', 'ic--sm') + '</button>';
+}
+function railHtml(s, name, n, late) {
+  return '<section class="col is-folded' + (s.locked ? ' is-locked' : '') + '" style="--c:' + s.color + '" data-col="' + s.id + '">' +
+    '<button class="col__rail" aria-expanded="false" aria-label="افتح عمود ' + name + ' (' + n + ')" title="افتح «' + name + '»" data-unfold="' + s.id + '">' +
+      '<span class="col__dot"></span><span class="col__count">' + fmt(n) + '</span>' +
+      (late ? '<span class="col__rail-late" title="' + late + ' متأخر">' + late + '</span>' : '') +
+      '<span class="col__vtitle">' + name + '</span>' + icon('unfold_more') +
+    '</button>' +
+    '<div class="col__drop">' + icon(DROP_HINTS[s.id][0]) + '<small></small></div>' +
+  '</section>';
+}
+function foldColumns(board, stages) {
+  const many = stages.length > 1;
+  board.style.gridTemplateColumns = stages.map((s) => (many && state.folded.has(s.id) ? '3.25rem' : 'minmax(272px, 1fr)')).join(' ');
+  return (id) => many && state.folded.has(id);
+}
+STAGES.forEach((s) => (state.shown[s.id] = 6));
+
+const VIEWS = [
+  { id: 'open', label: 'كل المفتوح', icon: 'inbox', n: 1248 },
+  { id: 'mine', label: 'عملائي', icon: 'person', n: 48 },
+  { id: 'calls', label: 'اتصالات اليوم', icon: 'phone_in_talk', n: 92 },
+  { id: 'breach', label: 'عدّوا المهلة', icon: 'timer_off', n: 51, late: true },
+  { id: 'unassigned', label: 'غير مسندين', icon: 'person_off', n: 19 },
+];
+
+const stageOf = (id) => STAGES.find((s) => s.id === id);
+
+function shortDur(m) {
+  const a = Math.abs(m);
+  if (a < 60) return a + 'د';
+  if (a < 1440) return Math.floor(a / 60) + 'س';
+  return Math.floor(a / 1440) + 'ي';
+}
+
+function slaState(l) {
+  if (l.sla == null) return null;
+  if (l.sla < 0) return 'bad';
+  if (l.sla < 120 || l.sla / stageOf(l.stage).win < 0.25) return 'warn';
+  return 'ok';
+}
+
+function slaText(m) {
+  if (m == null) return null;
+  if (m < 0) return { cls: 'bad', text: 'متأخر ' + CRM.dur(-m).trim() };
+  if (m < 120) return { cls: 'warn', text: 'باقي ' + CRM.dur(m).trim() };
+  return { cls: '', text: 'باقي ' + CRM.dur(m).trim() };
+}
+
+function slaHtml(m) {
+  const s = slaText(m);
+  if (!s) return '';
+  return '<span class="sla' + (s.cls ? ' sla--' + s.cls : '') + '">' + s.text + '</span>';
+}
+
+function firstName(rep) {
+  return rep.name.split(' ')[0];
+}
+
+function ownerHtml(rep) {
+  if (!rep) return '<span class="owner owner--none"><span class="owner__av">' + icon('person_add', 'ic--xs') + '</span>غير مسند</span>';
+  return '<span class="owner"><span class="owner__av">' + rep.short + '</span>' + firstName(rep) + '</span>';
+}
+
+function healthHtml(items) {
+  const open = items.filter((l) => l.sla != null);
+  if (!open.length) return '<div class="health"><i class="h-ok" style="flex:1;opacity:.35"></i></div>';
+  const n = { ok: 0, warn: 0, bad: 0 };
+  open.forEach((l) => n[slaState(l)]++);
+  return '<div class="health" title="في المهلة ' + n.ok + ' · قربت تخلص ' + n.warn + ' · خلصت ' + n.bad + '">' +
+    (n.ok ? '<i class="h-ok" style="flex:' + n.ok + '"></i>' : '') +
+    (n.warn ? '<i class="h-warn" style="flex:' + n.warn + '"></i>' : '') +
+    (n.bad ? '<i class="h-bad" style="flex:' + n.bad + '"></i>' : '') + '</div>';
+}
+
+function visible() {
+  return leads.filter((l) => {
+    if (state.svc !== 'all' && l.svc !== state.svc) return false;
+    if (state.stage && l.stage !== state.stage) return false;
+    if (state.owner && l.owner !== state.owner) return false;
+    if (state.source && l.src !== state.source) return false;
+    if (state.city && l.city !== state.city) return false;
+    if (state.slaF === 'breach' && slaState(l) !== 'bad') return false;
+    if (state.slaF === 'warn' && slaState(l) !== 'warn') return false;
+    if (state.q) {
+      const q = state.q.replace(/\s/g, '');
+      if (!(l.name.includes(state.q) || l.phone.replace(/\s/g, '').includes(q) || l.id.includes(state.q.toUpperCase()))) return false;
+    }
+    switch (state.view) {
+      case 'breach': return slaState(l) === 'bad';
+      case 'unassigned': return !l.owner;
+      case 'mine': return l.owner === 'r1';
+      case 'nurture': return l.stage === 'nurture';
+      case 'calls': return l.stage === 'contact' || l.stage === 'noans';
+      default: return l.stage !== 'closed' || state.stage === 'closed';
+    }
+  });
+}
+
+function renderStats() {
+  const unassigned = leads.filter((l) => !l.owner && l.stage !== 'closed').length + 12;
+  document.getElementById('hstats').innerHTML =
+    '<div class="ov__total"><b>1,248</b><span>عميل مفتوح</span><em>+38 النهارده</em></div>' +
+    '<div class="ov__subs">' +
+      '<div class="ov__sub ov__sub--bad"><b>51</b><span>عدّوا المهلة</span></div>' +
+      '<div class="ov__sub"><b>' + unassigned + '</b><span>مستنيين إسناد</span></div>' +
+      '<div class="ov__sub"><b>46د</b><span>متوسط أول رد</span></div>' +
+          '</div>';
+}
+
+function renderViews() {
+  document.getElementById('views').innerHTML = VIEWS.map((v) =>
+    '<button role="tab" aria-selected="' + (v.id === state.view) + '" data-view="' + v.id + '">' + v.label + '<span class="chip' + (v.late && v.id !== state.view ? ' chip--late' : '') + '">' + fmt(v.n) + '</span></button>'
+  ).join('');
+}
+
+function renderFunnel() {
+  document.getElementById('pipe').innerHTML = STAGES.map((s) =>
+    '<i style="--c:' + s.color + ';flex:' + s.total + '"' + (state.stage && state.stage !== s.id ? ' class="is-dim"' : '') + ' title="' + s.name + ' · ' + fmt(s.total) + '"></i>'
+  ).join('');
+  document.getElementById('funnel').innerHTML = STAGES.map((s) =>
+    '<button class="st" style="--c:' + s.color + '" data-stage="' + s.id + '" aria-pressed="' + (state.stage === s.id) + '"' + (s.locked ? ' title="' + s.hint + '"' : '') + '>' +
+      '<span class="st__name">' + s.name + (s.locked ? icon('lock') : '') + '</span>' +
+      '<span class="st__n">' + fmt(s.total) + '</span>' +
+      (s.sla ? '<span class="st__late st__late--bad">' + s.sla + ' متأخر</span>' : '<span class="st__late">في المعاد</span>') +
+    '</button>'
+  ).join('');
+}
+
+function ringHtml(l) {
+  const st = slaState(l);
+  if (!st) return '';
+  const win = stageOf(l.stage).win;
+  const p = Math.max(4, Math.min(100, Math.round((l.sla / win) * 100)));
+  const label = st === 'bad' ? '-' + shortDur(l.sla) : shortDur(l.sla);
+  const title = st === 'bad' ? 'متأخر ' + CRM.dur(-l.sla) : 'باقي ' + CRM.dur(l.sla);
+  return '<span class="ring' + (st === 'ok' ? '' : ' ring--' + st) + '" style="--p:' + p + '" title="' + title.trim() + '"><b class="ltr">' + label + '</b></span>';
+}
+
+function cardHtml(l) {
+  const selected = state.selected.has(l.id);
+  const src = CRM.source(l.src);
+  const svc = CRM.service(l.svc);
+  const fresh = l.fresh;
+  l.fresh = false;
+  const tries = l.stage === 'noans'
+    ? '<span class="tries" title="محاولات بدون رد">' + [1, 2, 3].map((i) => '<i class="' + (i <= l.attempts ? 'on' : '') + '"></i>').join('') + '<em>' + l.attempts + ' من 3</em></span>'
+    : '<span>' + CRM.ago(l.age) + '</span>';
+  return '<article class="lc' + (selected ? ' is-selected' : '') + (fresh ? ' is-new' : '') + '" draggable="true" data-id="' + l.id + '" tabindex="0" aria-label="' + esc(l.name) + '">' +
+    '<input type="checkbox" class="lc__check" aria-label="تحديد ' + esc(l.name) + '" ' + (selected ? 'checked' : '') + '>' +
+    '<div class="lc__head">' +
+      '<span class="lc__who"><span class="lc__name">' + esc(l.name) + '</span>' +
+      '<span class="lc__meta">' + icon(src.icon, l.src === 'wa' ? 'wa' : '') + src.label + ' · <span class="id">' + l.id + '</span></span></span>' +
+      ringHtml(l) +
+    '</div>' +
+    '<div class="lc__chips"><span class="chip chip--svc">' + icon(svc.icon) + svc.label + '</span><span>' + esc(l.nat) + ' · ' + esc(l.job) + '</span>' + (l.hot ? '<span class="chip chip--hot">مستعجل</span>' : '') + '</div>' +
+    '<div class="lc__foot">' + tries + ownerHtml(CRM.rep(l.owner)) + '</div>' +
+    '<div class="lc__actions">' +
+      '<button type="button" data-call="' + l.id + '">' + icon('call') + 'اتصال</button>' +
+      '<button type="button" class="act-wa" data-wa="' + l.id + '">' + icon('chat') + 'واتساب</button>' +
+      '<button type="button" data-openlead="' + l.id + '">' + icon('open_in_new') + 'الملف</button>' +
+    '</div>' +
+  '</article>';
+}
+
+function isFiltered() {
+  return Boolean(state.q || state.owner || state.svc !== 'all' || state.view !== 'open' || state.source || state.city || state.slaF);
+}
+
+function renderBoard() {
+  const rows = visible();
+  const board = document.getElementById('board');
+  board.className = 'board' + (state.density === 'compact' ? ' board--compact' : '');
+  const stages = state.stage ? STAGES.filter((s) => s.id === state.stage) : STAGES.filter((s) => s.id !== 'closed' || state.view === 'open');
+  const isFolded = foldColumns(board, stages);
+  board.innerHTML = stages.map((s) => {
+    const items = rows.filter((l) => l.stage === s.id);
+    const shown = items.slice(0, state.shown[s.id]);
+    const late = items.filter((l) => slaState(l) === 'bad').length;
+    if (isFolded(s.id)) return railHtml(s, s.name, isFiltered() ? items.length : s.total, late);
+    const hint = DROP_HINTS[s.id];
+    const empty = '<div class="col-empty">' + icon(isFiltered() ? 'filter_alt_off' : 'inbox') + (isFiltered() ? 'مفيش حد هنا بالفلاتر دي' : 'المرحلة فاضية دلوقتي') + '</div>';
+    return '<section class="col' + (s.locked ? ' is-locked' : '') + '" style="--c:' + s.color + '" data-col="' + s.id + '">' +
+      '<header class="col__head"><span class="col__dot"></span><span class="col__title">' + s.name + '</span><span class="col__count">' + fmt(isFiltered() ? items.length : s.total) + '</span>' +
+        (s.locked ? '<span class="ic ic--xs faint" title="' + s.hint + '">lock</span>' : '') +
+        (late ? '<span class="col__late">' + late + ' متأخر</span>' : '') +
+        '<span class="col__tools"><button class="tool" style="width:1.75rem;height:1.75rem" aria-label="عكس الترتيب" title="عكس الترتيب" data-sort="' + s.id + '">' + icon('swap_vert', 'ic--sm') + '</button>' + foldBtn(s, s.name) + '</span>' +
+      '</header>' +
+      '<div class="col__list">' + (shown.length ? shown.map(cardHtml).join('') : empty) + '</div>' +
+      (items.length > shown.length ? '<button class="col__more" data-more="' + s.id + '">عرض ' + Math.min(6, items.length - shown.length) + ' كمان من ' + (items.length - shown.length) + '</button>' : '') +
+      '<div class="col__drop">' + icon(hint[0]) + hint[1] + '<small>' + hint[2] + '</small></div>' +
+    '</section>';
+  }).join('');
+}
+
+function slaPill(m) {
+  const s = slaText(m);
+  if (!s) return '<span class="faint">—</span>';
+  return '<span class="t-sla' + (s.cls ? ' t-sla--' + s.cls : '') + '">' + s.text + '</span>';
+}
+
+function groupRow(s, name, n, late, sum, folded, cols) {
+  return '<tr class="group-row" style="--c:' + s.color + '"><td colspan="' + cols + '">' +
+    '<button class="grp-btn" data-tfold="' + s.id + '" aria-expanded="' + !folded + '">' + icon('expand_more', 'chev') + '<i class="dot"></i><b>' + name + '</b><span class="n">' + fmt(n) + '</span>' +
+      (late ? '<span class="late">' + late + ' متأخر</span>' : '') +
+      (folded ? '<span class="hint">مقفولة، دوس للفتح</span>' : '') +
+      '<span class="sum">' + sum + '</span>' +
+    '</button></td></tr>';
+}
+
+function renderTable() {
+  const rows = visible();
+  const stages = state.stage ? STAGES.filter((s) => s.id === state.stage) : STAGES;
+  const many = stages.length > 1;
+  let html = '<thead><tr><th class="t-check"><input type="checkbox" id="t-all" aria-label="تحديد الكل"></th><th>العميل</th><th>الخدمة</th><th>المصدر</th><th>المدينة</th><th>الموظف</th><th>المهلة</th><th>آخر نشاط</th><th><span class="sr-only">إجراءات</span></th></tr></thead><tbody>';
+  stages.forEach((s) => {
+    const items = rows.filter((l) => l.stage === s.id);
+    if (!items.length) return;
+    const folded = many && state.folded.has(s.id);
+    html += groupRow(s, s.name, items.length, items.filter((l) => slaState(l) === 'bad').length, '', folded, 9);
+    if (folded) return;
+    items.forEach((l) => {
+      const svc = CRM.service(l.svc);
+      const src = CRM.source(l.src);
+      const sel = state.selected.has(l.id);
+      html += '<tr class="clickable' + (sel ? ' is-selected' : '') + '" style="--c:' + s.color + '" data-id="' + l.id + '">' +
+        '<td class="t-check"><input type="checkbox" class="row-check" aria-label="تحديد ' + esc(l.name) + '" ' + (sel ? 'checked' : '') + '></td>' +
+        '<td><div class="t-person"><span class="t-av">' + CRM.initials(l.name) + '</span><div><div class="t-name">' + esc(l.name) + (l.hot ? '<span class="chip chip--hot">مستعجل</span>' : '') + '</div><div class="t-sub"><span class="ltr num">' + CRM.maskPhone(l.phone) + '</span> · <span class="ltr">' + l.id + '</span></div></div></div></td>' +
+        '<td><span class="chip chip--svc">' + icon(svc.icon) + svc.label + '</span></td>' +
+        '<td><span class="t-src' + (l.src === 'wa' ? ' t-src--wa' : '') + '">' + icon(src.icon) + src.label + '</span></td>' +
+        '<td class="muted">' + l.city + '</td>' +
+        '<td>' + ownerHtml(CRM.rep(l.owner)) + '</td>' +
+        '<td>' + slaPill(l.sla) + '</td>' +
+        '<td class="muted">' + CRM.ago(l.age) + '</td>' +
+        '<td><div class="t-acts">' +
+          '<button class="t-act" data-call="' + l.id + '" aria-label="تسجيل تواصل مع ' + esc(l.name) + '" title="اتصال">' + icon('call') + '</button>' +
+          '<button class="t-act t-act--wa" data-wa="' + l.id + '" aria-label="واتساب ' + esc(l.name) + '" title="واتساب">' + icon('chat') + '</button>' +
+          '<button class="t-act" data-openlead="' + l.id + '" aria-label="فتح ملف ' + esc(l.name) + '" title="الملف">' + icon('open_in_new') + '</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+  });
+  if (!rows.length) html += '<tr><td colspan="9"><div class="empty">' + icon('filter_alt_off') + '<b>مفيش نتائج بالفلاتر دي</b><button class="btn btn--sm" id="clear-all">مسح الفلاتر</button></div></td></tr>';
+  document.getElementById('table').innerHTML = html + '</tbody>';
+}
+
+function render() {
+  renderStats(); renderViews(); renderFunnel();
+  document.getElementById('board').classList.toggle('hidden', state.mode !== 'board');
+  document.getElementById('table-wrap').classList.toggle('hidden', state.mode !== 'table');
+  document.getElementById('density').classList.toggle('hidden', state.mode !== 'board');
+  if (state.mode === 'board') renderBoard(); else renderTable();
+  renderBulk();
+}
+
+function renderBulk() {
+  document.getElementById('bulk-n').textContent = state.selected.size;
+  document.getElementById('bulk').classList.toggle('is-on', state.selected.size > 0);
+}
+
+/* ---------- Drawer ---------- */
+function openLead(id) {
+  const l = leads.find((x) => x.id === id);
+  if (!l) return;
+  const stage = STAGES.find((s) => s.id === l.stage);
+  const rep = CRM.rep(l.owner);
+  const svc = CRM.service(l.svc);
+  document.getElementById('d-head').innerHTML =
+    '<div class="drawer__top">' +
+      '<span class="avatar avatar--lg" style="background:linear-gradient(160deg,var(--primary-900),var(--primary-600));color:#fff">' + CRM.initials(l.name) + '</span>' +
+      '<div class="grow"><h2 class="drawer__title">' + esc(l.name) + '</h2>' +
+        '<p class="drawer__sub"><span class="ltr num">' + l.phone + '</span><span>·</span><span class="ltr">' + l.id + '</span><span class="badge badge--line">' + stage.name + '</span>' + slaHtml(l.sla) + '</p></div>' +
+      '<div class="drawer__tools"><button class="tool" aria-label="فتح كصفحة كاملة" title="فتح كصفحة كاملة">' + icon('open_in_full') + '</button><button class="tool" data-close-drawer aria-label="إغلاق">' + icon('close') + '</button></div>' +
+    '</div>' +
+    '<div class="drawer__quick">' +
+      '<button class="btn btn--sm" data-call="' + l.id + '">' + icon('call') + 'تسجيل تواصل</button>' +
+      '<button class="btn btn--sm btn--wa">' + icon('chat') + 'واتساب</button>' +
+      '<button class="btn btn--sm" data-reassign="' + l.id + '">' + icon('person_add') + 'إسناد</button>' +
+      (l.stage !== 'qualified' && l.stage !== 'closed' ? '<button class="btn btn--sm btn--soft" data-move="' + l.id + ':qualified">' + icon('verified') + 'تأهيل</button>' : '') +
+    '</div>' +
+    '<div class="tabs" style="margin-top:.5rem"><button data-tab="dt-history" aria-selected="true">السجل</button><button data-tab="dt-info" aria-selected="false">البيانات</button><button data-tab="dt-contacts" aria-selected="false">التواصل <span class="count">' + (l.attempts + 2) + '</span></button><button data-tab="dt-tasks" aria-selected="false">المهام <span class="count">1</span></button></div>';
+
+  const steps = [
+    { title: 'دخل من ' + CRM.source(l.src).label, icon: CRM.source(l.src).icon, when: '14 ديسمبر · 09:12', desc: 'حملة «تأشيرتك أسرع»', dwell: '4د' },
+    { title: 'إسناد تلقائي', icon: 'alt_route', when: '14 ديسمبر · 09:16', desc: 'بالدور على موظفين فرع الرياض', by: null },
+    { title: 'قيد التواصل', icon: 'call', when: '14 ديسمبر · 10:02', desc: 'أول مكالمة خلال 46 دقيقة من الدخول', by: rep || REPS[1], dwell: '2ي 3س', long: true },
+  ];
+  if (l.stage === 'noans') steps.push({ title: 'لم يرد · ' + l.attempts + ' من 3', icon: 'phone_missed', when: '16 ديسمبر · 13:40', by: rep || REPS[1], dwell: '1ي' });
+  if (l.stage === 'nurture') steps.push({ title: 'قيد الرعاية', icon: 'hourglass_top', when: '17 ديسمبر · 11:20', desc: 'ينتظر صدور التأشيرة · المتابعة 14 فبراير', by: rep || REPS[1], dwell: '3ي' });
+  steps.push({ title: 'الآن: ' + stage.name, icon: 'radio_button_checked', state: 'now', when: CRM.ago(l.age % 600 + 3), desc: l.sla != null ? 'المهلة: ' + slaHtml(l.sla) : '', by: rep });
+
+  document.getElementById('d-body').innerHTML =
+    '<section id="dt-history">' +
+      '<div class="row row--between" style="margin-bottom:.75rem"><b style="font-size:.8125rem">رحلة العميل</b><span class="muted" style="font-size:.6875rem">إجمالي المدة <b class="num" style="color:var(--ink)">6 أيام 4 ساعات</b></span></div>' +
+      CRM.journey(steps) +
+    '</section>' +
+    '<section id="dt-info" class="hidden"><dl class="facts">' +
+      '<div><dt>الخدمة</dt><dd>' + svc.label + '</dd></div><div><dt>المدينة</dt><dd>' + l.city + '</dd></div>' +
+      '<div><dt>الجنسية المطلوبة</dt><dd>' + l.nat + '</dd></div><div><dt>المهنة</dt><dd>' + l.job + '</dd></div>' +
+      '<div><dt>الميزانية</dt><dd class="num">' + CRM.sar(l.budget) + '</dd></div><div><dt>الموظف</dt><dd>' + (rep ? rep.name : 'غير مسند') + '</dd></div>' +
+      '<div><dt>المصدر</dt><dd>' + CRM.source(l.src).label + '</dd></div><div><dt>تاريخ الدخول</dt><dd class="num">14 ديسمبر 2026</dd></div>' +
+    '</dl></section>' +
+    '<section id="dt-contacts" class="hidden"><div class="card"><div class="list">' +
+      [['call', 'مكالمة صادرة · تم الرد', 'طلب عاملة فلبينية بخبرة، يفضل خلال شهرين', '16 ديسمبر · 13:40'], ['chat', 'واتساب · رسالة ترحيب تلقائية', 'تم الإرسال والقراءة', '14 ديسمبر · 09:13'], ['phone_missed', 'مكالمة صادرة · لم يرد', '', '15 ديسمبر · 18:05']].map((c) =>
+        '<div class="list__item"><span class="icon-box">' + icon(c[0]) + '</span><div class="grow"><b style="font-size:.8125rem">' + c[1] + '</b>' + (c[2] ? '<div class="muted" style="font-size:.75rem">' + c[2] + '</div>' : '') + '</div><span class="faint" style="font-size:.6875rem">' + c[3] + '</span></div>').join('') +
+    '</div></div></section>' +
+    '<section id="dt-tasks" class="hidden"><div class="card"><div class="list"><div class="list__item"><input type="checkbox" class="check" aria-label="إنجاز"><div class="grow"><b style="font-size:.8125rem">متابعة بعد إرسال السير الذاتية</b><div class="muted" style="font-size:.75rem">غداً 10:00 ص · ' + (rep ? rep.name : '—') + '</div></div><span class="badge badge--info">غداً</span></div></div></div></section>';
+
+  document.getElementById('d-foot').innerHTML =
+    (l.stage !== 'closed' ? '<button class="btn btn--ghost" style="color:var(--bad);margin-inline-end:auto" data-move="' + l.id + ':closed">' + icon('block') + 'إغلاق</button>' : '<span style="margin-inline-end:auto"></span>') +
+    '<button class="btn" data-move="' + l.id + ':nurture">' + icon('hourglass_top') + 'رعاية</button>' +
+    '<button class="btn btn--primary" data-move="' + l.id + ':qualified">' + icon('verified') + 'تأهيل وتحويل لفرصة</button>';
+  CRM.openDrawer('drawer');
+}
+
+/* ---------- Moves with gates ---------- */
+let pending = null;
+function requestMove(id, to) {
+  const l = leads.find((x) => x.id === id);
+  if (!l || l.stage === to) return;
+  const target = STAGES.find((s) => s.id === to);
+  if (target.locked) {
+    CRM.toast('مرحلة «جديد» بيدخلها المحرك بس — مينفعش ترجع لها يدوياً', 'bad');
+    return;
+  }
+  pending = { l, from: l.stage, to };
+  const label = esc(l.name) + ' · <span class="ltr">' + l.id + '</span>';
+  if (to === 'qualified') { document.getElementById('mq-sub').innerHTML = label; document.getElementById('mq-svc').textContent = CRM.service(l.svc).label; return CRM.openModal('m-qualify'); }
+  if (to === 'closed') { document.getElementById('mc-sub').innerHTML = label; return CRM.openModal('m-close'); }
+  if (to === 'nurture') { document.getElementById('mn-sub').innerHTML = label; return CRM.openModal('m-nurture'); }
+  commit();
+}
+function commit(msg) {
+  if (!pending) return;
+  const { l, from, to } = pending;
+  l.stage = to;
+  if (to === 'closed') l.sla = null;
+  pending = null;
+  CRM.closeDrawer();
+  document.querySelectorAll('.modal-host.is-on').forEach((m) => CRM.closeModal(m));
+  render();
+  const toName = STAGES.find((s) => s.id === to).name;
+  CRM.toast(msg || ('اتنقل ' + esc(l.name) + ' إلى «' + toName + '»'), 'ok', { label: 'تراجع', run: () => { l.stage = from; render(); CRM.toast('تم التراجع', 'info'); } });
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const open = t.closest('[data-open]');
+  if (open) { CRM.closePops(); CRM.openModal(open.dataset.open); if (open.dataset.open === 'm-dup') renderDup(); if (open.dataset.open === 'm-assign') renderAssign(); return; }
+  const v = t.closest('[data-view]');
+  if (v) { state.view = v.dataset.view; state.stage = null; return render(); }
+  const st = t.closest('[data-stage]');
+  if (st) { state.stage = state.stage === st.dataset.stage ? null : st.dataset.stage; return render(); }
+  const sv = t.closest('[data-svc]');
+  if (sv) { state.svc = sv.dataset.svc; return render(); }
+  if (t.id === 'clear-all') { state.view = 'open'; state.stage = null; state.svc = 'all'; state.q = ''; state.owner = null; document.getElementById('q').value = ''; document.getElementById('f-owner').value = ''; document.querySelectorAll('#svc button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0))); return document.getElementById('f-reset').click(); }
+  const fd = t.closest('[data-fold]');
+  if (fd) return toggleFold(fd.dataset.fold, e.detail === 0);
+  const tf = t.closest('[data-tfold]');
+  if (tf) return toggleFold(tf.dataset.tfold, e.detail === 0);
+  const uf = t.closest('[data-unfold]');
+  if (uf) return toggleFold(uf.dataset.unfold, e.detail === 0);
+  const md = t.closest('[data-mode]');
+  if (md) { state.mode = md.dataset.mode; return render(); }
+  const dn = t.closest('[data-density]');
+  if (dn) { state.density = dn.dataset.density; return renderBoard(); }
+  const so = t.closest('[data-sort]');
+  if (so) { leads.reverse(); renderBoard(); return CRM.toast('اتغير ترتيب العمود', 'info'); }
+  const more = t.closest('[data-more]');
+  if (more) { state.shown[more.dataset.more] += 6; return renderBoard(); }
+  const call = t.closest('[data-call]');
+  if (call) { const l = leads.find((x) => x.id === call.dataset.call); pending = { l }; document.getElementById('mt-sub').innerHTML = esc(l.name) + ' · <span class="ltr num">' + l.phone + '</span>'; document.getElementById('na-n').textContent = Math.min(3, l.attempts + 1); return CRM.openModal('m-contact'); }
+  const wa = t.closest('[data-wa]');
+  if (wa) { const l = leads.find((x) => x.id === wa.dataset.wa); return CRM.toast('اتفتحت محادثة واتساب مع ' + esc(l.name)); }
+  const ol = t.closest('[data-openlead]');
+  if (ol) return openLead(ol.dataset.openlead);
+  const ra = t.closest('[data-reassign]');
+  if (ra) { state.selected = new Set([ra.dataset.reassign]); renderAssign(); return CRM.openModal('m-assign'); }
+  const mv = t.closest('[data-move]');
+  if (mv) { const [id, to] = mv.dataset.move.split(':'); return requestMove(id, to); }
+  if (t.classList.contains('lc__check') || t.classList.contains('row-check')) {
+    const id = t.closest('[data-id]').dataset.id;
+    if (t.checked) state.selected.add(id); else state.selected.delete(id);
+    t.closest('[data-id]').classList.toggle('is-selected', t.checked);
+    return renderBulk();
+  }
+  if (t.id === 't-all') { visible().forEach((l) => (t.checked ? state.selected.add(l.id) : state.selected.delete(l.id))); return renderTable(), renderBulk(); }
+  const card = t.closest('.lc, tr.clickable');
+  if (card && !t.closest('button')) return openLead(card.dataset.id);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.classList?.contains('lc')) openLead(e.target.dataset.id);
+});
+
+document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value.trim(); render(); });
+document.getElementById('bulk-clear').onclick = () => { state.selected.clear(); render(); };
+document.getElementById('bulk-wa').onclick = () => CRM.toast('تم إرسال قالب «متابعة الطلب» لـ ' + state.selected.size + ' عميل');
+document.getElementById('bulk-tag').onclick = () => CRM.toast('تمت إضافة وسم «أولوية» لـ ' + state.selected.size + ' عميل');
+
+const fo = document.getElementById('f-owner');
+REPS.filter((x) => x.active).forEach((x) => fo.insertAdjacentHTML('beforeend', '<option value="' + x.id + '">' + x.name + '</option>'));
+fo.onchange = () => { state.owner = fo.value || null; render(); };
+const fs = document.getElementById('f-source'), fc = document.getElementById('f-city');
+CRM.SOURCES.forEach((s) => fs.insertAdjacentHTML('beforeend', '<option value="' + s.id + '">' + s.label + '</option>'));
+CRM.CITIES.forEach((c) => fc.insertAdjacentHTML('beforeend', '<option>' + c + '</option>'));
+let slaPick = '';
+document.getElementById('f-sla').addEventListener('click', (e) => { const b = e.target.closest('[data-sla]'); if (b) slaPick = b.dataset.sla; });
+document.getElementById('f-apply').onclick = () => {
+  state.source = fs.value; state.city = fc.value; state.slaF = slaPick;
+  const n = [state.source, state.city, state.slaF].filter(Boolean).length;
+  const badge = document.getElementById('filter-count');
+  badge.classList.toggle('hidden', !n);
+  CRM.closePops(); render();
+};
+document.getElementById('f-reset').onclick = () => { fs.value = ''; fc.value = ''; slaPick = ''; document.querySelectorAll('#f-sla button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0))); document.getElementById('f-apply').click(); };
+
+/* drag & drop */
+let dragId = null;
+document.addEventListener('dragstart', (e) => { const c = e.target.closest?.('.lc'); if (!c) return; dragId = c.dataset.id; c.classList.add('is-dragging'); e.dataTransfer.effectAllowed = 'move'; });
+document.addEventListener('dragend', (e) => { e.target.closest?.('.lc')?.classList.remove('is-dragging'); document.querySelectorAll('.col.is-over').forEach((c) => c.classList.remove('is-over')); });
+document.addEventListener('dragover', (e) => { const col = e.target.closest('.col'); if (!col || !dragId) return; e.preventDefault(); document.querySelectorAll('.col.is-over').forEach((c) => c !== col && c.classList.remove('is-over')); if (leads.find((l) => l.id === dragId)?.stage !== col.dataset.col) col.classList.add('is-over'); });
+document.addEventListener('drop', (e) => { const col = e.target.closest('.col'); if (!col || !dragId) return; e.preventDefault(); col.classList.remove('is-over'); requestMove(dragId, col.dataset.col); dragId = null; });
+
+/* modal confirms */
+document.getElementById('mq-ok').onclick = () => commit('تم التأهيل وإنشاء فرصة OPP-' + CRM.between(20400, 20999) + ' في «عرض السير الذاتية»');
+document.getElementById('mc-ok').onclick = () => {
+  if (!document.querySelector('input[name=cr]:checked')) return CRM.toast('اختار سبب الإغلاق الأول', 'warn');
+  commit();
+};
+document.getElementById('mn-ok').onclick = () => commit();
+document.getElementById('nurture-mode').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  document.getElementById('n-hint').textContent = b.dataset.n === 'postpone' ? 'التأجيل بيحسب محاولة جديدة (+1) من أصل 3 محاولات مسموحة.' : 'تصحيح التاريخ مش بيحسب محاولة (+0) — للأخطاء في الإدخال بس، وبيتسجل في السجل.';
+});
+document.getElementById('mt-ok').onclick = () => {
+  const res = document.querySelector('input[name=ct]:checked').value;
+  const l = pending.l;
+  if (res === 'na') {
+    l.attempts = Math.min(3, l.attempts + 1);
+    if (l.attempts >= 3) { l.stage = 'nurture'; CRM.toast('3 محاولات بدون رد — اتنقل تلقائياً لقيد الرعاية', 'warn'); }
+    else { l.stage = 'noans'; CRM.toast('اتسجلت محاولة ' + l.attempts + ' من 3', 'info'); }
+  } else if (res === 'ok' && (l.stage === 'new' || l.stage === 'noans')) { l.stage = 'contact'; l.sla = 1440; CRM.toast('اتسجل التواصل واتنقل لقيد التواصل'); }
+  else CRM.toast('اتسجلت محاولة التواصل');
+  pending = null; CRM.closeModal('m-contact'); CRM.closeDrawer(); render();
+};
+
+const nwSrc = document.getElementById('nw-src');
+nwSrc.onchange = () => document.getElementById('nw-me').classList.toggle('hidden', nwSrc.value !== 'walk');
+document.getElementById('nw-phone').addEventListener('input', (e) => document.getElementById('nw-dup').classList.toggle('hidden', e.target.value.replace(/\s/g, '').length < 10 || !e.target.value.replace(/\s/g, '').endsWith('4471')));
+document.getElementById('nw-ok').onclick = () => {
+  const name = document.getElementById('nw-name').value.trim();
+  const ph = document.getElementById('nw-phone').value.trim();
+  if (!name || ph.replace(/\s/g, '').length < 10) return CRM.toast('الاسم ورقم الجوال (10 أرقام) مطلوبين', 'warn');
+  const walk = nwSrc.value === 'walk';
+  leads.unshift({ id: 'LD-' + (seq += 7), name, phone: ph, stage: walk ? 'contact' : 'new', svc: 'rec', src: nwSrc.value, city: 'الرياض', nat: 'الفلبين', job: 'عاملة منزلية', owner: walk ? 'r1' : null, attempts: 0, sla: 60, age: 1, budget: 16800, fresh: true });
+  CRM.closeModal('m-new'); render();
+  CRM.toast(walk ? 'اتضاف واتسند لك مباشرة' : 'اتضاف وهيتوزع تلقائياً خلال دقيقة');
+};
+
+let assignTo = null;
+function renderAssign() {
+  assignTo = null;
+  document.getElementById('ma-sub').textContent = state.selected.size > 1 ? state.selected.size + ' عملاء محددين' : 'الحمل الحالي ظاهر جنب كل اسم';
+  document.getElementById('ma-list').innerHTML = REPS.filter((x) => x.active).map((rep, i) => {
+    const open = [41, 58, 33, 47, 22, 39][i];
+    const pct = Math.round((open / rep.cap) * 100);
+    return '<label class="choice" style="align-items:center"><input type="radio" name="asg" value="' + rep.id + '">' + avatar(rep) + '<span class="grow"><b>' + rep.name + '</b><div class="meter ' + (pct > 90 ? 'meter--bad' : pct > 75 ? 'meter--warn' : 'meter--ok') + '" style="margin-top:.3rem"><i style="width:' + pct + '%"></i></div></span><span class="num muted" style="font-size:.75rem">' + open + '/' + rep.cap + '</span></label>';
+  }).join('');
+}
+document.getElementById('ma-list').addEventListener('change', (e) => (assignTo = e.target.value));
+document.getElementById('ma-ok').onclick = () => {
+  if (!assignTo) return CRM.toast('اختار الموظف', 'warn');
+  const rep = CRM.rep(assignTo);
+  const before = [...state.selected].map((id) => [id, leads.find((l) => l.id === id).owner]);
+  before.forEach(([id]) => (leads.find((l) => l.id === id).owner = assignTo));
+  const n = state.selected.size;
+  state.selected.clear(); CRM.closeModal('m-assign'); CRM.closeDrawer(); render();
+  CRM.toast('اتسند ' + n + ' لـ ' + rep.name, 'ok', { label: 'تراجع', run: () => { before.forEach(([id, o]) => (leads.find((l) => l.id === id).owner = o)); render(); } });
+};
+
+function renderDup() {
+  const rec = (title, d, older) => '<div class="card"><div class="card__head"><div><h3>' + title + '</h3><p class="ltr">' + d.id + '</p></div>' + (older ? '<span class="badge badge--brand">الأقدم · يُحتفظ به</span>' : '<span class="badge badge--line">جديد</span>') + '</div><dl class="facts" style="border:0;border-radius:0">' +
+    d.f.map((f) => '<div><dt>' + f[0] + '</dt><dd' + (f[2] ? ' style="color:var(--warn-ink);background:var(--warn-bg);margin-inline:-.25rem;padding-inline:.25rem;border-radius:4px"' : '') + '>' + f[1] + '</dd></div>').join('') + '</dl></div>';
+  document.getElementById('dup-cmp').innerHTML =
+    rec('هند الشمري', { id: 'LD-88123', f: [['الجوال', '<span class="ltr">055 312 4471</span>'], ['الخدمة', 'استقدام'], ['المصدر', 'واتساب'], ['الموظف', 'فهد العتيبي'], ['الحالة', 'قيد التواصل'], ['المدينة', 'الرياض']] }, true) +
+    rec('هند محمد الشمري', { id: 'LD-88451', f: [['الجوال', '<span class="ltr">055 312 4471</span>'], ['الخدمة', 'تأجير', 1], ['المصدر', 'الموقع', 1], ['الموظف', 'غير مسند', 1], ['الحالة', 'جديد', 1], ['المدينة', 'الرياض']] });
+}
+document.getElementById('dup-merge').onclick = () => { CRM.closeModal('m-dup'); CRM.toast('تم الدمج في LD-88123 — الطلب الجديد اتضاف كاهتمام بخدمة التأجير'); };
+document.getElementById('dup-house').onclick = () => { CRM.closeModal('m-dup'); CRM.toast('تم الربط كأسرة واحدة — السجلين مستقلين'); };
+
+render();
+</script>
+</body>
+</html>

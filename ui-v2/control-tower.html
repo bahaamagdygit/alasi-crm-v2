@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برج المراقبة · إدارة علاقات العملاء · إسناد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block">
+<link rel="stylesheet" href="assets/crm.css">
+<style>
+.live { display: inline-flex; align-items: center; gap: .375rem; }
+.live__dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.live__dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--ok); animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(2.8); opacity: 0; } }
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .75rem; }
+.cap { padding: .875rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: .625rem; }
+.cap--off { background: var(--surface-muted); border-style: dashed; }
+.cap--off .avatar { filter: grayscale(1); opacity: .6; }
+.cap__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; padding-top: .5rem; border-top: 1px dashed var(--line-soft); }
+.cap__nums div { display: flex; flex-direction: column; }
+.cap__nums span { font-size: .625rem; color: var(--muted); font-weight: 700; }
+.cap__nums b { font-size: .875rem; font-variant-numeric: tabular-nums; }
+.heat { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: .8125rem; }
+.heat th { font-size: .6875rem; font-weight: 800; color: var(--muted); padding: .25rem .5rem; text-align: center; white-space: nowrap; }
+.heat th.heat__rep { text-align: start; min-width: 180px; }
+.heat td { padding: 0; }
+.heat__cell { width: 100%; min-width: 84px; height: 2.75rem; border: 0; border-radius: var(--r-md); cursor: pointer; font-weight: 800; font-variant-numeric: tabular-nums; position: relative; transition: transform var(--fast), box-shadow var(--fast); }
+.heat__cell:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.heat__cell.is-breach { box-shadow: inset 0 0 0 2px var(--bad); }
+.heat__cell.is-on { outline: 2px solid var(--ink); outline-offset: 2px; }
+.heat__cell.is-zero { background: #f4f7fb; color: var(--faint); cursor: default; }
+.heat__b { position: absolute; top: 3px; inset-inline-end: 4px; font-size: .5625rem; font-weight: 800; color: #fff; background: var(--bad); border-radius: 999px; padding: 0 .3rem; line-height: 1rem; }
+.heat__total { text-align: center; font-weight: 800; color: var(--ink-2); background: #f3f6fa; border-radius: var(--r-md); height: 2.75rem; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.heat tr.is-off .heat__rep-name { color: var(--faint); }
+.legend { display: inline-flex; align-items: center; gap: .375rem; font-size: .6875rem; color: var(--muted); }
+.legend i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+.ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: .5rem; align-items: stretch; }
+.ba__col { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.ba__col h4 { margin: 0; padding: .5rem .875rem; font-size: .6875rem; font-weight: 800; color: var(--muted); background: var(--surface-muted); border-bottom: 1px solid var(--line-soft); }
+.ba__col--after h4 { background: var(--ok-bg); color: var(--ok-ink); }
+.ba__row { padding: .5rem .875rem; border-bottom: 1px solid var(--line-soft); }
+.ba__row:last-child { border-bottom: 0; }
+.ba__row dt { font-size: .6875rem; color: var(--muted); font-weight: 700; }
+.ba__row dd { margin: .125rem 0 0; font-size: .8125rem; font-weight: 700; }
+.ba__row.is-changed dd { color: var(--ink); }
+.ba__col--before .ba__row.is-changed dd { text-decoration: line-through; color: var(--muted); }
+.ba__col--after .ba__row.is-changed { background: #f0fdf4; }
+.ba__arrow { display: grid; place-items: center; color: var(--faint); }
+</style>
+</head>
+<body>
+<main class="page page--flush" data-page>
+  <div class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ic ic--sm">monitoring</span>Control Tower</div>
+      <h1>برج المراقبة</h1>
+      <p class="live"><span class="live__dot"></span><span id="updated">آخر تحديث قبل 40 ثانية</span> · فرع الرياض - العليا · 7 موظفين</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="seg" id="pipe" role="group" aria-label="المسار">
+        <button aria-pressed="true" data-pipe="opps"><span class="ic">handshake</span>الفرص</button>
+        <button aria-pressed="false" data-pipe="leads"><span class="ic">person_search</span>العملاء المحتملين</button>
+      </div>
+      <button class="btn btn--icon" id="refresh" aria-label="تحديث" title="تحديث"><span class="ic">refresh</span></button>
+      <button class="btn" onclick="CRM.toast('جاري تجهيز ملف Excel… هيوصلك إشعار لما يخلص','info')"><span class="ic">download</span>تصدير</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button data-tab="tab-tower" aria-selected="true"><span class="ic ic--sm">grid_view</span>برج المراقبة</button>
+    <button data-tab="tab-log" aria-selected="false"><span class="ic ic--sm">history</span>سجل نشاط الفريق <span class="count">SW-17</span></button>
+  </div>
+
+  <section id="tab-tower" class="stack" style="gap:1rem">
+    <div class="stats" id="stats"></div>
+
+    <div>
+      <div class="row row--between" style="margin-bottom:.5rem">
+        <b style="font-size:.875rem">سعة الفريق</b>
+        <span class="muted" style="font-size:.75rem">الحمل المفتوح مقابل الحد الأقصى لكل موظف</span>
+      </div>
+      <div class="cap-grid" id="caps"></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <div><h2>توزيع الحمل: المرحلة × الموظف</h2><p>دوس على أي خانة عشان تشوف الطلبات اللي فيها وتعيد إسنادها</p></div>
+        <div class="row wrap" style="gap:.75rem">
+          <span class="legend">أقل<i style="background:#f9f0c6"></i><i style="background:#f3df84"></i><i style="background:#d8bc42"></i><i style="background:#827228"></i>أكثر</span>
+          <span class="legend"><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--bad)"></i>فيها تأخير</span>
+        </div>
+      </div>
+      <div class="card__body" style="overflow-x:auto;padding:.75rem">
+        <table class="heat" id="heat"></table>
+      </div>
+    </div>
+
+    <div class="card hidden" id="drill">
+      <div class="card__head">
+        <div><h2 id="drill-t"></h2><p id="drill-s"></p></div>
+        <div class="row">
+          <button class="btn btn--sm" id="drill-assign" disabled><span class="ic">person_add</span>إعادة إسناد <span id="drill-n"></span></button>
+          <button class="tool" id="drill-close" aria-label="إغلاق"><span class="ic">close</span></button>
+        </div>
+      </div>
+      <div class="table-wrap" style="border:0;border-radius:0 0 var(--r-xl) var(--r-xl);box-shadow:none">
+        <table class="table" id="drill-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-log" class="stack hidden" style="gap:1rem">
+    <div class="notice notice--info" id="rpt-notice">
+      <span class="ic">insights</span>
+      <div class="grow"><b>جاي من تقرير أداء الفريق (RPT-02)</b>الفلتر متطبق على نورة الشهري · آخر 7 أيام. السجل للقراءة بس ومحدش يقدر يعدل فيه.</div>
+      <button class="btn btn--sm btn--ghost" id="rpt-clear" style="align-self:center">مسح الفلتر</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="input-icon toolbar__grow">
+        <span class="ic">search</span>
+        <input class="input" id="lq" placeholder="اسم العميل أو رقم السجل" aria-label="بحث في السجل">
+      </div>
+      <select class="select" id="l-emp" style="width:190px" aria-label="الموظف"></select>
+      <select class="select" id="l-act" style="width:170px" aria-label="نوع الإجراء"></select>
+      <div class="row" style="gap:.375rem">
+        <input class="input" type="date" id="l-from" value="2026-12-14" style="width:150px" aria-label="من تاريخ">
+        <span class="muted">←</span>
+        <input class="input" type="date" id="l-to" value="2026-12-20" style="width:150px" aria-label="إلى تاريخ">
+      </div>
+      <label class="check" style="font-size:.75rem"><span class="switch"><input type="checkbox" id="l-inactive"><span></span></span>إظهار الموظفين غير النشطين</label>
+      <span class="grow"></span>
+      <span class="muted" style="font-size:.75rem"><b class="num" id="l-count" style="color:var(--ink)">0</b> حركة</span>
+    </div>
+
+    <div class="table-wrap" style="max-height:calc(100vh - 360px)">
+      <table class="table" id="log"></table>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="تفاصيل">
+  <div class="drawer__head" id="d-head"></div>
+  <div class="drawer__body" id="d-body"></div>
+  <div class="drawer__foot" id="d-foot"></div>
+</aside>
+
+<div class="modal-host" id="m-assign" role="dialog" aria-modal="true" aria-labelledby="ma-t">
+  <div class="modal modal--sm">
+    <div class="modal__head">
+      <div class="modal__icon"><span class="ic">person_add</span></div>
+      <div class="grow"><h2 class="modal__title" id="ma-t">إعادة إسناد</h2><p class="modal__sub" id="ma-sub"></p></div>
+      <button class="tool" data-close-modal aria-label="إغلاق"><span class="ic">close</span></button>
+    </div>
+    <div class="modal__body">
+      <div id="ma-list" class="stack" style="gap:.5rem"></div>
+      <div class="field"><label class="req">سبب إعادة الإسناد</label>
+        <select class="select" id="ma-reason"><option value="">اختار السبب</option><option>توازن الحمل</option><option>الموظف في إجازة</option><option>الموظف غير نشط</option><option>طلب العميل</option><option>تأخير متكرر</option></select>
+      </div>
+      <div class="notice notice--brand"><span class="ic">info</span><div>الموظف الجديد هيوصله إشعار، والحركة هتتسجل في سجل النشاط باسمك.</div></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close-modal>إلغاء</button>
+      <button class="btn btn--primary" id="ma-ok">إسناد</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/crm.js"></script>
+<script>
+CRM.mount({ active: 'control', title: 'برج المراقبة' });
+const { icon, avatar, esc, fmt, REPS } = CRM;
+
+const PIPES = {
+  opps: {
+    label: 'الفرص',
+    stages: [
+      { id: 'cv', name: 'عرض السير الذاتية', color: '#0284c7' },
+      { id: 'choice', name: 'الاختيار', color: '#7c4d9a' },
+      { id: 'hold', name: 'حجز 24 ساعة', color: '#d97706' },
+      { id: 'pay', name: 'بانتظار الدفع', color: '#247479' },
+      { id: 'contract', name: 'إصدار العقد', color: '#15803d' },
+    ],
+    prefix: 'OPP-', base: 20400, scale: 1,
+  },
+  leads: {
+    label: 'العملاء المحتملين',
+    stages: [
+      { id: 'new', name: 'جديد', color: '#64748b' },
+      { id: 'contact', name: 'قيد التواصل', color: '#0284c7' },
+      { id: 'noans', name: 'لم يرد', color: '#d97706' },
+      { id: 'nurture', name: 'قيد الرعاية', color: '#7c4d9a' },
+      { id: 'qualified', name: 'مؤهل ← فرصة', color: '#15803d' },
+    ],
+    prefix: 'LD-', base: 88100, scale: 3,
+  },
+};
+const HEAT = ['#fdfaed', '#f9f0c6', '#f7e9ab', '#f3df84', '#edcf48', '#d8bc42', '#a89333', '#827228'];
+
+function buildMatrix(key, seed) {
+  const r = CRM.seeded(seed);
+  const p = PIPES[key];
+  const m = {};
+  REPS.forEach((rep) => {
+    m[rep.id] = {};
+    p.stages.forEach((s) => {
+      const n = rep.active ? CRM.between(0, 14, r) * p.scale + CRM.between(0, 3, r) : CRM.between(0, 2, r);
+      const b = n && r() < 0.35 ? Math.min(n, CRM.between(1, 4, r)) : 0;
+      m[rep.id][s.id] = { n, b };
+    });
+  });
+  return m;
+}
+const matrices = { opps: buildMatrix('opps', 501), leads: buildMatrix('leads', 902) };
+const REP_STATS = {
+  r1: { sla: 96, resp: 12 }, r2: { sla: 88, resp: 21 }, r3: { sla: 79, resp: 34 },
+  r4: { sla: 91, resp: 17 }, r5: { sla: 98, resp: 9 }, r6: { sla: 72, resp: 46 }, r7: { sla: 0, resp: 0 },
+};
+
+const state = { pipe: 'opps', cell: null, selected: new Set(), reassign: null };
+
+function pipe() { return PIPES[state.pipe]; }
+function matrix() { return matrices[state.pipe]; }
+function repOpen(id) { return pipe().stages.reduce((a, s) => a + matrix()[id][s.id].n, 0); }
+function repBreach(id) { return pipe().stages.reduce((a, s) => a + matrix()[id][s.id].b, 0); }
+function repCap(rep) { return rep.cap * pipe().scale; }
+
+function renderStats() {
+  const open = REPS.reduce((a, r) => a + repOpen(r.id), 0);
+  const breach = REPS.reduce((a, r) => a + repBreach(r.id), 0);
+  const orphan = repOpen('r7');
+  const opps = state.pipe === 'opps';
+  const cards = [
+    { l: opps ? 'فرص مفتوحة' : 'عملاء مفتوحين', i: 'inbox', v: fmt(open), m: '<span class="delta delta--up">' + icon('arrow_upward', 'ic--xs') + '6%</span> عن الأسبوع اللي فات', s: [31, 34, 33, 38, 36, 41, 44] },
+    { l: 'متجاوز المهلة', i: 'timer_off', v: '<span style="color:var(--bad)">' + breach + '</span>', m: Math.round((breach / Math.max(open, 1)) * 100) + '% من المفتوح', s: [9, 7, 11, 8, 12, 10, 13], c: 'var(--bad)' },
+    { l: 'عند موظف غير نشط', i: 'person_off', v: orphan, m: 'محتاجين يتوزعوا على الفريق', s: [0, 0, 1, 2, 2, 3, 3], c: 'var(--warn)' },
+    { l: opps ? 'متوسط أول سيرة ذاتية' : 'متوسط أول رد', i: 'speed', v: (opps ? 21 : 18) + '<small>دقيقة</small>', m: '<span class="delta delta--up">' + icon('arrow_downward', 'ic--xs') + '4 د</span> أسرع من الأسبوع اللي فات', s: [29, 27, 26, 24, 25, 22, 21], c: 'var(--ok)' },
+  ];
+  document.getElementById('stats').innerHTML = cards.map((c) =>
+    '<div class="stat">' + CRM.sparkline(c.s, c.c) + '<div class="stat__label">' + icon(c.i) + c.l + '</div><div class="stat__value">' + c.v + '</div><div class="stat__meta">' + c.m + '</div></div>'
+  ).join('');
+}
+
+function renderCaps() {
+  document.getElementById('caps').innerHTML = REPS.map((rep) => {
+    const open = repOpen(rep.id);
+    const cap = repCap(rep);
+    const st = REP_STATS[rep.id];
+    if (!rep.active) {
+      return '<div class="cap cap--off"><div class="row">' + avatar(rep) + '<div class="grow"><b style="font-size:.8125rem">' + rep.name + '</b><div class="muted" style="font-size:.6875rem">آخر دخول قبل 12 يوم</div></div><span class="badge badge--line">غير نشط</span></div>' +
+        '<div class="notice notice--warn" style="padding:.5rem .625rem"><span class="ic">warning</span><div>لسه عنده <b style="display:inline">' + open + '</b> طلب مفتوح</div></div>' +
+        '<button class="btn btn--sm btn--soft" data-orphans="' + rep.id + '">' + icon('swap_horiz') + 'توزيع الطلبات</button></div>';
+    }
+    const pct = Math.round((open / cap) * 100);
+    const cls = pct > 90 ? 'meter--bad' : pct > 75 ? 'meter--warn' : 'meter--ok';
+    const slaColor = st.sla < 80 ? 'var(--bad)' : st.sla < 90 ? 'var(--warn)' : 'var(--ok)';
+    return '<div class="cap"><div class="row">' + avatar(rep) + '<div class="grow"><b style="font-size:.8125rem">' + rep.name + '</b><div class="muted" style="font-size:.6875rem">' + (pct > 90 ? 'وصل للحد تقريباً — التوزيع التلقائي متوقف' : 'متاح للتوزيع') + '</div></div></div>' +
+      '<div><div class="row row--between" style="font-size:.6875rem;margin-bottom:.3rem"><span class="muted">الحمل</span><b class="num">' + open + ' / ' + cap + '</b></div><div class="meter ' + cls + '"><i style="width:' + Math.min(pct, 100) + '%"></i></div></div>' +
+      '<div class="cap__nums"><div><span>الالتزام بالمهلة</span><b style="color:' + slaColor + '">' + st.sla + '%</b></div><div><span>أول رد</span><b>' + st.resp + ' د</b></div><div><span>متأخر</span><b style="color:' + (repBreach(rep.id) ? 'var(--bad)' : 'inherit') + '">' + repBreach(rep.id) + '</b></div></div></div>';
+  }).join('');
+}
+
+function heatColor(n, max) {
+  if (!n) return null;
+  const i = Math.min(HEAT.length - 1, Math.max(1, Math.round((n / max) * (HEAT.length - 1))));
+  return { bg: HEAT[i], fg: i >= 6 ? '#fff' : 'var(--primary-900)' };
+}
+
+function renderHeat() {
+  const stages = pipe().stages;
+  const m = matrix();
+  const max = Math.max(...REPS.flatMap((r) => stages.map((s) => m[r.id][s.id].n)));
+  let html = '<thead><tr><th class="heat__rep">الموظف</th>' + stages.map((s) => '<th><span class="row" style="gap:.3rem;justify-content:center"><span class="col__dot" style="background:' + s.color + '"></span>' + s.name + '</span></th>').join('') + '<th>الإجمالي</th></tr></thead><tbody>';
+  REPS.forEach((rep) => {
+    html += '<tr class="' + (rep.active ? '' : 'is-off') + '"><th class="heat__rep"><span class="row" style="gap:.5rem">' + avatar(rep, 'sm') + '<span class="heat__rep-name" style="font-size:.8125rem;color:var(--ink)">' + rep.name + '</span>' + (rep.active ? '' : '<span class="badge badge--line">غير نشط</span>') + '</span></th>';
+    stages.forEach((s) => {
+      const c = m[rep.id][s.id];
+      const col = heatColor(c.n, max);
+      const on = state.cell && state.cell.rep === rep.id && state.cell.stage === s.id;
+      if (!col) html += '<td><button class="heat__cell is-zero" disabled aria-label="لا يوجد">0</button></td>';
+      else html += '<td><button class="heat__cell' + (c.b ? ' is-breach' : '') + (on ? ' is-on' : '') + '" data-cell="' + rep.id + ':' + s.id + '" style="background:' + col.bg + ';color:' + col.fg + '" aria-label="' + rep.name + ' · ' + s.name + ': ' + c.n + '">' + c.n + (c.b ? '<span class="heat__b">' + c.b + '</span>' : '') + '</button></td>';
+    });
+    html += '<td><div class="heat__total">' + repOpen(rep.id) + '</div></td></tr>';
+  });
+  html += '<tr><th class="heat__rep muted">الإجمالي</th>' + stages.map((s) => {
+    const n = REPS.reduce((a, r) => a + m[r.id][s.id].n, 0);
+    const b = REPS.reduce((a, r) => a + m[r.id][s.id].b, 0);
+    return '<td><div class="heat__total">' + n + (b ? '<span class="timer timer--bad" style="font-size:.625rem;margin-top:-.25rem">' + b + ' متأخر</span>' : '') + '</div></td>';
+  }).join('') + '<td><div class="heat__total" style="background:var(--ink);color:#fff">' + REPS.reduce((a, r) => a + repOpen(r.id), 0) + '</div></td></tr></tbody>';
+  document.getElementById('heat').innerHTML = html;
+}
+
+function cellItems(repId, stageId) {
+  const c = matrix()[repId][stageId];
+  const p = pipe();
+  const seed = (repId.charCodeAt(1) * 131 + stageId.length * 17 + (state.pipe === 'opps' ? 7 : 3)) >>> 0;
+  const r = CRM.seeded(seed);
+  const items = [];
+  for (let i = 0; i < Math.min(c.n, 12); i++) {
+    const breach = i < c.b;
+    items.push({
+      id: p.prefix + (p.base + CRM.between(10, 980, r)),
+      name: CRM.person(r),
+      svc: CRM.pick(['rec', 'rec', 'lease', 'transfer'], r),
+      dwell: CRM.between(30, 6000, r),
+      sla: breach ? -CRM.between(20, 900, r) : CRM.between(40, 1400, r),
+      value: CRM.pick([16800, 18900, 21500, 3200, 2900], r),
+      rep: repId, stage: stageId,
+    });
+  }
+  return items;
+}
+
+function slaHtml(m) {
+  if (m < 0) return '<span class="timer timer--bad">' + icon('timer_off', 'ic--xs') + 'متأخر ' + CRM.dur(-m) + '</span>';
+  if (m < 120) return '<span class="timer timer--warn">' + icon('timer', 'ic--xs') + CRM.dur(m) + '</span>';
+  return '<span class="timer muted">' + icon('timer', 'ic--xs') + CRM.dur(m) + '</span>';
+}
+
+let drillItems = [];
+function renderDrill() {
+  const box = document.getElementById('drill');
+  if (!state.cell) { box.classList.add('hidden'); return; }
+  const rep = CRM.rep(state.cell.rep);
+  const stage = pipe().stages.find((s) => s.id === state.cell.stage);
+  const c = matrix()[rep.id][stage.id];
+  drillItems = cellItems(rep.id, stage.id);
+  box.classList.remove('hidden');
+  document.getElementById('drill-t').innerHTML = esc(rep.name) + ' · ' + stage.name;
+  document.getElementById('drill-s').textContent = c.n + ' طلب' + (c.b ? ' · ' + c.b + ' متأخر' : '') + (c.n > drillItems.length ? ' · ظاهر أول ' + drillItems.length + ' (مرتبين بالأكثر تأخيراً)' : '');
+  drillItems.sort((a, b) => a.sla - b.sla);
+  const opps = state.pipe === 'opps';
+  document.getElementById('drill-table').innerHTML =
+    '<thead><tr><th style="width:36px"><input type="checkbox" id="d-all" aria-label="تحديد الكل"></th><th>العميل</th><th>الخدمة</th><th>في المرحلة من</th><th>المهلة</th>' + (opps ? '<th class="num">القيمة</th>' : '') + '<th></th></tr></thead><tbody>' +
+    drillItems.map((it) => '<tr class="clickable' + (state.selected.has(it.id) ? ' is-selected' : '') + '" data-item="' + it.id + '">' +
+      '<td><input type="checkbox" class="d-check" aria-label="تحديد" ' + (state.selected.has(it.id) ? 'checked' : '') + '></td>' +
+      '<td><div class="person__name">' + esc(it.name) + '</div><div class="person__sub ltr">' + it.id + '</div></td>' +
+      '<td><span class="tag">' + CRM.service(it.svc).label + '</span></td>' +
+      '<td><span class="dwell' + (it.dwell > 2880 ? ' dwell--long' : '') + '">' + icon('schedule', 'ic--xs') + CRM.dur(it.dwell) + '</span></td>' +
+      '<td>' + slaHtml(it.sla) + '</td>' +
+      (opps ? '<td class="num">' + CRM.sar(it.value) + '</td>' : '') +
+      '<td><div class="row" style="gap:.25rem;justify-content:flex-end"><button class="btn btn--ghost btn--sm" data-journey="' + it.id + '">' + icon('route') + 'الرحلة</button><button class="btn btn--ghost btn--sm btn--icon" data-one="' + it.id + '" aria-label="إعادة إسناد">' + icon('person_add') + '</button></div></td></tr>'
+    ).join('') + '</tbody>';
+  syncDrillBtn();
+}
+
+function syncDrillBtn() {
+  const n = state.selected.size;
+  const btn = document.getElementById('drill-assign');
+  btn.disabled = !n;
+  document.getElementById('drill-n').textContent = n ? '(' + n + ')' : '';
+}
+
+function renderTower() {
+  renderStats(); renderCaps(); renderHeat(); renderDrill();
+}
+
+function openJourney(id) {
+  const it = drillItems.find((x) => x.id === id);
+  if (!it) return;
+  const rep = CRM.rep(it.rep);
+  const stage = pipe().stages.find((s) => s.id === it.stage);
+  const opps = state.pipe === 'opps';
+  document.getElementById('d-head').innerHTML =
+    '<div class="drawer__top"><span class="avatar avatar--lg" style="background:var(--primary-100);color:var(--primary-900)">' + CRM.initials(it.name) + '</span>' +
+    '<div class="grow"><h2 class="drawer__title">' + esc(it.name) + '</h2><p class="drawer__sub"><span class="ltr">' + it.id + '</span><span class="badge" style="background:' + stage.color + '1a;color:' + stage.color + '">' + stage.name + '</span>' + slaHtml(it.sla) + '</p></div>' +
+    '<div class="drawer__tools"><button class="tool" aria-label="فتح كصفحة كاملة" title="فتح كصفحة كاملة">' + icon('open_in_full') + '</button><button class="tool" data-close-drawer aria-label="إغلاق">' + icon('close') + '</button></div></div>' +
+    '<div class="drawer__quick" style="margin-bottom:.875rem"><button class="btn btn--sm" data-one="' + it.id + '">' + icon('person_add') + 'إعادة إسناد</button><button class="btn btn--sm">' + icon('notifications_active') + 'تنبيه الموظف</button></div>';
+  const steps = [
+    { title: 'دخل كعميل محتمل من واتساب', icon: 'chat', when: '9 ديسمبر · 11:04', action: 'ENG-01', dwell: '3د' },
+    { title: 'إسناد تلقائي', icon: 'alt_route', when: '9 ديسمبر · 11:07', desc: 'LowestOpenLoad · فرع الرياض', action: 'WF-03' },
+    { title: 'قيد التواصل', icon: 'call', when: '9 ديسمبر · 11:31', by: rep, dwell: '1ي 2س' },
+  ];
+  if (opps) {
+    steps.push({ title: 'تأهيل وتحويل لفرصة', icon: 'verified', when: '10 ديسمبر · 13:50', by: rep, action: 'SW-08', dwell: '0د' });
+    steps.push({ title: 'عرض السير الذاتية', icon: 'description', when: '10 ديسمبر · 14:11', desc: 'اتبعت 4 سير ذاتية بلينك متتبع · اتفتح 3 مرات', by: rep, dwell: '2ي 5س', long: true });
+    if (it.stage !== 'cv') steps.push({ title: 'رجوع لعرض السير الذاتية', icon: 'undo', state: 'back', when: '13 ديسمبر · 09:00', desc: 'انتهى حجز الـ 24 ساعة من غير دفع', dwell: '1ي' });
+  }
+  steps.push({ title: 'الآن: ' + stage.name, icon: 'radio_button_checked', state: 'now', when: 'من ' + CRM.dur(it.dwell), desc: 'المهلة: ' + slaHtml(it.sla), by: rep });
+  document.getElementById('d-body').innerHTML =
+    '<div class="row row--between" style="margin-bottom:.75rem"><b style="font-size:.8125rem">رحلة العميل</b><span class="muted" style="font-size:.6875rem">الموظف الحالي <b style="color:var(--ink)">' + rep.name + '</b></span></div>' + CRM.journey(steps);
+  document.getElementById('d-foot').innerHTML = '<button class="btn" data-close-drawer>إغلاق</button>';
+  CRM.openDrawer('drawer');
+}
+
+let assignTo = null;
+function openAssign(ids, fromRep) {
+  state.reassign = { ids, fromRep };
+  assignTo = null;
+  document.getElementById('ma-reason').value = fromRep === 'r7' ? 'الموظف غير نشط' : '';
+  document.getElementById('ma-sub').textContent = ids.length + (ids.length === 1 ? ' طلب' : ' طلبات') + ' من ' + CRM.rep(fromRep).name;
+  document.getElementById('ma-list').innerHTML = REPS.filter((x) => x.active && x.id !== fromRep).map((rep) => {
+    const open = repOpen(rep.id);
+    const cap = repCap(rep);
+    const pct = Math.round((open / cap) * 100);
+    return '<label class="choice" style="align-items:center"><input type="radio" name="asg" value="' + rep.id + '">' + avatar(rep) + '<span class="grow"><b>' + rep.name + '</b><div class="meter ' + (pct > 90 ? 'meter--bad' : pct > 75 ? 'meter--warn' : 'meter--ok') + '" style="margin-top:.3rem"><i style="width:' + Math.min(pct, 100) + '%"></i></div></span><span class="num muted" style="font-size:.75rem">' + open + '/' + cap + '</span></label>';
+  }).join('');
+  CRM.openModal('m-assign');
+}
+document.getElementById('ma-list').addEventListener('change', (e) => (assignTo = e.target.value));
+document.getElementById('ma-ok').onclick = () => {
+  if (!assignTo) return CRM.toast('اختار الموظف الأول', 'warn');
+  if (!document.getElementById('ma-reason').value) return CRM.toast('سبب إعادة الإسناد مطلوب', 'warn');
+  const { ids, fromRep } = state.reassign;
+  const m = matrix();
+  const moves = [];
+  if (ids === 'all') {
+    pipe().stages.forEach((s) => { const c = m[fromRep][s.id]; if (c.n) moves.push({ stage: s.id, n: c.n, b: c.b }); });
+  } else {
+    const byStage = {};
+    ids.forEach((id) => {
+      const it = drillItems.find((x) => x.id === id);
+      byStage[it.stage] = byStage[it.stage] || { n: 0, b: 0 };
+      byStage[it.stage].n++;
+      if (it.sla < 0) byStage[it.stage].b++;
+    });
+    Object.entries(byStage).forEach(([stage, v]) => moves.push({ stage, ...v }));
+  }
+  const apply = (from, to, sign) => moves.forEach((mv) => {
+    m[from][mv.stage].n -= mv.n * sign; m[from][mv.stage].b -= mv.b * sign;
+    m[to][mv.stage].n += mv.n * sign; m[to][mv.stage].b += mv.b * sign;
+  });
+  apply(fromRep, assignTo, 1);
+  const total = moves.reduce((a, mv) => a + mv.n, 0);
+  const to = CRM.rep(assignTo);
+  const pipeKey = state.pipe;
+  state.selected.clear();
+  if (state.cell && !m[state.cell.rep][state.cell.stage].n) state.cell = null;
+  CRM.closeModal('m-assign'); CRM.closeDrawer(); renderTower();
+  logRows.unshift({ id: 'ACT-' + (90000 + logRows.length), day: 20, time: 'الآن', emp: 'r1', act: 'reassign', target: total + ' طلبات', rec: '—', before: [['الموظف', CRM.rep(fromRep).name]], after: [['الموظف', to.name]], note: document.getElementById('ma-reason').value });
+  renderLog();
+  CRM.toast('اتنقل ' + total + ' طلب لـ ' + to.name, 'ok', { label: 'تراجع', run: () => { if (state.pipe === pipeKey) { apply(fromRep, assignTo, -1); renderTower(); } } });
+};
+
+/* ---------- Activity log ---------- */
+const ACTS = {
+  stage: { label: 'تغيير مرحلة', icon: 'swap_horiz', cls: 'badge--info' },
+  reassign: { label: 'إعادة إسناد', icon: 'person_add', cls: 'badge--brand' },
+  contact: { label: 'تسجيل تواصل', icon: 'call', cls: '' },
+  edit: { label: 'تعديل بيانات', icon: 'edit', cls: 'badge--teal' },
+  close: { label: 'إغلاق', icon: 'block', cls: 'badge--bad' },
+  qualify: { label: 'تأهيل لفرصة', icon: 'verified', cls: 'badge--ok' },
+  cv: { label: 'مشاركة سير ذاتية', icon: 'description', cls: 'badge--warn' },
+};
+const lr = CRM.seeded(3030);
+const logRows = [];
+for (let i = 0; i < 64; i++) {
+  const act = CRM.pick(Object.keys(ACTS), lr);
+  const emp = CRM.pick(REPS, lr).id;
+  const day = 20 - Math.floor(i / 9);
+  const name = CRM.person(lr);
+  const rec = (act === 'qualify' || act === 'cv' ? 'OPP-' + CRM.between(20400, 20999, lr) : 'LD-' + CRM.between(88100, 88999, lr));
+  let before = [], after = [];
+  if (act === 'stage') { before = [['المرحلة', 'قيد التواصل'], ['المهلة', '24 ساعة']]; after = [['المرحلة', 'لم يرد'], ['المهلة', '4 ساعات']]; }
+  if (act === 'reassign') { const o = CRM.pick(REPS, lr); before = [['الموظف', o.name]]; after = [['الموظف', CRM.rep(emp).name]]; }
+  if (act === 'contact') { before = [['محاولات التواصل', '1 من 3'], ['المتابعة القادمة', '—']]; after = [['محاولات التواصل', '2 من 3'], ['المتابعة القادمة', '21 ديسمبر 10:00']]; }
+  if (act === 'edit') { before = [['الجنسية', 'كينيا'], ['الميزانية', '15,000 – 20,000'], ['المدينة', 'الرياض']]; after = [['الجنسية', 'أوغندا'], ['الميزانية', 'أكثر من 20,000'], ['المدينة', 'الرياض']]; }
+  if (act === 'close') { before = [['المرحلة', 'قيد الرعاية'], ['سبب الإغلاق', '—']]; after = [['المرحلة', 'مغلق'], ['سبب الإغلاق', 'تعامل مع مكتب آخر']]; }
+  if (act === 'qualify') { before = [['النوع', 'عميل محتمل'], ['صاحب التأشيرة', '—']]; after = [['النوع', 'فرصة'], ['صاحب التأشيرة', 'العميل نفسه']]; }
+  if (act === 'cv') { before = [['السير الذاتية المرسلة', '0']]; after = [['السير الذاتية المرسلة', '4 · لينك متتبع']]; }
+  logRows.push({ id: 'ACT-' + (91200 - i * 7), day, time: day + ' ديسمبر · ' + String(CRM.between(8, 21, lr)).padStart(2, '0') + ':' + String(CRM.between(0, 59, lr)).padStart(2, '0'), emp, act, target: name, rec, before, after, note: '' });
+}
+
+const lstate = { q: '', emp: 'r3', act: '', from: 14, to: 20, inactive: false };
+function fillEmp() {
+  const sel = document.getElementById('l-emp');
+  sel.innerHTML = '<option value="">كل الموظفين</option>' + REPS.filter((r) => r.active || lstate.inactive).map((r) => '<option value="' + r.id + '">' + r.name + (r.active ? '' : ' (غير نشط)') + '</option>').join('');
+  if (lstate.emp && !REPS.find((r) => r.id === lstate.emp && (r.active || lstate.inactive))) lstate.emp = '';
+  sel.value = lstate.emp;
+}
+document.getElementById('l-act').innerHTML = '<option value="">كل الإجراءات</option>' + Object.entries(ACTS).map(([k, a]) => '<option value="' + k + '">' + a.label + '</option>').join('');
+
+function dayOf(v) { const p = v.split('-'); return p.length === 3 ? Number(p[2]) : null; }
+
+function renderLog() {
+  const rows = logRows.filter((x) => {
+    const rep = CRM.rep(x.emp);
+    if (!rep.active && !lstate.inactive) return false;
+    if (lstate.emp && x.emp !== lstate.emp) return false;
+    if (lstate.act && x.act !== lstate.act) return false;
+    if (lstate.from && x.day < lstate.from) return false;
+    if (lstate.to && x.day > lstate.to) return false;
+    if (lstate.q && !(x.target.includes(lstate.q) || x.rec.includes(lstate.q.toUpperCase()))) return false;
+    return true;
+  });
+  document.getElementById('l-count').textContent = rows.length;
+  let html = '<thead><tr><th>الوقت</th><th>الموظف</th><th>الإجراء</th><th>العميل / السجل</th><th>التغيير</th><th></th></tr></thead><tbody>';
+  html += rows.map((x) => {
+    const rep = CRM.rep(x.emp);
+    const a = ACTS[x.act];
+    const ch = x.before[0] ? '<span class="muted">' + esc(x.before[0][1]) + '</span> ' + icon('arrow_back', 'ic--xs faint') + ' <b>' + esc(x.after[0][1]) + '</b>' + (x.before.length > 1 ? ' <span class="faint">+' + (x.before.length - 1) + '</span>' : '') : '—';
+    return '<tr class="clickable" data-log="' + x.id + '"><td class="muted num">' + x.time + '</td>' +
+      '<td><span class="row" style="gap:.4rem;' + (rep.active ? '' : 'opacity:.6') + '">' + avatar(rep, 'xs') + rep.name + (rep.active ? '' : ' <span class="badge badge--line">غير نشط</span>') + '</span></td>' +
+      '<td><span class="badge ' + a.cls + '">' + icon(a.icon) + a.label + '</span></td>' +
+      '<td><div class="person__name">' + esc(x.target) + '</div><div class="person__sub ltr">' + x.rec + '</div></td>' +
+      '<td style="font-size:.75rem">' + ch + '</td>' +
+      '<td>' + icon('chevron_left', 'faint') + '</td></tr>';
+  }).join('');
+  if (!rows.length) html += '<tr><td colspan="6"><div class="empty">' + icon('history_toggle_off') + '<b>مفيش حركات بالفلاتر دي</b><span>وسّع الفترة أو امسح فلتر الموظف</span></div></td></tr>';
+  document.getElementById('log').innerHTML = html + '</tbody>';
+}
+
+function openLog(id) {
+  const x = logRows.find((r) => r.id === id);
+  const rep = CRM.rep(x.emp);
+  const a = ACTS[x.act];
+  document.getElementById('d-head').innerHTML =
+    '<div class="drawer__top"><span class="icon-box icon-box--brand">' + icon(a.icon) + '</span><div class="grow"><h2 class="drawer__title">' + a.label + '</h2><p class="drawer__sub"><span>' + esc(x.target) + '</span><span class="ltr">' + x.rec + '</span><span>·</span><span class="num">' + x.time + '</span></p></div>' +
+    '<div class="drawer__tools"><button class="tool" data-close-drawer aria-label="إغلاق">' + icon('close') + '</button></div></div>' +
+    '<div class="row" style="gap:.5rem;margin:.75rem 0 .875rem;font-size:.75rem">' + avatar(rep, 'xs') + '<span>بواسطة <b>' + rep.name + '</b></span>' + (rep.active ? '' : '<span class="badge badge--line">غير نشط</span>') + '<span class="badge badge--line" style="margin-inline-start:auto">' + icon('lock', 'ic--xs') + 'للقراءة فقط</span></div>';
+  const keys = x.before.map((b) => b[0]);
+  const col = (title, list, cls) => '<div class="ba__col ' + cls + '"><h4>' + title + '</h4><dl style="margin:0">' + list.map((v, i) => '<div class="ba__row' + (x.before[i][1] !== x.after[i][1] ? ' is-changed' : '') + '"><dt>' + keys[i] + '</dt><dd>' + esc(v[1]) + '</dd></div>').join('') + '</dl></div>';
+  document.getElementById('d-body').innerHTML =
+    '<b style="font-size:.8125rem;display:block;margin-bottom:.625rem">اللي اتغير</b>' +
+    (x.before.length ? '<div class="ba">' + col('قبل', x.before, 'ba__col--before') + '<div class="ba__arrow">' + icon('arrow_back') + '</div>' + col('بعد', x.after, 'ba__col--after') + '</div>' : '<div class="empty">' + icon('info') + '<span>الإجراء ده مالوش قيم قبل وبعد</span></div>') +
+    (x.note ? '<div class="notice notice--brand" style="margin-top:1rem"><span class="ic">sticky_note_2</span><div><b>السبب</b>' + esc(x.note) + '</div></div>' : '') +
+    '<dl class="facts" style="margin-top:1rem"><div><dt>رقم الحركة</dt><dd class="ltr">' + x.id + '</dd></div><div><dt>المصدر</dt><dd>شاشة ' + (x.rec.startsWith('OPP') ? 'الفرص' : 'العملاء المحتملين') + '</dd></div><div><dt>الفرع</dt><dd>الرياض - العليا</dd></div><div><dt>عنوان الجهاز</dt><dd class="ltr">10.4.12.87</dd></div></dl>';
+  document.getElementById('d-foot').innerHTML = '<button class="btn" data-close-drawer>إغلاق</button>';
+  CRM.openDrawer('drawer');
+}
+
+document.getElementById('lq').addEventListener('input', (e) => { lstate.q = e.target.value.trim(); renderLog(); });
+document.getElementById('l-emp').addEventListener('change', (e) => { lstate.emp = e.target.value; document.getElementById('rpt-notice').classList.add('hidden'); renderLog(); });
+document.getElementById('l-act').addEventListener('change', (e) => { lstate.act = e.target.value; renderLog(); });
+document.getElementById('l-from').addEventListener('change', (e) => { lstate.from = dayOf(e.target.value); renderLog(); });
+document.getElementById('l-to').addEventListener('change', (e) => { lstate.to = dayOf(e.target.value); renderLog(); });
+document.getElementById('l-inactive').addEventListener('change', (e) => { lstate.inactive = e.target.checked; fillEmp(); renderLog(); });
+document.getElementById('rpt-clear').onclick = () => { lstate.emp = ''; fillEmp(); document.getElementById('rpt-notice').classList.add('hidden'); renderLog(); };
+
+/* ---------- Events ---------- */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const pp = t.closest('[data-pipe]');
+  if (pp) { state.pipe = pp.dataset.pipe; state.cell = null; state.selected.clear(); return renderTower(); }
+  const cell = t.closest('[data-cell]');
+  if (cell) {
+    const [rep, stage] = cell.dataset.cell.split(':');
+    const same = state.cell && state.cell.rep === rep && state.cell.stage === stage;
+    state.cell = same ? null : { rep, stage };
+    state.selected.clear();
+    renderHeat(); renderDrill();
+    if (!same) document.getElementById('drill').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  const orph = t.closest('[data-orphans]');
+  if (orph) return openAssign('all', orph.dataset.orphans);
+  const jr = t.closest('[data-journey]');
+  if (jr) return openJourney(jr.dataset.journey);
+  const one = t.closest('[data-one]');
+  if (one) { const it = drillItems.find((x) => x.id === one.dataset.one); return openAssign([it.id], it.rep); }
+  if (t.classList.contains('d-check')) {
+    const id = t.closest('[data-item]').dataset.item;
+    if (t.checked) state.selected.add(id); else state.selected.delete(id);
+    t.closest('tr').classList.toggle('is-selected', t.checked);
+    return syncDrillBtn();
+  }
+  if (t.id === 'd-all') { drillItems.forEach((x) => (t.checked ? state.selected.add(x.id) : state.selected.delete(x.id))); return renderDrill(); }
+  const item = t.closest('tr[data-item]');
+  if (item && !t.closest('button')) return openJourney(item.dataset.item);
+  const lg = t.closest('tr[data-log]');
+  if (lg) return openLog(lg.dataset.log);
+});
+document.getElementById('drill-assign').onclick = () => openAssign([...state.selected], state.cell.rep);
+document.getElementById('drill-close').onclick = () => { state.cell = null; state.selected.clear(); renderHeat(); renderDrill(); };
+
+let secs = 40;
+setInterval(() => { secs += 1; document.getElementById('updated').textContent = 'آخر تحديث قبل ' + (secs < 60 ? secs + ' ثانية' : Math.floor(secs / 60) + ' دقيقة'); }, 1000);
+document.getElementById('refresh').onclick = () => { secs = 0; renderTower(); CRM.toast('اتحدثت البيانات', 'info'); };
+
+if (location.hash === '#log') document.querySelector('[data-tab="tab-log"]').click();
+fillEmp();
+renderTower();
+renderLog();
+</script>
+</body>
+</html>
