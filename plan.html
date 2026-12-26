@@ -20,33 +20,35 @@
   .sprints a[aria-current="page"] { border-color: var(--primary-600); background: var(--primary-50); }
   .sprints a[aria-current="page"] b { color: var(--primary-900); }
   .doc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 1rem; align-items: start; }
-  .toc { position: sticky; top: 0; padding: 0.75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); max-height: calc(100vh - 140px); overflow: auto; direction: ltr; }
-  .toc__title { font-size: 0.6875rem; font-weight: 700; color: var(--faint); margin: 0 0 0.375rem; direction: rtl; }
+  .toc { position: sticky; top: 0; padding: 0.75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); max-height: calc(100vh - 140px); overflow: auto; }
+  .toc__title { font-size: 0.6875rem; font-weight: 700; color: var(--faint); margin: 0 0 0.375rem; }
   .toc a { display: block; padding: 0.25rem 0.375rem; border-radius: var(--r-sm); font-size: 0.75rem; color: var(--ink-2); text-decoration: none; line-height: 1.4; }
   .toc a:hover { background: var(--surface-muted); color: var(--ink); }
-  .toc a.lvl3 { padding-left: 1rem; color: var(--muted); font-size: 0.6875rem; }
-  .prose { direction: ltr; text-align: left; padding: 1.5rem 1.75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-xs); font-family: 'Segoe UI', 'Cairo', system-ui, sans-serif; font-size: 0.875rem; line-height: 1.7; color: var(--ink-2); min-width: 0; }
+  .toc a.lvl3 { padding-inline-start: 1rem; color: var(--muted); font-size: 0.6875rem; }
+  .prose { text-align: start; padding: 1.5rem 1.75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-xs); font-family: 'Segoe UI', 'Cairo', system-ui, sans-serif; font-size: 0.875rem; line-height: 1.7; color: var(--ink-2); min-width: 0; }
   .prose h1 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
   .prose h2 { margin: 2rem 0 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); font-size: 1.125rem; font-weight: 800; color: var(--ink); scroll-margin-top: 1rem; }
   .prose h2:first-of-type { border-top: 0; padding-top: 0; }
   .prose h3 { margin: 1.5rem 0 0.5rem; font-size: 0.9375rem; font-weight: 800; color: var(--primary-900); scroll-margin-top: 1rem; }
   .prose p, .prose ul, .prose ol { margin: 0 0 0.75rem; }
-  .prose ul, .prose ol { padding-left: 1.25rem; }
+  .prose ul, .prose ol { padding-left: 0; padding-inline-start: 1.25rem; }
+  .prose[dir='rtl'] { text-align: right; font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif; line-height: 1.85; }
+  .prose[dir='rtl'] th { text-align: right; }
   .prose li { margin: 0.125rem 0; }
   .prose li > ul, .prose li > ol { margin: 0.25rem 0; }
   .prose strong { color: var(--ink); }
   .prose a { color: var(--primary-800); }
   .prose hr { border: 0; border-top: 1px dashed var(--line); margin: 1.75rem 0; }
-  .prose code { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 0.78em; background: var(--surface-muted); border: 1px solid var(--line-soft); border-radius: 4px; padding: 0.05em 0.35em; color: var(--ink); white-space: nowrap; }
-  .prose pre { margin: 0 0 1rem; padding: 0.875rem 1rem; background: #1f2430; color: #e6e8ee; border-radius: var(--r-lg); overflow-x: auto; font-size: 0.75rem; line-height: 1.6; }
+  .prose code { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 0.78em; background: var(--surface-muted); border: 1px solid var(--line-soft); border-radius: 4px; padding: 0.05em 0.35em; color: var(--ink); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+  .prose pre { margin: 0 0 1rem; padding: 0.875rem 1rem; background: #1f2430; color: #e6e8ee; border-radius: var(--r-lg); overflow-x: auto; font-size: 0.75rem; line-height: 1.6; direction: ltr; text-align: left; }
   .prose pre code { background: none; border: 0; padding: 0; color: inherit; white-space: pre; font-size: inherit; }
   .prose .tbl { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: var(--r-lg); }
   .prose table { border-collapse: collapse; width: 100%; font-size: 0.78rem; }
-  .prose th { background: var(--surface-muted); text-align: left; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .prose th { background: var(--surface-muted); text-align: start; font-weight: 700; color: var(--ink); white-space: nowrap; }
   .prose th, .prose td { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
   .prose tr:last-child td { border-bottom: 0; }
   .prose td code { white-space: normal; word-break: break-word; }
-  .prose .mermaid { margin: 0 0 1rem; padding: 1rem; background: var(--surface-muted); border: 1px solid var(--line-soft); border-radius: var(--r-lg); overflow-x: auto; text-align: center; }
+  .prose .mermaid { direction: ltr; margin: 0 0 1rem; padding: 1rem; background: var(--surface-muted); border: 1px solid var(--line-soft); border-radius: var(--r-lg); overflow-x: auto; text-align: center; }
   .prio { display: inline-block; padding: 0 0.45rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; line-height: 1.6; }
   .prio--Urgent { background: #fde8e8; color: #b42318; }
   .prio--High { background: #fff1e0; color: #b45309; }
@@ -110,13 +112,14 @@
             <h1>خطة التنفيذ: 9 سبرنتات · 88 تاسك · 464 نقطة</h1>
             <p>كل تاسك فيه الأولوية والتقدير والـ dependencies والكنتركت بين الباك والفرونت (الروتس والصلاحيات والـ JSON والأخطاء والأحداث).</p>
           </div>
+          <div class="seg" role="group" aria-label="لغة الخطة" id="lang"><button type="button" data-lang="ar">عربي</button><button type="button" data-lang="en">English</button></div>
           <a class="btn" href="plan/plane-import.csv" download><span class="ic">download</span>ملف Plane CSV</a>
         </section>
 
         <nav class="sprints" id="sprints" aria-label="ملفات الخطة"></nav>
 
         <div class="doc-wrap">
-          <article class="prose" id="doc" lang="en" aria-live="polite"><div class="state">Loading…</div></article>
+          <article class="prose" id="doc" aria-live="polite"><div class="state">Loading…</div></article>
           <aside class="toc" id="toc" aria-label="On this page"></aside>
         </div>
       </main>
@@ -145,6 +148,32 @@
   const doc = document.getElementById('doc');
   const toc = document.getElementById('toc');
   const cache = {};
+  const LANG_KEY = 'crm.plan.lang';
+  const langBox = document.getElementById('lang');
+  let lang = readLang();
+
+  function readLang() {
+    const fromUrl = new URLSearchParams(location.search).get('lang');
+    if (fromUrl === 'ar' || fromUrl === 'en') return fromUrl;
+    try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar'; } catch { return 'ar'; }
+  }
+
+  function applyLang() {
+    const dir = lang === 'ar' ? 'rtl' : 'ltr';
+    langBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    doc.setAttribute('lang', lang);
+    doc.setAttribute('dir', dir);
+    toc.setAttribute('dir', dir);
+  }
+
+  langBox.addEventListener('click', e => {
+    const b = e.target.closest('button[data-lang]');
+    if (!b || b.dataset.lang === lang) return;
+    lang = b.dataset.lang;
+    try { localStorage.setItem(LANG_KEY, lang); } catch { }
+    applyLang();
+    load();
+  });
   let mermaidReady = false;
 
   nav.innerHTML = FILES.map(f => `<a href="#${f.id}" data-id="${f.id}"><b>${f.title}</b><small>${f.meta}</small></a>`).join('');
@@ -183,7 +212,7 @@
       h.id = id;
       items.push(`<a class="lvl${h.tagName[1]}" href="#${current().id}:${id}">${h.textContent}</a>`);
     });
-    toc.innerHTML = items.length ? `<p class="toc__title">في الصفحة دي</p>${items.join('')}` : '';
+    toc.innerHTML = items.length ? `<p class="toc__title">${lang === 'ar' ? 'في الصفحة دي' : 'On this page'}</p>${items.join('')}` : '';
     doc.querySelectorAll('pre code.language-mermaid').forEach(code => {
       const box = document.createElement('div');
       box.className = 'mermaid';
@@ -206,23 +235,24 @@
       if (a.dataset.id === f.id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    if (doc.dataset.file === f.file) { scrollToAnchor(); return; }
-    doc.innerHTML = '<div class="state">Loading…</div>';
+    const path = (lang === 'ar' ? 'ar/' : '') + f.file;
+    if (doc.dataset.file === path) { scrollToAnchor(); return; }
+    doc.innerHTML = `<div class="state">${lang === 'ar' ? 'جاري التحميل…' : 'Loading…'}</div>`;
     toc.innerHTML = '';
     try {
-      if (!cache[f.file]) {
-        const res = await fetch('plan/' + f.file, { cache: 'no-cache' });
+      if (!cache[path]) {
+        const res = await fetch('plan/' + path, { cache: 'no-cache' });
         if (!res.ok) throw new Error(res.status);
-        cache[f.file] = await res.text();
+        cache[path] = await res.text();
       }
       if (!window.marked) throw new Error('marked');
-      doc.innerHTML = marked.parse(cache[f.file], { gfm: true });
-      doc.dataset.file = f.file;
+      doc.innerHTML = marked.parse(cache[path], { gfm: true });
+      doc.dataset.file = path;
       decorate();
       scrollToAnchor();
     } catch (e) {
       doc.dataset.file = '';
-      doc.innerHTML = `<div class="state">تعذّر تحميل الملف. <a href="plan/${f.file}">افتح الملف الخام</a></div>`;
+      doc.innerHTML = `<div class="state">تعذّر تحميل الملف. <a href="plan/${path}">افتح الملف الخام</a></div>`;
     }
   }
 
@@ -234,6 +264,7 @@
     if (hit) { e.preventDefault(); location.hash = hit.id; }
   });
 
+  applyLang();
   window.addEventListener('hashchange', load);
   load();
 })();
