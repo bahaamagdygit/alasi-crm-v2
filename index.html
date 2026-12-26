@@ -35,6 +35,8 @@
   .doc:hover { background: var(--surface-muted); color: var(--ink); }
   .doc .ic { color: var(--faint); font-size: 1.125rem; }
   .doc .mono { margin-inline-start: auto; color: var(--faint); }
+  .plan-list { overflow: hidden; }
+  .plan-list .doc:first-child { border-top: 0; }
   .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; }
   .principles > div { padding: 1rem; border-inline-end: 1px solid var(--line-soft); }
   .principles > div:last-child { border-inline-end: 0; }
@@ -74,6 +76,8 @@
       <div class="panel__group">الإعدادات</div>
       <a class="panel__link" href="ui-v2/workflow.html"><span class="ic">account_tree</span><span>مصمم مسار العمل</span></a>
       <a class="panel__link" href="ui-v2/workflow.html#rules"><span class="ic">tune</span><span>إعدادات CRM</span></a>
+      <div class="panel__group">التنفيذ</div>
+      <a class="panel__link" href="plan.html"><span class="ic">view_timeline</span><span>خطة التنفيذ</span><span class="panel__count">88</span></a>
     </nav>
   </aside>
 
@@ -139,6 +143,22 @@
             <p>المراحل والإجراءات والأسهم، الحمل الحي في كل مرحلة، تتبع رحلة عميل، وقواعد التوزيع والمهلات.</p>
             <div class="screen__foot"><span class="tag">Canvas</span><span class="tag">WF-03</span><span class="tag">WF-02</span><span class="screen__go">فتح<span class="ic ic--sm ic--flip">arrow_forward</span></span></div>
           </a>
+        </div>
+
+        <div class="section-head"><h2>خطة التنفيذ</h2><span>9 سبرنتات · 88 تاسك · 464 نقطة · كنتركت باك/فرونت لكل تاسك</span></div>
+        <div class="card plan-list">
+          <a class="doc" href="plan.html#overview"><span class="ic">summarize</span><span>نظرة عامة: جدول السبرنتات، الـ dependencies، الـ ERD، والقرارات المفتوحة</span><span class="mono ltr">README</span></a>
+          <a class="doc" href="plan.html#sprint-01"><span class="ic">shield_person</span><span>S1 · الصلاحيات والأدوار الافتراضية وتتبع الـ UTM</span><span class="mono ltr">7 · 34 pts</span></a>
+          <a class="doc" href="plan.html#sprint-02"><span class="ic">account_tree</span><span>S2 · مسار العمل: المراحل ومهلات الـ SLA والتوزيع وبوابة الانتقال</span><span class="mono ltr">9 · 55 pts</span></a>
+          <a class="doc" href="plan.html#sprint-03"><span class="ic">bolt</span><span>S3 · محرك استقبال الـ Leads وواجهات الـ Kanban</span><span class="mono ltr">9 · 55 pts</span></a>
+          <a class="doc" href="plan.html#sprint-04"><span class="ic">person_search</span><span>S4 · مراجعة التكرار وشاشة العملاء المحتملين وتسجيل الاتصال</span><span class="mono ltr">10 · 50 pts</span></a>
+          <a class="doc" href="plan.html#sprint-05"><span class="ic">rule</span><span>S5 · الإسناد والتأهيل والرعاية والإغلاق ومكون المهام</span><span class="mono ltr">10 · 50 pts</span></a>
+          <a class="doc" href="plan.html#sprint-06"><span class="ic">handshake</span><span>S6 · الفرص ومشاركة السير وأعمال اليوم وبرج المراقبة</span><span class="mono ltr">12 · 60 pts</span></a>
+          <a class="doc" href="plan.html#sprint-07"><span class="ic">link</span><span>S7 · الربط مع طلبات إسناد والمالية وجسر الواتساب</span><span class="mono ltr">12 · 63 pts</span></a>
+          <a class="doc" href="plan.html#sprint-08"><span class="ic">campaign</span><span>S8 · الحملات والـ ROAS والاسترجاع والإشعارات</span><span class="mono ltr">8 · 42 pts</span></a>
+          <a class="doc" href="plan.html#sprint-09"><span class="ic">verified</span><span>S9 · ما بعد البيع والتقارير وبوابة الـ Pilot</span><span class="mono ltr">11 · 55 pts</span></a>
+          <a class="doc" href="plan.html#api"><span class="ic">api</span><span>كتالوج الـ APIs والأحداث وأكواد الأخطاء</span><span class="mono ltr">api-catalog</span></a>
+          <a class="doc" href="plan/plane-import.csv" download><span class="ic">download</span><span>ملف الاستيراد لـ Plane</span><span class="mono ltr">CSV</span></a>
         </div>
 
         <div class="section-head"><h2>إيه اللي اتغير في v2</h2><span>نفس المحتوى والقواعد، تجربة أنضف</span></div>

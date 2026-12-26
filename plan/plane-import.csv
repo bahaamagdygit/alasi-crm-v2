@@ -1,0 +1,89 @@
+ID,Title,Cycle,Plane Ticket,Type,Priority,Estimate,Depends On,Labels,Spec File
+CRM-ADM02-BE,CRM permission tree + scope filter + field masking,Sprint 1 - Foundation,#741,Backend,Urgent,8,,crm;backend;permissions,sprint-01-foundation.md
+CRM-ADM02-SEED-BE,Seed the 7 default CRM roles on CRM enable,Sprint 1 - Foundation,#741,Backend,Urgent,5,CRM-ADM02-BE,crm;backend;permissions,sprint-01-foundation.md
+CRM-ADM02-FE,CRM permissions in core + menu + route guards + scope tabs,Sprint 1 - Foundation,#741,Frontend,Urgent,5,CRM-ADM02-BE,crm;frontend;permissions,sprint-01-foundation.md
+CRM-LNK02-BE,Store UTM / click id / promo attribution (CrmAttributionTouches),Sprint 1 - Foundation,#810,Backend,High,5,LNK-01,crm;backend;attribution,sprint-01-foundation.md
+CRM-LNK02-WEB,Capture attribution in customer_web and send on ContactUs/Register/CreateRequest,Sprint 1 - Foundation,#810,Frontend,High,3,CRM-LNK02-BE,crm;customer-web;attribution,sprint-01-foundation.md
+CRM-LNK02-MOB,Capture attribution from mobile deep links,Sprint 1 - Foundation,#810,Mobile,High,3,CRM-LNK02-BE,crm;mobile;attribution,sprint-01-foundation.md
+CRM-S1-QA,QA: roles matrix + masking + attribution,Sprint 1 - Foundation,#741 #810,QA,High,5,CRM-ADM02-FE; CRM-LNK02-WEB; CRM-LNK02-MOB,crm;qa,sprint-01-foundation.md
+CRM-WF01-BE,3 CRM pipelines + standard stages + default templates + publish validator,Sprint 2 - Workflow engine,,Backend,Urgent,8,CRM-ADM02-BE,crm;backend;workflow,sprint-02-workflow-engine.md
+CRM-WF01-FE,CRM mode in the workflow designer (pipeline/service switch + locks + publish issues),Sprint 2 - Workflow engine,,Frontend,High,8,CRM-WF01-BE,crm;frontend;workflow,sprint-02-workflow-engine.md
+CRM-WF02-BE,SLA timers on working hours (AlertThenEscalate) + miss log + worker,Sprint 2 - Workflow engine,,Backend,Urgent,8,CRM-WF01-BE,crm;backend;sla,sprint-02-workflow-engine.md
+CRM-WF02-FE,SLA fields in the designer inspector,Sprint 2 - Workflow engine,,Frontend,Medium,3,CRM-WF02-BE,crm;frontend;sla,sprint-02-workflow-engine.md
+CRM-WF03-BE,Sales teams + lead distribution rules APIs,Sprint 2 - Workflow engine,,Backend,Urgent,8,CRM-WF01-BE,crm;backend;distribution,sprint-02-workflow-engine.md
+CRM-WF03-FE,Distribution rules tab + sales teams page,Sprint 2 - Workflow engine,,Frontend,High,5,CRM-WF03-BE,crm;frontend;distribution,sprint-02-workflow-engine.md
+CRM-WF04-BE,Transition gateway (fail-closed gates) + status transition log,Sprint 2 - Workflow engine,,Backend,Urgent,8,CRM-WF01-BE; CRM-WF02-BE,crm;backend;workflow,sprint-02-workflow-engine.md
+CRM-WF-LIVE-FE,Designer live load + customer journey trace,Sprint 2 - Workflow engine,,Frontend,Low,2,CRM-WF01-FE; CRM-WF05-BE-JOURNEY,crm;frontend;workflow,sprint-02-workflow-engine.md
+CRM-S2-QA,QA: publish validation + SLA timing + distribution + gates,Sprint 2 - Workflow engine,,QA,High,5,CRM-WF04-BE; CRM-WF03-FE,crm;qa,sprint-02-workflow-engine.md
+CRM-ENG01-BE,Raw inbound events + durable queue worker + replay,Sprint 3 - Intake engine,,Backend,Urgent,8,CRM-ADM02-BE,crm;backend;engine,sprint-03-intake-engine-kanban-apis.md
+CRM-ENG02-BE,Normalize contacts + resolve customer (id link / phone review / draft),Sprint 3 - Intake engine,,Backend,Urgent,5,CRM-ENG01-BE,crm;backend;engine,sprint-03-intake-engine-kanban-apis.md
+CRM-ENG03-BE,Clean + enrich + classify + priority score,Sprint 3 - Intake engine,,Backend,Urgent,8,CRM-ENG02-BE; CRM-LNK02-BE,crm;backend;engine,sprint-03-intake-engine-kanban-apis.md
+CRM-ENG04-BE,Create lead + HR-aware distribution + unassigned queue,Sprint 3 - Intake engine,,Backend,Urgent,8,CRM-ENG03-BE; CRM-WF02-BE; CRM-WF03-BE,crm;backend;engine,sprint-03-intake-engine-kanban-apis.md
+CRM-ENG-INTAKE-BE,Connect channels to the engine + manual lead inquiries API,Sprint 3 - Intake engine,,Backend,High,5,CRM-ENG01-BE,crm;backend;engine,sprint-03-intake-engine-kanban-apis.md
+CRM-WF05-BE-BOARD,Kanban board + column cards APIs (cursor paging),Sprint 3 - Intake engine,,Backend,Urgent,8,CRM-WF04-BE,crm;backend;kanban,sprint-03-intake-engine-kanban-apis.md
+CRM-WF05-BE-GATES,Transition pre-flight gates + PATCH stage,Sprint 3 - Intake engine,,Backend,Urgent,5,CRM-WF04-BE,crm;backend;kanban,sprint-03-intake-engine-kanban-apis.md
+CRM-WF05-BE-JOURNEY,Journey (cards with arrows) + control tower APIs,Sprint 3 - Intake engine,,Backend,High,5,CRM-WF04-BE,crm;backend;kanban,sprint-03-intake-engine-kanban-apis.md
+CRM-S3-QA,QA: load < 60 s + board < 200 ms + idempotency + matching,Sprint 3 - Intake engine,,QA,High,3,CRM-ENG04-BE; CRM-WF05-BE-JOURNEY,crm;qa,sprint-03-intake-engine-kanban-apis.md
+CRM-ENG05-BE,Duplicate review + set-aside restore + priority settings APIs,Sprint 4 - Leads workspace,,Backend,High,8,CRM-ENG02-BE,crm;backend;engine,sprint-04-engine-screens-leads-workspace.md
+CRM-ENG05-FE-DUP,Duplicate review tab + side-by-side modal,Sprint 4 - Leads workspace,,Frontend,High,5,CRM-ENG05-BE,crm;frontend;engine,sprint-04-engine-screens-leads-workspace.md
+CRM-ENG05-FE-SETASIDE,Set-aside list + priority settings page,Sprint 4 - Leads workspace,,Frontend,Medium,3,CRM-ENG05-BE,crm;frontend;engine,sprint-04-engine-screens-leads-workspace.md
+CRM-SW04-FE-BOARD,Leads board (saved views + funnel + foldable kanban + drag gates),Sprint 4 - Leads workspace,#767,Frontend,Urgent,8,CRM-WF05-BE-BOARD; CRM-WF05-BE-GATES,crm;frontend;leads,sprint-04-engine-screens-leads-workspace.md
+CRM-SW04-FE-TABLE,Leads stage-grouped table + bulk actions,Sprint 4 - Leads workspace,#767,Frontend,High,5,CRM-SW04-FE-BOARD; CRM-SW04-BE,crm;frontend;leads,sprint-04-engine-screens-leads-workspace.md
+CRM-SW04-FE-DRAWER,Lead slide-over drawer (4 tabs + journey arrows),Sprint 4 - Leads workspace,#767,Frontend,High,5,CRM-WF05-BE-JOURNEY,crm;frontend;leads,sprint-04-engine-screens-leads-workspace.md
+CRM-SW04-BE,Bulk reassign / close + leads export,Sprint 4 - Leads workspace,#767,Backend,High,3,CRM-WF05-BE-BOARD,crm;backend;leads,sprint-04-engine-screens-leads-workspace.md
+CRM-SW05-FE,Manual lead form (walk-in assign to me + 5 outcomes),Sprint 4 - Leads workspace,#768,Frontend,High,3,CRM-ENG-INTAKE-BE,crm;frontend;leads,sprint-04-engine-screens-leads-workspace.md
+CRM-SW06-BE,Contact attempts API (outcomes + nurturing at max),Sprint 4 - Leads workspace,#772,Backend,High,5,CRM-WF04-BE,crm;backend;leads,sprint-04-engine-screens-leads-workspace.md
+CRM-SW06-FE,Shared log contact modal (2 modes),Sprint 4 - Leads workspace,#772,Frontend,High,5,CRM-SW06-BE,crm;frontend;leads,sprint-04-engine-screens-leads-workspace.md
+CRM-SW07-BE,Assign / reassign lead API (5 error states),Sprint 5 - Lead gates and tasks,#773,Backend,High,5,CRM-ENG04-BE,crm;backend;leads,sprint-05-lead-gates-and-tasks.md
+CRM-SW07-FE,Assign / reassign modal,Sprint 5 - Lead gates and tasks,#773,Frontend,High,3,CRM-SW07-BE; CRM-SW04-FE-DRAWER,crm;frontend;leads,sprint-05-lead-gates-and-tasks.md
+CRM-SW08-BE,Qualify lead (6 outcomes) + atomic convert to opportunity,Sprint 5 - Lead gates and tasks,#774,Backend,Urgent,8,CRM-WF04-BE,crm;backend;leads,sprint-05-lead-gates-and-tasks.md
+CRM-SW08-FE,Delta qualification modal,Sprint 5 - Lead gates and tasks,#774,Frontend,Urgent,5,CRM-SW08-BE,crm;frontend;leads,sprint-05-lead-gates-and-tasks.md
+CRM-SW09-BE,Nurturing postpone (+1) / correct date (+0) + auto-close job,Sprint 5 - Lead gates and tasks,#775,Backend,High,5,CRM-SW08-BE,crm;backend;leads,sprint-05-lead-gates-and-tasks.md
+CRM-SW09-FE,Nurturing card + postpone / correct-date modals,Sprint 5 - Lead gates and tasks,#775,Frontend,High,3,CRM-SW09-BE,crm;frontend;leads,sprint-05-lead-gates-and-tasks.md
+CRM-SW10,Close lead (LeadClosure reasons only) BE + FE,Sprint 5 - Lead gates and tasks,#776,Full-stack,High,5,CRM-WF04-BE,crm;fullstack;leads,sprint-05-lead-gates-and-tasks.md
+CRM-SW14-BE,Tasks API (manual vs automatic + Call needs contact log),Sprint 5 - Lead gates and tasks,#786,Backend,Urgent,5,CRM-WF02-BE,crm;backend;tasks,sprint-05-lead-gates-and-tasks.md
+CRM-SW14-15-FE,Shared crm-tasks-panel + follow-up plan panel,Sprint 5 - Lead gates and tasks,#786 #787,Frontend,High,8,CRM-SW14-BE; CRM-SW15-BE; CRM-SW06-FE,crm;frontend;tasks,sprint-05-lead-gates-and-tasks.md
+CRM-SW15-BE,Follow-up plan instances read API,Sprint 5 - Lead gates and tasks,#787,Backend,Medium,3,CRM-SW14-BE,crm;backend;tasks,sprint-05-lead-gates-and-tasks.md
+CRM-SW11-BE,Opportunity details + saved views + direct create,Sprint 6 - Opportunities and control,#780,Backend,High,5,CRM-WF05-BE-BOARD,crm;backend;opportunities,sprint-06-opportunities-today-control.md
+CRM-SW11-FE,Opportunities workspace (board + table + drawer + Won lock),Sprint 6 - Opportunities and control,#780,Frontend,Urgent,8,CRM-SW11-BE; CRM-SW04-FE-BOARD,crm;frontend;opportunities,sprint-06-opportunities-today-control.md
+CRM-CVSHARE-BE,Tracked CV share (token link + public endpoints + select),Sprint 6 - Opportunities and control,,Backend,High,8,CRM-SW11-BE,crm;backend;opportunities;public-endpoint,sprint-06-opportunities-today-control.md
+CRM-CVSHARE-FE,CV picker in back-office + public CV page in customer_web,Sprint 6 - Opportunities and control,,Frontend,High,5,CRM-CVSHARE-BE,crm;frontend;customer-web;opportunities,sprint-06-opportunities-today-control.md
+CRM-SW12-BE,Record / change selection + 24h CV hold expiry,Sprint 6 - Opportunities and control,#781,Backend,High,5,CRM-CVSHARE-BE,crm;backend;opportunities,sprint-06-opportunities-today-control.md
+CRM-SW12-FE,Selection modal + direct opportunity modal,Sprint 6 - Opportunities and control,#781,Frontend,Medium,3,CRM-SW12-BE,crm;frontend;opportunities,sprint-06-opportunities-today-control.md
+CRM-SW13-BE,Close as Lost + offer snapshot + active request blocker,Sprint 6 - Opportunities and control,#784,Backend,High,5,CRM-WF04-BE,crm;backend;opportunities,sprint-06-opportunities-today-control.md
+CRM-SW13-FE,Lost modal with conditional offer snapshot,Sprint 6 - Opportunities and control,#784,Frontend,High,3,CRM-SW13-BE,crm;frontend;opportunities,sprint-06-opportunities-today-control.md
+CRM-SW16-BE,Today API (4 KPIs + lists),Sprint 6 - Opportunities and control,#789,Backend,High,5,CRM-SW14-BE,crm;backend;today,sprint-06-opportunities-today-control.md
+CRM-SW16-FE,Actionable Today page,Sprint 6 - Opportunities and control,#789,Frontend,High,5,CRM-SW16-BE; CRM-SW14-15-FE,crm;frontend;today,sprint-06-opportunities-today-control.md
+CRM-SW17-BE,Team activity log API (read-only + inactive employees),Sprint 6 - Opportunities and control,#790,Backend,Medium,3,CRM-WF05-BE-JOURNEY,crm;backend;control-tower,sprint-06-opportunities-today-control.md
+CRM-SW17-FE,Control Tower heatmap + activity log,Sprint 6 - Opportunities and control,#790,Frontend,High,5,CRM-SW17-BE,crm;frontend;control-tower,sprint-06-opportunities-today-control.md
+CRM-G08-BE,Raise SponsorshipTransferStatusReached + ConfirmedWorkerReturnInWarranty + SalesLedgerReader,Sprint 7 - Esnad link and WhatsApp,,Backend,Urgent,5,,crm;backend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-LNK10-BE,Integration events reliability layer (outbox + idempotency + retry),Sprint 7 - Esnad link and WhatsApp,#844,Backend,Urgent,8,CRM-ENG01-BE,crm;backend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-LNK03-BE,Create Esnad request from opportunity (hand-off + link),Sprint 7 - Esnad link and WhatsApp,#811,Backend,High,5,CRM-SW11-BE,crm;backend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-LNK03-FE,Create request hand-off button + prefilled form,Sprint 7 - Esnad link and WhatsApp,#811,Frontend,High,5,CRM-LNK03-BE,crm;frontend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-LNK04-BE,Auto-link self-service requests (0 / 1 / 2+ matches),Sprint 7 - Esnad link and WhatsApp,#812,Backend,High,5,CRM-LNK10-BE,crm;backend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-LNK04-FE,Association review screen,Sprint 7 - Esnad link and WhatsApp,#812,Frontend,High,5,CRM-LNK04-BE,crm;frontend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-LNK05-BE,Finance payment sync (Won / refund / warranty return / void),Sprint 7 - Esnad link and WhatsApp,#813,Backend,Urgent,8,CRM-G08-BE; CRM-LNK10-BE,crm;backend;integration;finance,sprint-07-esnad-link-whatsapp.md
+CRM-LNK06-07-BE,Sales employee attribution + campaign attribution priority,Sprint 7 - Esnad link and WhatsApp,#814 #834,Backend,High,5,CRM-LNK05-BE; CRM-LNK02-BE,crm;backend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-LNK08-09-BE,Lifecycle + post-delivery events to timeline,Sprint 7 - Esnad link and WhatsApp,#839 #843,Backend,Medium,5,CRM-LNK10-BE; CRM-G08-BE,crm;backend;integration,sprint-07-esnad-link-whatsapp.md
+CRM-WA02-BE,WhatsApp bridge + coexistence echo,Sprint 7 - Esnad link and WhatsApp,,Backend,High,5,CRM-ENG01-BE; #1000,crm;backend;whatsapp,sprint-07-esnad-link-whatsapp.md
+CRM-WA03-BE,WhatsApp instant qualification menu,Sprint 7 - Esnad link and WhatsApp,,Backend,Medium,5,CRM-WA02-BE,crm;backend;whatsapp,sprint-07-esnad-link-whatsapp.md
+CRM-WA-FE,WhatsApp actions on cards and drawer + live timeline,Sprint 7 - Esnad link and WhatsApp,,Frontend,Medium,2,CRM-WA02-BE,crm;frontend;whatsapp,sprint-07-esnad-link-whatsapp.md
+CRM-CMP-BE,Campaigns + keys + lifecycle + approval,Sprint 8 - Campaigns and notifications,,Backend,High,8,CRM-ADM02-BE; CRM-LNK02-BE,crm;backend;campaigns,sprint-08-campaigns-notifications.md
+CRM-CMP-SPEND-BE,Manual spend + budget guardrails + ROAS metrics,Sprint 8 - Campaigns and notifications,,Backend,High,5,CRM-CMP-BE; CRM-LNK06-07-BE,crm;backend;campaigns,sprint-08-campaigns-notifications.md
+CRM-CMP-FE,Campaigns tab (approvals + table + spend modal),Sprint 8 - Campaigns and notifications,,Frontend,High,8,CRM-CMP-BE; CRM-CMP-SPEND-BE,crm;frontend;campaigns,sprint-08-campaigns-notifications.md
+CRM-WINBACK-BE,Nightly win-back + visa-pending nurture,Sprint 8 - Campaigns and notifications,,Backend,Medium,5,CRM-SW13-BE; CRM-SW14-BE,crm;backend;campaigns,sprint-08-campaigns-notifications.md
+CRM-WINBACK-FE,Win-back card,Sprint 8 - Campaigns and notifications,,Frontend,Low,2,CRM-WINBACK-BE,crm;frontend;campaigns,sprint-08-campaigns-notifications.md
+CRM-NTF-BE,Register 22 CRM notifications in Alasi.Messaging,Sprint 8 - Campaigns and notifications,,Backend,High,8,CRM-WF02-BE; CRM-SW14-BE,crm;backend;notifications,sprint-08-campaigns-notifications.md
+CRM-NTF-FE,Notification deep links + CRM templates category,Sprint 8 - Campaigns and notifications,,Frontend,Medium,3,CRM-NTF-BE,crm;frontend;notifications,sprint-08-campaigns-notifications.md
+CRM-S8-QA,QA: campaigns + ROAS + win-back + notifications,Sprint 8 - Campaigns and notifications,,QA,Medium,3,CRM-CMP-FE; CRM-NTF-FE,crm;qa,sprint-08-campaigns-notifications.md
+CRM-AFS01-BE,After-sale settings API,Sprint 9 - After-sale reports pilot,#860,Backend,High,3,CRM-ADM02-BE,crm;backend;after-sale,sprint-09-aftersale-reports-pilot.md
+CRM-AFS01-FE,After-sale settings page,Sprint 9 - After-sale reports pilot,#860,Frontend,Medium,2,CRM-AFS01-BE,crm;frontend;after-sale,sprint-09-aftersale-reports-pilot.md
+CRM-AFS02-BE,Guarantee check-in plans + lease renewal (RET-03),Sprint 9 - After-sale reports pilot,#861,Backend,High,8,CRM-LNK08-09-BE; CRM-SW14-BE,crm;backend;after-sale,sprint-09-aftersale-reports-pilot.md
+CRM-AFS03-04-BE,Survey sending + public survey endpoints + response processing,Sprint 9 - After-sale reports pilot,#862 #863,Backend,High,5,CRM-AFS01-BE; CRM-NTF-BE,crm;backend;after-sale;public-endpoint,sprint-09-aftersale-reports-pilot.md
+CRM-AFS03-FE,Public survey page in customer_web (8 states),Sprint 9 - After-sale reports pilot,#862,Frontend,High,5,CRM-AFS03-04-BE,crm;customer-web;after-sale,sprint-09-aftersale-reports-pilot.md
+CRM-AFS05-BE,At Risk engine + stuck requests (SLA-02),Sprint 9 - After-sale reports pilot,,Backend,High,8,CRM-AFS03-04-BE; CRM-WF02-BE,crm;backend;after-sale,sprint-09-aftersale-reports-pilot.md
+CRM-AFS-FE,After-sale tab (check-ins + At Risk + lease renewals + survey preview),Sprint 9 - After-sale reports pilot,,Frontend,High,5,CRM-AFS02-BE; CRM-AFS05-BE,crm;frontend;after-sale,sprint-09-aftersale-reports-pilot.md
+CRM-RPT01-BE,Funnel + channels + campaigns report (M18 read copy),Sprint 9 - After-sale reports pilot,,Backend,High,8,CRM-LNK06-07-BE; CRM-CMP-SPEND-BE,crm;backend;reports,sprint-09-aftersale-reports-pilot.md
+CRM-RPT02-BE,Team performance report,Sprint 9 - After-sale reports pilot,,Backend,High,3,CRM-SW17-BE,crm;backend;reports,sprint-09-aftersale-reports-pilot.md
+CRM-RPT-FE,Reports tab (funnel + loss reasons + ROI + team performance + export),Sprint 9 - After-sale reports pilot,,Frontend,High,5,CRM-RPT01-BE; CRM-RPT02-BE,crm;frontend;reports,sprint-09-aftersale-reports-pilot.md
+CRM-PILOT-QA,Phase 1 pilot go-live gate,Sprint 9 - After-sale reports pilot,,QA,Urgent,3,all,crm;qa;pilot,sprint-09-aftersale-reports-pilot.md
